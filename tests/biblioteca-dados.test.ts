@@ -12,7 +12,13 @@ import {
   partidasBiblioteca,
   periodosBiblioteca,
 } from '../src/screens/Biblioteca/dados'
-import { ESTADO_PADRAO, FILTROS_PADRAO, filtrar } from '../src/screens/Biblioteca/filtros'
+import {
+  ESTADO_PADRAO,
+  FILTROS_PADRAO,
+  estadoInicial,
+  filtrar,
+  periodoInicial,
+} from '../src/screens/Biblioteca/filtros'
 import type { PartidaBiblioteca } from '../src/screens/Biblioteca/tipos'
 
 const SICILIANA: AberturaIdentificada = {
@@ -244,5 +250,30 @@ describe('filtrar com períodos', () => {
       'antes',
       'sem-data',
     ])
+  })
+})
+
+describe('periodo inicial', () => {
+  const agora = new Date(Date.UTC(2026, 11, 4))
+  const periodos = periodosBiblioteca(agora)
+
+  it('opens the last 12 months when that window has games', () => {
+    const lista = [partidaBiblioteca(partida({ inicio: Date.UTC(2026, 10, 2) }))]
+    expect(periodoInicial(lista, periodos)).toBe('ultimos-12-meses')
+    expect(estadoInicial(lista, periodos).filtros.periodo).toBe('ultimos-12-meses')
+  })
+
+  it('opens "tudo" when the library is only old or undated games', () => {
+    const lista = [
+      partidaBiblioteca(partida({ id: 'morphy', inicio: Date.UTC(1858, 5, 1) })),
+      partidaBiblioteca(partida({ id: 'sem-data', inicio: undefined })),
+    ]
+    expect(periodoInicial(lista, periodos)).toBe('tudo')
+    const visiveis = filtrar(lista, estadoInicial(lista, periodos), periodos)
+    expect(visiveis).toHaveLength(2)
+  })
+
+  it('opens "tudo" for an empty library', () => {
+    expect(periodoInicial([], periodos)).toBe('tudo')
   })
 })

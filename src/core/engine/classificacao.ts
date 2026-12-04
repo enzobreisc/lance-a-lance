@@ -76,7 +76,8 @@ export interface EntradaClassificacao {
 /**
  * Classifica um lance. `forte` tem regra estreita: o lance é o melhor, há mais de um lance legal,
  * a posição ainda não estava decidida (winPercent do mover entre 3 e 97) e a segunda melhor linha
- * perde pelo menos 0.2 de chance para quem joga. Caso contrário, a queda de chance de vitória
+ * perde pelo menos 0.2 de chance para quem joga; além disso, a avaliação depois do lance não pode cair
+ * (a busca da posição seguinte às vezes acha um mate que a anterior não viu). Caso contrário, a queda de chance de vitória
  * define imprecisão (0.1), erro (0.2) ou erro grave (0.3).
  */
 export function classificar(entrada: EntradaClassificacao): Classe | undefined {
@@ -97,7 +98,8 @@ export function classificar(entrada: EntradaClassificacao): Classe | undefined {
     winPercentAntes < 97
   ) {
     const perdaSegunda = chancesAntes - sinal * winningChances(cpBrancas(segunda))
-    if (perdaSegunda >= 0.2 - TOLERANCIA) return 'forte'
+    const manteve = chancesAntes - chancesDepois < 0.1 - TOLERANCIA
+    if (perdaSegunda >= 0.2 - TOLERANCIA && manteve) return 'forte'
   }
 
   return classificarPerda(chancesAntes - chancesDepois)

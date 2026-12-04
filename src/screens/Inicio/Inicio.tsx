@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { navigate } from '../../app/router'
-import { lerPgn } from '../../core/sources/pgn'
 import type { Fonte } from '../../core/types'
 import { useBiblioteca } from '../../dados/biblioteca'
 import {
@@ -87,6 +86,7 @@ export function Inicio() {
   const [usuario, setUsuario] = useState(falha?.usuario ?? '')
   const [periodo, setPeriodo] = useState<Periodo>('12m')
   const [arquivo, setArquivo] = useState<File | undefined>()
+  const [importando, setImportando] = useState(false)
   const [erro, setErro] = useState<ErroTela | undefined>(falha)
   // Depois de o usuário mexer no formulário, o perfil salvo não sobrescreve o que ele digitou.
   const tocado = useRef(falha !== undefined)
@@ -124,24 +124,27 @@ export function Inicio() {
   }
 
   async function importarArquivo(escolhido: File) {
+    setImportando(true)
     try {
       const texto = await escolhido.text()
-      // Confere antes de importar: importarPgn apaga a biblioteca de outro usuário antes de gravar.
-      if (lerPgn(texto).partidas.length === 0) {
+      const { total } = await importarPgn(texto)
+      if (total === 0) {
         setErro({ tipo: 'pgn', fonte: 'pgn', usuario: '' })
         return
       }
-      await importarPgn(texto)
       navigate('/biblioteca')
     } catch {
       setErro({ tipo: 'desconhecido', fonte: 'pgn', usuario: '' })
+    } finally {
+      setImportando(false)
     }
   }
 
   async function enviar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (fonte === 'pgn') {
-      if (arquivo) await importarArquivo(arquivo)
+      // Ignora o envio enquanto um arquivo já está sendo lido e gravado.
+      if (arquivo && !importando) await importarArquivo(arquivo)
       return
     }
     const nome = usuario.trim()

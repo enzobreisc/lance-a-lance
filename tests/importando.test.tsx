@@ -48,3 +48,23 @@ describe('montarPosicoes', () => {
     expect(instanteDoLance(10) / 16000).toBe(0.73125)
   })
 })
+
+describe('Ampliar para 24 meses', () => {
+  it('aparece enquanto a importação cobre menos de 24 meses', () => {
+    expect(render()).toContain('Ampliar para 24 meses')
+  })
+
+  it('some quando a importação já cobre 24 meses', () => {
+    const html = renderToStaticMarkup(
+      <LocaleProvider>
+        <ImportandoView
+          visao={{ ...IMPORTACAO, mesesTotal: 24 }}
+          replay={{ ciclo: 0, aplicados: 0 }}
+          onAmpliar={noop}
+          onCancelar={noop}
+        />
+      </LocaleProvider>,
+    )
+    expect(html).not.toContain('Ampliar para 24 meses')
+  })
+})

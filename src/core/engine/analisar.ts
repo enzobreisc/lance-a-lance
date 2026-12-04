@@ -107,7 +107,8 @@ export async function analisarPartida(
       // resultado do lance. A busca da posição seguinte pode perder um mate (horizonte). Por isso
       // a avaliação do lance vem da linha anterior. Posição final (sem lances) usa a estática.
       const naLinha = fim ? undefined : antes.find((linha) => linha.pv[0] === san)
-      const apos = naLinha ?? principal
+      // Exceção: se a posição seguinte tem mate achado, vale mais que a linha anterior (busca rasa).
+      const apos = naLinha && principal.mate === undefined ? naLinha : principal
       const depois = cpBrancas(apos)
       const melhor = antes[0]?.pv[0]
 

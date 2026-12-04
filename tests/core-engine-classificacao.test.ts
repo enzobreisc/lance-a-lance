@@ -286,3 +286,19 @@ describe('resumirLado', () => {
     })
   })
 })
+
+describe('forte exige que a avaliação se mantenha', () => {
+  it('não marca forte quando a posição seguinte revela um mate contra quem jogou', () => {
+    const classe = classificar({
+      antes: [
+        { avaliacao: 2.44, pv: ['Nxd7'] },
+        { avaliacao: 11.09, pv: ['Qxd7'] },
+      ],
+      depois: 1000,
+      jogadoEhMelhor: true,
+      cor: 'pretas',
+      lancesLegais: 2,
+    })
+    expect(classe).not.toBe('forte')
+  })
+})

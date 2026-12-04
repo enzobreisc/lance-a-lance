@@ -3,8 +3,9 @@ import { useLocale, useT } from '../../i18n'
 import analise from '../../i18n/analise'
 import { useAnalise, PROFUNDIDADE_ANALISE } from '../../dados/analise'
 import { useUsuarioCabecalho } from '../../dados/sessao'
-import { navigate } from '../../app/router'
+import { substituir } from '../../app/router'
 import { MOTOR_NOME } from '../../core/engine/analisar'
+import { Button } from '../../ui/Button'
 import { Header } from '../../ui/Header'
 import { obterPartida } from './fixtures'
 import {
@@ -81,6 +82,7 @@ function AnaliseDados({ id }: { id: string }) {
     segundosPorLance,
     parado,
     parar,
+    tentar,
   } = useAnalise(id)
 
   const montada = useMemo((): PartidaMontada | undefined => {
@@ -92,7 +94,7 @@ function AnaliseDados({ id }: { id: string }) {
   }, [partida, fase, completa, lances, segundosPorLance, t])
 
   useEffect(() => {
-    if (fase === 'nao-encontrada') navigate('/biblioteca')
+    if (fase === 'nao-encontrada') substituir('/biblioteca')
   }, [fase])
 
   if (fase === 'erro') {
@@ -100,6 +102,9 @@ function AnaliseDados({ id }: { id: string }) {
       <div className={styles.tela}>
         <main className={styles.desk}>
           <p className={styles.nota}>{t('erro')}</p>
+          <Button variant="secondary" onClick={tentar}>
+            {t('tentarDeNovo')}
+          </Button>
         </main>
       </div>
     )

@@ -11,7 +11,7 @@ import { cx } from '../../ui/cx'
 import { Campos } from './Campos'
 import { aberturasDisponiveis, partidasBiblioteca, periodosBiblioteca } from './dados'
 import {
-  ESTADO_PADRAO,
+  estadoInicial,
   RESULTADOS,
   RITMOS,
   FILTROS_PADRAO,
@@ -471,7 +471,7 @@ export function BibliotecaView({
                   variant="secondary"
                   size={44}
                   className={styles.acao}
-                  onClick={() => onChange(ESTADO_PADRAO)}
+                  onClick={() => onChange(estadoInicial(partidas, periodos))}
                 >
                   {t('vazia.limpar')}
                 </Button>
@@ -559,7 +559,8 @@ export function Biblioteca() {
   const biblioteca = useExigirBiblioteca()
   const usuario = useUsuarioCabecalho()
   const [agora] = useState(() => new Date())
-  const [estado, setEstado] = useState<EstadoBiblioteca>(ESTADO_PADRAO)
+  // Enquanto o usuário não mexe nos filtros, o estado é o inicial, calculado da biblioteca carregada.
+  const [editado, setEditado] = useState<EstadoBiblioteca | undefined>(undefined)
   const [painelAberto, setPainelAberto] = useState(false)
   const [pagina, setPagina] = useState(0)
   const partidas = useMemo(
@@ -567,6 +568,10 @@ export function Biblioteca() {
     [biblioteca.partidas, biblioteca.analises],
   )
   const periodos = useMemo(() => periodosBiblioteca(agora), [agora])
+  const estado = useMemo(
+    () => editado ?? estadoInicial(partidas, periodos),
+    [editado, partidas, periodos],
+  )
   if (!temBiblioteca(biblioteca)) return null
   return (
     <BibliotecaView
@@ -578,7 +583,7 @@ export function Biblioteca() {
       pagina={pagina}
       onPagina={setPagina}
       onChange={(proximo) => {
-        setEstado(proximo)
+        setEditado(proximo)
         setPagina(0)
       }}
       onTogglePainel={() => setPainelAberto((aberto) => !aberto)}

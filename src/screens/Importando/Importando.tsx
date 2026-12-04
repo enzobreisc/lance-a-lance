@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { navigate } from '../../app/router'
+import { navigate, substituir } from '../../app/router'
 import { cancelarImportacao, iniciarImportacao, useImportacao } from '../../dados/importar'
 import { useLocale, useT, type Vars } from '../../i18n'
 import importando, { type ImportandoKey } from '../../i18n/importando'
@@ -304,9 +304,11 @@ export function ImportandoView({ visao, replay, onAmpliar, onCancelar }: Importa
               <Button variant="secondary" size={44} onClick={() => navigate('/biblioteca')}>
                 {t('acao.biblioteca')}
               </Button>
-              <Button variant="secondary" size={44} onClick={onAmpliar}>
-                {t('acao.ampliar')}
-              </Button>
+              {visao.mesesTotal < MESES_AMPLIADOS && (
+                <Button variant="secondary" size={44} onClick={onAmpliar}>
+                  {t('acao.ampliar')}
+                </Button>
+              )}
             </div>
             <Button variant="link" size={36} className={styles.acaoAlinhada} onClick={onCancelar}>
               {t('acao.cancelarImportacao')}
@@ -318,9 +320,11 @@ export function ImportandoView({ visao, replay, onAmpliar, onCancelar }: Importa
               {t('acao.biblioteca')}
             </Button>
             <div className={styles.celLinha}>
-              <Button variant="link" size={44} onClick={onAmpliar}>
-                {t('acao.ampliar')}
-              </Button>
+              {visao.mesesTotal < MESES_AMPLIADOS && (
+                <Button variant="link" size={44} onClick={onAmpliar}>
+                  {t('acao.ampliar')}
+                </Button>
+              )}
               <Button variant="link" size={44} onClick={onCancelar}>
                 {t('acao.cancelar')}
               </Button>
@@ -357,18 +361,20 @@ export function Importando() {
   }
 
   useEffect(() => {
+    // Redirecionamentos automáticos trocam a entrada do histórico: Voltar não traz de volta esta tela.
     if (progresso === undefined) {
-      navigate('/')
+      substituir('/')
       return
     }
     if (!progresso.concluida || cancelado.current) return
-    navigate(progresso.erro === undefined ? '/biblioteca' : '/')
+    substituir(progresso.erro === undefined ? '/biblioteca' : '/')
   }, [progresso])
 
   if (!progresso || !visao) return null
 
   function ampliar() {
     if (!progresso) return
+    // Rebusca os meses já importados: aceitável por ora, a gravação é por id e não duplica partidas.
     iniciarImportacao(progresso.fonte, progresso.usuario, MESES_AMPLIADOS)
   }
 

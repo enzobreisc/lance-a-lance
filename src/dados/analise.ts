@@ -19,16 +19,23 @@ export interface ProgressoAnalise {
   segundosPorLance: number
 }
 
+/** Fonte do motor para a análise: pega o motor (criando se preciso) e descarta um motor quebrado. */
+export interface MotorAnalise {
+  obter(): Avaliador
+  /** Encerra o motor atual; a próxima chamada a `obter` cria um novo. */
+  descartar(): void
+}
+
 export interface OpcoesObterAnalise {
-  /** Chamado só quando falta análise: o motor é criado nesse momento. */
-  motor: () => Avaliador
+  motor: MotorAnalise
   signal?: AbortSignal
   aoProgredir?: (progresso: ProgressoAnalise) => void
 }
 
 /**
  * Lê a análise salva da partida ou, se não houver, analisa, salva e atualiza a biblioteca. Sem
- * React: `useAnalise` usa esta função. Cancelar lança AbortError e não salva nada.
+ * React: `useAnalise` usa esta função. Cancelar lança AbortError e não salva nada. Outra falha
+ * descarta o motor, para que a próxima tentativa use um Worker novo.
  */
 export async function obterAnalise(
   id: string,
@@ -41,18 +48,27 @@ export async function obterAnalise(
   if (salva) return { estado: 'pronta', partida, analise: salva }
 
   if (opcoes.signal?.aborted) throw new DOMException('Análise cancelada', 'AbortError')
+  // Aviso antes do motor responder: a tela mostra "0 de N" enquanto o Stockfish aquece.
+  opcoes.aoProgredir?.({ partida, lances: [], segundosPorLance: 0 })
+
   const inicio = Date.now()
-  const analise = await analisarPartida(partida, opcoes.motor(), {
-    profundidade: PROFUNDIDADE_ANALISE,
-    signal: opcoes.signal,
-    aoProgredir: (feitos, _total, lances) => {
-      opcoes.aoProgredir?.({
-        partida,
-        lances,
-        segundosPorLance: (Date.now() - inicio) / 1000 / Math.max(1, feitos),
-      })
-    },
-  })
+  let analise: AnalisePartida
+  try {
+    analise = await analisarPartida(partida, opcoes.motor.obter(), {
+      profundidade: PROFUNDIDADE_ANALISE,
+      signal: opcoes.signal,
+      aoProgredir: (feitos, _total, lances) => {
+        opcoes.aoProgredir?.({
+          partida,
+          lances,
+          segundosPorLance: (Date.now() - inicio) / 1000 / Math.max(1, feitos),
+        })
+      },
+    })
+  } catch (erro: unknown) {
+    if (!opcoes.signal?.aborted) opcoes.motor.descartar()
+    throw erro
+  }
   await salvarAnalise(analise)
   await recarregarBiblioteca()
   return { estado: 'pronta', partida, analise }
@@ -61,9 +77,15 @@ export async function obterAnalise(
 /** Um Motor para todas as partidas: criado na primeira análise, mantido vivo depois. */
 let motorCompartilhado: Motor | undefined
 
-function motorPadrao(): Avaliador {
-  motorCompartilhado ??= Motor.criar()
-  return motorCompartilhado
+const motorPartilhado: MotorAnalise = {
+  obter() {
+    motorCompartilhado ??= Motor.criar()
+    return motorCompartilhado
+  },
+  descartar() {
+    motorCompartilhado?.encerrar()
+    motorCompartilhado = undefined
+  },
 }
 
 export type FaseAnalise = 'carregando' | 'nao-encontrada' | 'analisando' | 'pronta' | 'erro'
@@ -79,11 +101,13 @@ export interface EstadoAnalise {
   /** Parar foi pedido: o parcial continua na tela e não é salvo. */
   parado: boolean
   parar: () => void
+  /** Refaz a análise depois de um erro. */
+  tentar: () => void
 }
 
-type EstadoInterno = Omit<EstadoAnalise, 'parar'> & { id: string }
+type EstadoInterno = Omit<EstadoAnalise, 'parar' | 'tentar'> & { id: string }
 
-const ESTADO_INICIAL: Omit<EstadoAnalise, 'parar'> = {
+const ESTADO_INICIAL: Omit<EstadoAnalise, 'parar' | 'tentar'> = {
   fase: 'carregando',
   lances: [],
   segundosPorLance: 0,
@@ -96,12 +120,14 @@ const ESTADO_INICIAL: Omit<EstadoAnalise, 'parar'> = {
  */
 export function useAnalise(partidaId: string): EstadoAnalise {
   const [estado, setEstado] = useState<EstadoInterno | undefined>(undefined)
+  const [tentativa, setTentativa] = useState(0)
   const pararRef = useRef<() => void>(() => undefined)
 
   useEffect(() => {
     const controle = new AbortController()
     let ativo = true
-    const publicar = (novo: Omit<EstadoAnalise, 'parar'>) => setEstado({ ...novo, id: partidaId })
+    const publicar = (novo: Omit<EstadoAnalise, 'parar' | 'tentar'>) =>
+      setEstado({ ...novo, id: partidaId })
 
     pararRef.current = () => {
       if (controle.signal.aborted) return
@@ -112,7 +138,7 @@ export function useAnalise(partidaId: string): EstadoAnalise {
     }
 
     obterAnalise(partidaId, {
-      motor: motorPadrao,
+      motor: motorPartilhado,
       signal: controle.signal,
       aoProgredir: (progresso) => {
         if (!ativo || controle.signal.aborted) return
@@ -151,10 +177,15 @@ export function useAnalise(partidaId: string): EstadoAnalise {
       ativo = false
       controle.abort()
     }
-  }, [partidaId])
+  }, [partidaId, tentativa])
 
   const parar = useCallback(() => pararRef.current(), [])
+  const tentar = useCallback(() => {
+    // Volta a "carregando" e roda a análise de novo.
+    setEstado(undefined)
+    setTentativa((n) => n + 1)
+  }, [])
   const { id: _id, ...visivel } =
     estado?.id === partidaId ? estado : { ...ESTADO_INICIAL, id: partidaId }
-  return { ...visivel, parar }
+  return { ...visivel, parar, tentar }
 }

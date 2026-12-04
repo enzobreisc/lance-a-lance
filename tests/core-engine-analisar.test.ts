@@ -123,6 +123,35 @@ describe('analisarPartida', () => {
     expect(analise.brancas.errosGraves).toBe(0)
   })
 
+  it('mate achado na posição seguinte vale mais que a linha anterior (caso Nxd7)', async () => {
+    // Antes de e5, a linha e5 vale +2.44 (sem o mate). Depois de e5, a busca acha mate em 2.
+    const motor = {
+      avaliar: vi.fn(async (fen: string) => {
+        if (fen.startsWith('rnbqkbnr/pppppppp/8/8/8/5P2')) {
+          return [
+            { avaliacao: 0, pv: ['Nc6'] },
+            { avaliacao: 2.44, pv: ['e5'] },
+          ]
+        }
+        if (fen.startsWith('rnbqkbnr/pppp1ppp/8/4p3/8/5P2')) {
+          return [{ avaliacao: 10, mate: 2, pv: ['Qh5'] }]
+        }
+        return [
+          { avaliacao: 0.2, pv: ['e4'] },
+          { avaliacao: 0.1, pv: ['d4'] },
+        ]
+      }),
+    }
+
+    const analise = await analisarPartida(partida(['f3', 'e5']), motor, {})
+
+    const e5 = analise.lances[1]
+    expect(e5?.san).toBe('e5')
+    expect(e5?.avaliacao).toBe(10)
+    expect(e5?.mate).toBe(2)
+    expect(e5?.chanceBrancas).toBeCloseTo(winPercent(1000), 9)
+  })
+
   it('cancelado antes de começar não chama o motor', async () => {
     const motor = motorFalso({}, [{ avaliacao: 0, pv: [] }])
     const controle = new AbortController()

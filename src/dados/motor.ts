@@ -10,7 +10,7 @@ export interface OpcoesAvaliar {
 }
 
 /** Tempo máximo para o motor responder 'uciok' e 'readyok'. */
-const TEMPO_HANDSHAKE_MS = 15000
+const TEMPO_HANDSHAKE_MS = 60000
 
 function cancelamento(): DOMException {
   return new DOMException('Análise cancelada', 'AbortError')

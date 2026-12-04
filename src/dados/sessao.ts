@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { navigate } from '../app/router'
+import { substituir } from '../app/router'
 import type { Fonte, Perfil } from '../core/types'
 import type { HeaderUser } from '../ui/Header'
 import { useBiblioteca, type EstadoBiblioteca } from './biblioteca'
+import { useImportacao } from './importar'
 
 const NOME_FONTE: Record<Fonte, string> = { lichess: 'Lichess', chesscom: 'Chess.com', pgn: 'PGN' }
 
@@ -24,13 +25,16 @@ export function temBiblioteca(biblioteca: EstadoBiblioteca): boolean {
 
 /**
  * Para Biblioteca e Aberturas: sem biblioteca importada, volta ao Início (o canvas não tem tela de
- * biblioteca vazia). Enquanto carrega, a tela decide o que mostrar; o retorno diz se já há dados.
+ * biblioteca vazia), ou à tela Importando se uma primeira importação ainda está em andamento.
+ * Enquanto carrega, a tela decide o que mostrar; o retorno diz se já há dados.
  */
 export function useExigirBiblioteca(): EstadoBiblioteca {
   const biblioteca = useBiblioteca()
+  const importacao = useImportacao()
   const semDados = biblioteca.estado === 'pronta' && biblioteca.perfil === undefined
+  const importando = importacao !== undefined && !importacao.concluida
   useEffect(() => {
-    if (semDados) navigate('/')
-  }, [semDados])
+    if (semDados) substituir(importando ? '/importando' : '/')
+  }, [semDados, importando])
   return biblioteca
 }

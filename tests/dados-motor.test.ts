@@ -217,13 +217,13 @@ describe('Motor quebrado', () => {
     motor.encerrar()
   })
 
-  it('handshake sem resposta rejeita após 15 s e deixa o motor quebrado', async () => {
+  it('handshake sem resposta rejeita após 60 s e deixa o motor quebrado', async () => {
     vi.useFakeTimers()
     try {
       const { motor, falso } = criarMotor(() => undefined)
       const pendente = motor.avaliar(INICIO, { profundidade: 14, multipv: 1 })
       const erro = pendente.catch((e: unknown) => e)
-      await vi.advanceTimersByTimeAsync(15000)
+      await vi.advanceTimersByTimeAsync(60000)
       expect(await erro).toMatchObject({ message: 'O motor não respondeu a tempo' })
 
       await expect(motor.avaliar(APOS_E4, { profundidade: 14, multipv: 1 })).rejects.toThrow(

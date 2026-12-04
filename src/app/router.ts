@@ -70,10 +70,19 @@ export function useRoute(): Route {
 }
 
 /** Navega trocando o hash. Aceita `/biblioteca` ou `#/biblioteca`. */
+function comoHash(path: string): string {
+  if (path.startsWith('#')) return path
+  return path.startsWith('/') ? `#${path}` : `#/${path}`
+}
+
 export function navigate(path: string): void {
-  if (path.startsWith('#')) {
-    window.location.hash = path
-    return
-  }
-  window.location.hash = path.startsWith('/') ? `#${path}` : `#/${path}`
+  window.location.hash = comoHash(path)
+}
+
+/**
+ * Como `navigate`, mas troca a entrada atual do histórico em vez de criar outra. Use nos
+ * redirecionamentos automáticos, para o botão Voltar não cair de novo no redirecionamento.
+ */
+export function substituir(path: string): void {
+  window.location.replace(comoHash(path))
 }

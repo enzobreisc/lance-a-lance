@@ -64,6 +64,32 @@ export function filtrar(
   })
 }
 
+/**
+ * Período que a tela abre: "Últimos 12 meses", ou "Tudo" quando essa janela não tem nenhuma
+ * partida da biblioteca (ex.: partidas antigas ou sem data importadas por PGN).
+ */
+export function periodoInicial(
+  partidas: PartidaBiblioteca[],
+  periodos: PeriodoBiblioteca[],
+): PeriodoId {
+  const janela: EstadoBiblioteca = {
+    filtros: { ...FILTROS_PADRAO, periodo: 'ultimos-12-meses' },
+    busca: '',
+  }
+  return filtrar(partidas, janela, periodos).length > 0 ? 'ultimos-12-meses' : 'tudo'
+}
+
+/** Estado inicial e o de "Limpar filtros": filtros padrão no período de `periodoInicial`. */
+export function estadoInicial(
+  partidas: PartidaBiblioteca[],
+  periodos: PeriodoBiblioteca[],
+): EstadoBiblioteca {
+  return {
+    filtros: { ...FILTROS_PADRAO, periodo: periodoInicial(partidas, periodos) },
+    busca: '',
+  }
+}
+
 /** Quantas partidas têm análise entre as que passam no filtro. */
 export function analisadas(partidas: PartidaBiblioteca[]): number {
   return partidas.filter((partida) => partida.analise.estado !== 'nao').length
