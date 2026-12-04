@@ -286,3 +286,12 @@ Not verified:
   agent, so only the unit tests (recorded responses) cover them. Check by hand: `npm run dev`, import a
   real account on each source.
 - Publication (enable `DEPLOY_PAGES`, README with GIF and link) was left for the user.
+
+How the browser checks were run (scripts live outside the repo, in the session scratchpad, and may be
+gone): Playwright installed in a scratch folder (not a project dependency), `npx vite --port 5199`, then
+a script that picks the PGN tab, uploads a test PGN (Morphy's Opera game plus three short games), and
+screenshots Biblioteca, Aberturas and Análise at 1440 and 390. The same against `vite preview` checks the
+production build under `/lance-a-lance/`.
+
+Next: the user checks a real Lichess and Chess.com import by hand; then publication (DEPLOY_PAGES,
+push, README with GIF and link), which needs the user's go-ahead.
