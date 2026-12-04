@@ -78,18 +78,34 @@ export function rotuloLance(posicao: Posicao, t: (key: AnaliseKey) => string): s
   return posicao.cor === 'w' ? `${posicao.numero}. ${lance}` : `${posicao.numero}... ${lance}`
 }
 
-/** Avaliação em peões com sinal, ex.: "+3.9" ou "−1.2". Nulo quando ainda não foi analisada. */
-export function formatarAvaliacao(valor: number | null): string {
+/**
+ * Avaliação em peões com sinal, ex.: "+3.9" ou "−1.2". Nulo quando ainda não foi analisada. Com
+ * `mate` (mate em N, das brancas), mostra "M3" ou "−M3" no lugar do valor de ±10 peões.
+ */
+export function formatarAvaliacao(valor: number | null, mate?: number): string {
   if (valor === null) return '—'
+  if (mate !== undefined) {
+    const negativo = mate < 0 || (mate === 0 && valor < 0)
+    return `${negativo ? '−' : ''}M${Math.abs(mate)}`
+  }
   if (valor > 0) return `+${valor.toFixed(1)}`
   if (valor < 0) return `−${Math.abs(valor).toFixed(1)}`
   return '0.0'
 }
 
 /** Avaliação para leitura de tela: vírgula decimal em português, ponto em inglês. */
-export function formatarAvaliacaoAria(valor: number | null, locale: Locale): string {
-  const texto = formatarAvaliacao(valor)
+export function formatarAvaliacaoAria(valor: number | null, locale: Locale, mate?: number): string {
+  const texto = formatarAvaliacao(valor, mate)
   return locale === 'pt' ? texto.replace('.', ',') : texto
+}
+
+/** Mate da posição `ply` (só depois de analisada). A posição inicial nunca tem mate. */
+export function mateEm(
+  partida: PartidaMontada,
+  ply: number,
+  analisadas: number,
+): number | undefined {
+  return ply >= 1 && ply <= analisadas ? partida.dados.lances[ply - 1]?.mate : undefined
 }
 
 /** Percentual de branco na barra de avaliação (sigmoide, calibrada com os mockups). */

@@ -2,7 +2,7 @@ import type { Messages } from './index'
 
 /** Textos da tela Importando (desktop e celular). */
 const pt = {
-  origem: '{fonte} · últimos 12 meses',
+  origem: '{fonte} · últimos {n} meses',
   titulo: 'Importando',
   'titulo.resto': 'as partidas de',
   'progresso.rotulo': 'Progresso da importação',
@@ -26,6 +26,7 @@ const pt = {
   'mes.out': 'out',
   'mes.nov': 'nov',
   'aria.mesFila': '{mes} {ano}: na fila',
+  'aria.mesErro': '{mes} {ano}: erro na leitura',
   'aria.mesAgora': '{mes} {ano}: importando agora',
   'aria.mesImportado': '{mes} {ano}: importado, {partidas} partidas',
   'selo.agora': 'agora',
@@ -40,7 +41,9 @@ const pt = {
   'lendo.rotulo': 'Lendo agora · {dia} {mes}',
   'lendo.vs': '×',
   tabuleiro:
-    'Tabuleiro, visto pelas pretas, repassando a abertura da partida que está sendo lida: {abertura}, até {lance}',
+    'Tabuleiro, visto do seu lado, repassando a abertura da partida que está sendo lida: {abertura}, até {lance}',
+  'tabuleiro.inicial': 'Tabuleiro, aguardando a primeira partida',
+  'legenda.ate': 'até o lance {n}',
   'peca.N': 'C',
   'peca.B': 'B',
   'peca.R': 'T',
@@ -56,7 +59,7 @@ const pt = {
 }
 
 const en: Record<keyof typeof pt, string> = {
-  origem: '{fonte} · last 12 months',
+  origem: '{fonte} · last {n} months',
   titulo: 'Importing',
   'titulo.resto': 'games from',
   'progresso.rotulo': 'Import progress',
@@ -80,6 +83,7 @@ const en: Record<keyof typeof pt, string> = {
   'mes.out': 'Oct',
   'mes.nov': 'Nov',
   'aria.mesFila': '{mes} {ano}: queued',
+  'aria.mesErro': '{mes} {ano}: read error',
   'aria.mesAgora': '{mes} {ano}: importing now',
   'aria.mesImportado': '{mes} {ano}: imported, {partidas} games',
   'selo.agora': 'now',
@@ -94,7 +98,9 @@ const en: Record<keyof typeof pt, string> = {
   'lendo.rotulo': 'Reading now · {dia} {mes}',
   'lendo.vs': '×',
   tabuleiro:
-    'Board, seen from black, replaying the opening of the game being read: {abertura}, up to {lance}',
+    'Board, seen from your side, replaying the opening of the game being read: {abertura}, up to {lance}',
+  'tabuleiro.inicial': 'Board, waiting for the first game',
+  'legenda.ate': 'up to move {n}',
   'peca.N': 'N',
   'peca.B': 'B',
   'peca.R': 'R',

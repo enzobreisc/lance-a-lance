@@ -2,18 +2,22 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../src/i18n'
 import { Biblioteca, BibliotecaView } from '../src/screens/Biblioteca/Biblioteca'
-import { ALVOS, PARTIDAS, PERIODO_PADRAO } from '../src/screens/Biblioteca/fixtures'
+import { ALVOS, PARTIDAS, PERIODOS, PERIODO_PADRAO } from '../src/screens/Biblioteca/fixtures'
 import {
   ESTADO_PADRAO,
   FILTROS_PADRAO,
   contagens,
   filtrar,
 } from '../src/screens/Biblioteca/filtros'
+import { usuarioAtual } from '../src/fixtures/usuario'
 
 function render(extra: { estado?: typeof ESTADO_PADRAO; pagina?: number } = {}) {
   return renderToStaticMarkup(
     <LocaleProvider>
       <BibliotecaView
+        partidas={PARTIDAS}
+        periodos={PERIODOS}
+        usuario={usuarioAtual}
         estado={extra.estado ?? ESTADO_PADRAO}
         painelAberto={false}
         pagina={extra.pagina ?? 0}
@@ -27,15 +31,21 @@ function render(extra: { estado?: typeof ESTADO_PADRAO; pagina?: number } = {}) 
 
 describe('Biblioteca', () => {
   it('renders the default state with the drawn counts, rows and game links', () => {
+    const html = render()
+    expect(html).toContain('Biblioteca')
+    expect(html).toContain('Mostrando 1–12 de 236')
+    expect(html).toContain('href="#/partida/partida-01"')
+    expect(html).toContain('ferreira_xd')
+    expect(html).toContain('tabiya_rio')
+  })
+
+  it('renders nothing from the container while the library loads (no IndexedDB in tests)', () => {
     const html = renderToStaticMarkup(
       <LocaleProvider>
         <Biblioteca />
       </LocaleProvider>,
     )
-    expect(html).toContain('Biblioteca')
-    expect(html).toContain('Mostrando 1–12 de 236')
-    expect(html).toContain('href="#/partida/partida-01"')
-    expect(html).toContain('ferreira_xd')
+    expect(html).toBe('')
   })
 
   it('matches the sidebar totals of the library and the default count of 236', () => {
@@ -45,7 +55,7 @@ describe('Biblioteca', () => {
       resultado: ALVOS.resultado,
       ritmo: ALVOS.ritmo,
     })
-    expect(filtrar(PARTIDAS, ESTADO_PADRAO)).toHaveLength(236)
+    expect(filtrar(PARTIDAS, ESTADO_PADRAO, PERIODOS)).toHaveLength(236)
     expect(PARTIDAS.filter((partida) => partida.analise.estado !== 'nao')).toHaveLength(
       ALVOS.analisadas,
     )
@@ -76,15 +86,19 @@ describe('Biblioteca', () => {
   })
 
   it('filters the library by color, rhythm and opponent search', () => {
-    const porCorERitmo = filtrar(PARTIDAS, {
-      ...ESTADO_PADRAO,
-      filtros: { ...FILTROS_PADRAO, cor: 'pretas', ritmos: ['classica'] },
-    })
+    const porCorERitmo = filtrar(
+      PARTIDAS,
+      {
+        ...ESTADO_PADRAO,
+        filtros: { ...FILTROS_PADRAO, cor: 'pretas', ritmos: ['classica'] },
+      },
+      PERIODOS,
+    )
     expect(porCorERitmo.length).toBeGreaterThan(0)
     expect(porCorERitmo.every((p) => p.cor === 'pretas' && p.ritmo === 'classica')).toBe(true)
     expect(porCorERitmo.map((p) => p.id)).toContain('partida-08')
     expect(
-      filtrar(PARTIDAS, { ...ESTADO_PADRAO, busca: 'KOVAL' }).map((p) => p.adversario),
+      filtrar(PARTIDAS, { ...ESTADO_PADRAO, busca: 'KOVAL' }, PERIODOS).map((p) => p.adversario),
     ).toEqual(['Kovalenko_A'])
   })
 })

@@ -1,4 +1,4 @@
-import type { Abertura, ListaAberturas, Resultado } from './fixtures'
+import type { Abertura, Resultado } from './fixtures'
 
 export function jogos(resultado: Resultado): number {
   return resultado.vitorias + resultado.empates + resultado.derrotas
@@ -32,7 +32,7 @@ export function resultadoAbertura(abertura: Abertura): Resultado {
 }
 
 /** Total de partidas de uma cor (a contagem da aba Cor). */
-export function totalCor(lista: ListaAberturas): number {
+export function totalCor(lista: readonly Abertura[]): number {
   return lista.reduce((total, abertura) => total + jogos(resultadoAbertura(abertura)), 0)
 }
 

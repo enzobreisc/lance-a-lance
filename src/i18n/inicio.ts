@@ -25,8 +25,12 @@ const pt = {
     'Usa a API pública do Chess.com. As partidas e as análises ficam salvas só neste navegador.',
   'erro.naoExiste': 'Não existe',
   'erro.noFonte':
-    'no {fonte}. Confira a grafia: o {fonte} não diferencia maiúsculas, mas o sublinhado conta. Você quis dizer',
-  'erro.fim': '?',
+    'no {fonte}. Confira a grafia: o {fonte} não diferencia maiúsculas, mas o sublinhado conta.',
+  'erro.rede': 'Sem conexão com a fonte das partidas. Confira a internet e tente de novo.',
+  'erro.limite':
+    'A fonte pediu uma pausa por excesso de pedidos. Espere um minuto e tente de novo.',
+  'erro.desconhecido': 'Algo deu errado na importação. Tente de novo.',
+  'erro.pgn': 'Nenhuma partida de xadrez padrão foi encontrada neste arquivo.',
   'tabuleiro.desk': 'Tabuleiro da Abertura Italiana depois de 3. Bc4',
   'tabuleiro.mob': 'Abertura Italiana',
   'exemplo.lances': '1. e4 e5 2. Cf3 Cc6 3. Bc4',
@@ -60,8 +64,12 @@ const en: Record<keyof typeof pt, string> = {
     'Uses the public Chess.com API. Games and analyses are stored only in this browser.',
   'erro.naoExiste': 'There is no',
   'erro.noFonte':
-    'on {fonte}. Check the spelling: {fonte} is not case-sensitive, but the underscore counts. Did you mean',
-  'erro.fim': '?',
+    'on {fonte}. Check the spelling: {fonte} is not case-sensitive, but the underscore counts.',
+  'erro.rede': 'No connection to the game source. Check your internet and try again.',
+  'erro.limite':
+    'The source asked us to slow down after too many requests. Wait a minute and try again.',
+  'erro.desconhecido': 'Something went wrong during the import. Try again.',
+  'erro.pgn': 'No standard chess game was found in this file.',
   'tabuleiro.desk': 'Board of the Italian Game after 3. Bc4',
   'tabuleiro.mob': 'Italian Game',
   'exemplo.lances': '1. e4 e5 2. Nf3 Nc6 3. Bc4',

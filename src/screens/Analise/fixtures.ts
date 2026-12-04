@@ -5,15 +5,26 @@ export interface LanceDados {
   san: string
   /** Avaliação depois do lance, em peões, pelo ponto de vista das brancas. */
   avaliacao: number
+  /** Mate em N das brancas, quando a posição depois do lance tem mate (a avaliação é ±10). */
+  mate?: number
   classe?: Classe
-  /** Chave do comentário em i18n, quando o lance tem um. */
+  /** Comentário já traduzido, quando o lance tem um. */
   comentario?: string
 }
 
 export interface LinhaMotorDados {
   avaliacao: number
+  /** Mate em N das brancas, quando a linha leva a mate. */
+  mate?: number
   /** Variante em SAN inglês com números de lance, ex.: "10. Nxb5 cxb5". */
   pv: string
+}
+
+/** Motor de uma posição (partidas reais): melhor lance e linhas, da melhor para a pior. */
+export interface PosicaoDados {
+  /** Melhor lance em SAN inglês; ausente quando a posição é final ou não foi analisada. */
+  melhor?: string
+  linhas: LinhaMotorDados[]
 }
 
 export interface EstatisticasLado {
@@ -33,7 +44,8 @@ export interface PartidaDados {
   /** Nome da abertura, em português (dado da partida). */
   abertura: string
   local: string
-  ano: number
+  /** Ano da partida; ausente quando a fonte não informa a data. */
+  ano?: number
   /** Nome do evento, em português (dado da partida). */
   evento: string
   resultado: string
@@ -43,13 +55,18 @@ export interface PartidaDados {
   lanceInicial: number
   lances: LanceDados[]
   motor: {
+    /** Nome do motor nas partidas reais; ausente na partida de exemplo. */
+    nome?: string
     profundidade: number
+    /** Linhas da posição inicial (a fixture usa estas em todas as posições). */
     linhas: LinhaMotorDados[]
     /** Estado "Analisando": profundidade e tempo médio por lance. */
     progresso: { profundidade: number; segundosPorLance: number }
   }
-  /** Melhor lance do motor na posição depois de `ply` meio-lances (SAN inglês). */
-  melhor: { ply: number; lance: string }
+  /** Motor por posição (índice = meio-lance), só nas partidas reais. */
+  posicoes?: PosicaoDados[]
+  /** Melhor lance do motor na posição depois de `ply` meio-lances (SAN inglês), só na fixture. */
+  melhor?: { ply: number; lance: string }
   estatisticas: { brancas: EstatisticasLado; pretas: EstatisticasLado }
 }
 

@@ -1,50 +1,12 @@
-/** Cor com que o usuário jogou a partida. */
-export type CorPartida = 'brancas' | 'pretas'
-
-export type ResultadoPartida = 'vitoria' | 'empate' | 'derrota'
-
-export type Ritmo = 'bullet' | 'blitz' | 'rapida' | 'classica' | 'diaria'
-
-export interface Abertura {
-  /** Código ECO, usado pelo filtro de abertura. */
-  eco: string
-  /** Nome completo, como aparece na linha da tabela. */
-  nome: string
-  /** Nome curto, usado nas opções do seletor. */
-  curto: string
-  /** Apelido, usado nas frases e nos chips. */
-  apelido: string
-}
-
-/** Análise da partida: `nao` (sem análise), `sem-erros` ou com contagem de erros. */
-export type AnalisePartida =
-  | { estado: 'nao' }
-  | { estado: 'sem-erros' }
-  | { estado: 'com-erros'; graves: number; erros: number }
-
-export interface PartidaBiblioteca {
-  id: string
-  /** Data ISO (aaaa-mm-dd). */
-  data: string
-  cor: CorPartida
-  adversario: string
-  rating: number
-  resultado: ResultadoPartida
-  /** Placar da partida, do ponto de vista das brancas. */
-  placar: string
-  abertura: Abertura
-  ritmo: Ritmo
-  /** Controle de tempo, ex.: "5+3". */
-  tempo: string
-  lances: number
-  analise: AnalisePartida
-}
-
-export interface PeriodoBiblioteca {
-  id: string
-  inicio: string
-  fim: string
-}
+import type {
+  Abertura,
+  CorPartida,
+  PartidaBiblioteca,
+  PeriodoBiblioteca,
+  ResultadoPartida,
+  Ritmo,
+} from './tipos'
+import { PERIODO_PADRAO } from './dados'
 
 export const ABERTURAS = {
   siciliana: {
@@ -337,10 +299,14 @@ const PARTIDAS_FIXAS: PartidaBiblioteca[] = [
   },
 ]
 
-export const PERIODO_PADRAO = 'dez-2025-dez-2026'
+export { PERIODO_PADRAO }
 
+/** Períodos de exemplo, no lugar de `periodosBiblioteca(agora)`: a faixa do mockup (dez 2025 a dez 2026). */
 export const PERIODOS: PeriodoBiblioteca[] = [
   { id: PERIODO_PADRAO, inicio: '2025-12-01', fim: '2026-12-31' },
+  { id: 'ultimos-3-meses', inicio: '2026-09-04', fim: '2026-12-04' },
+  { id: 'ultimos-30-dias', inicio: '2026-11-04', fim: '2026-12-04' },
+  { id: 'tudo' },
 ]
 
 /** Repete um valor `n` vezes. */

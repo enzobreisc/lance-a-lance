@@ -15,8 +15,11 @@ export interface Resultado {
 export interface Variante extends Resultado {
   /** Nome da variante, como aparece na tabela. */
   nome: string
-  /** Lance que define a variante, em SAN inglês (ex.: 'Be3'). */
-  lance: string
+  /**
+   * Lance que define a variante, em SAN inglês (ex.: 'Be3'). Ausente quando a variante é a própria
+   * posição-base (dados reais) ou não há um lance comum depois da base.
+   */
+  lance?: string
 }
 
 export interface Abertura {
@@ -24,8 +27,8 @@ export interface Abertura {
   nome: string
   /** Nome curto, usado no resumo e no tabuleiro. */
   curta: string
-  /** Gênero gramatical de `curta` em português. */
-  genero: 'f' | 'm'
+  /** Gênero gramatical de `curta` em português. Ausente nos dados reais: frase neutra. */
+  genero?: 'f' | 'm'
   /** Lances até a posição-base, em SAN inglês. Termina no lance da cor oposta à da variante. */
   lances: string[]
   /** Variantes, da mais jogada para a menos. Os totais da abertura são a soma delas. */

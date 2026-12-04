@@ -1,0 +1,47 @@
+{
+  "games": [
+    {
+      "url": "https://www.chess.com/game/live/123456789",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.11.02\"]\n[Round \"-\"]\n[White \"xadrezista\"]\n[Black \"rival2\"]\n[Result \"1-0\"]\n[UTCDate \"2026.11.02\"]\n[UTCTime \"19:30:15\"]\n[WhiteElo \"1510\"]\n[BlackElo \"1490\"]\n[TimeControl \"300+2\"]\n[Termination \"xadrezista won by checkmate\"]\n[ECO \"C50\"]\n[Link \"https://www.chess.com/game/live/123456789\"]\n\n1. e4 {[%clk 0:05:00]} 1... e5 {[%clk 0:05:00]} 2. Bc4 {[%clk 0:04:58]} 2... Nc6 {[%clk 0:04:57]} 3. Qh5 {[%clk 0:04:40]} 3... Nf6 {[%clk 0:04:55]} 4. Qxf7# {[%clk 0:04:38]} 1-0\n",
+      "time_control": "300+2",
+      "end_time": 1793648400,
+      "rules": "chess",
+      "time_class": "blitz",
+      "initial_setup": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+      "white": { "username": "xadrezista", "rating": 1510, "result": "win" },
+      "black": { "username": "rival2", "rating": 1490, "result": "checkmated" }
+    },
+    {
+      "url": "https://www.chess.com/game/daily/987654321",
+      "pgn": "[Event \"Daily Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.11.18\"]\n[Round \"-\"]\n[White \"Rival3\"]\n[Black \"xadrezista\"]\n[Result \"0-1\"]\n[TimeControl \"1/259200\"]\n[WhiteElo \"1600\"]\n[BlackElo \"1575\"]\n[Termination \"xadrezista won by resignation\"]\n[ECO \"D00\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 0-1\n",
+      "time_control": "1/259200",
+      "end_time": 1795176000,
+      "rules": "chess",
+      "time_class": "daily",
+      "white": { "username": "Rival3", "rating": 1600, "result": "resigned" },
+      "black": { "username": "xadrezista", "rating": 1575, "result": "win" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/123456790",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.11.10\"]\n[White \"xadrezista\"]\n[Black \"rival4\"]\n[Result \"1-0\"]\n[TimeControl \"180+0\"]\n[SetUp \"1\"]\n[Variant \"Chess960\"]\n[FEN \"bqnb1rkr/pp3ppp/3ppn2/2p5/5P2/P2P4/NPP1P1PP/BQ1BNRKR w HFhf - 2 9\"]\n\n1. f5 1-0\n",
+      "time_control": "180",
+      "end_time": 1794400000,
+      "rules": "chess960",
+      "time_class": "blitz",
+      "initial_setup": "bqnb1rkr/pp3ppp/3ppn2/2p5/5P2/P2P4/NPP1P1PP/BQ1BNRKR w HFhf - 2 9",
+      "white": { "username": "xadrezista", "rating": 1500, "result": "win" },
+      "black": { "username": "rival4", "rating": 1480, "result": "resigned" }
+    },
+    {
+      "url": "https://www.chess.com/game/live/123456791",
+      "pgn": "[Event \"Live Chess\"]\n[Site \"Chess.com\"]\n[Date \"2026.11.12\"]\n[White \"xadrezista\"]\n[Black \"rival5\"]\n[Result \"*\"]\n[TimeControl \"600+0\"]\n\n*\n",
+      "time_control": "600",
+      "end_time": 1794500000,
+      "rules": "chess",
+      "time_class": "rapid",
+      "white": { "username": "xadrezista", "rating": 1500, "result": "abandoned" },
+      "black": { "username": "rival5", "rating": 1480, "result": "abandoned" }
+    }
+  ]
+}

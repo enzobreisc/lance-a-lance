@@ -4,21 +4,6 @@
  * notação, contador, faixas e selos seguem os keyframes originais em CSS.
  */
 
-@property --n {
-  syntax: '<integer>';
-  initial-value: 0;
-  inherits: false;
-}
-
-@keyframes lal-count {
-  from {
-    --n: 0;
-  }
-  to {
-    --n: var(--to);
-  }
-}
-
 @keyframes lal-rise {
   from {
     clip-path: inset(100% 0 0 0);
@@ -267,6 +252,21 @@
   }
 }
 
+@keyframes imdn11 {
+  0%,
+  81.812% {
+    opacity: 0.28;
+  }
+  81.875%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion,
   .motion *,
@@ -402,7 +402,6 @@
 
 .contagemValor {
   counter-reset: n var(--n);
-  animation: lal-count 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s both;
 }
 
 .contagemValor::after {
@@ -726,6 +725,10 @@
 
 .tok10 {
   animation: imdn10 16s linear 1 both;
+}
+
+.tok11 {
+  animation: imdn11 16s linear 1 both;
 }
 
 .legenda {

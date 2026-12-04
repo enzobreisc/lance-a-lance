@@ -1,12 +1,12 @@
-import {
-  PARTIDAS,
-  PERIODOS,
-  PERIODO_PADRAO,
-  type CorPartida,
-  type PartidaBiblioteca,
-  type ResultadoPartida,
-  type Ritmo,
-} from './fixtures'
+import { PERIODO_PADRAO } from './dados'
+import type {
+  CorPartida,
+  PartidaBiblioteca,
+  PeriodoBiblioteca,
+  PeriodoId,
+  ResultadoPartida,
+  Ritmo,
+} from './tipos'
 
 /** Quantas partidas a tabela mostra por página. */
 export const POR_PAGINA = 12
@@ -21,8 +21,8 @@ export interface Filtros {
   ritmos: Ritmo[]
   /** `todas` ou o código ECO da abertura. */
   abertura: 'todas' | string
-  /** Id de um período de `PERIODOS`. */
-  periodo: string
+  /** Id de um dos períodos de `periodosBiblioteca`. */
+  periodo: PeriodoId
 }
 
 export interface EstadoBiblioteca {
@@ -41,19 +41,24 @@ export const FILTROS_PADRAO: Filtros = {
 
 export const ESTADO_PADRAO: EstadoBiblioteca = { filtros: FILTROS_PADRAO, busca: '' }
 
-/** Partidas que passam em todos os filtros e na busca por adversário. */
+/**
+ * Partidas que passam em todos os filtros e na busca por adversário. `periodos` é a lista de
+ * `periodosBiblioteca(agora)`. Período sem `inicio` não tem limite inferior (partidas sem data entram).
+ */
 export function filtrar(
   partidas: PartidaBiblioteca[],
   { filtros, busca }: EstadoBiblioteca,
+  periodos: PeriodoBiblioteca[],
 ): PartidaBiblioteca[] {
-  const periodo = PERIODOS.find((item) => item.id === filtros.periodo)
+  const periodo = periodos.find((item) => item.id === filtros.periodo)
   const termo = busca.trim().toLocaleLowerCase('pt-BR')
   return partidas.filter((partida) => {
     if (filtros.cor !== 'todas' && partida.cor !== filtros.cor) return false
     if (!filtros.resultados.includes(partida.resultado)) return false
     if (!filtros.ritmos.includes(partida.ritmo)) return false
     if (filtros.abertura !== 'todas' && partida.abertura.eco !== filtros.abertura) return false
-    if (periodo && (partida.data < periodo.inicio || partida.data > periodo.fim)) return false
+    if (periodo?.inicio !== undefined && partida.data < periodo.inicio) return false
+    if (periodo?.fim !== undefined && partida.data > periodo.fim) return false
     if (termo && !partida.adversario.toLocaleLowerCase('pt-BR').includes(termo)) return false
     return true
   })
@@ -62,13 +67,6 @@ export function filtrar(
 /** Quantas partidas têm análise entre as que passam no filtro. */
 export function analisadas(partidas: PartidaBiblioteca[]): number {
   return partidas.filter((partida) => partida.analise.estado !== 'nao').length
-}
-
-/** Aberturas distintas da biblioteca, ordenadas pelo código ECO. */
-export function aberturasDisponiveis(): PartidaBiblioteca['abertura'][] {
-  const porEco = new Map<string, PartidaBiblioteca['abertura']>()
-  for (const partida of PARTIDAS) porEco.set(partida.abertura.eco, partida.abertura)
-  return [...porEco.values()].sort((a, b) => a.eco.localeCompare(b.eco))
 }
 
 /**

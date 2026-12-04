@@ -41,7 +41,7 @@ function mediaReduzida(): MediaQueryList | undefined {
   return window.matchMedia('(prefers-reduced-motion: reduce)')
 }
 
-function useReduzirMovimento(): boolean {
+export function useReduzirMovimento(): boolean {
   const [reduzir, setReduzir] = useState(() => mediaReduzida()?.matches === true)
 
   useEffect(() => {

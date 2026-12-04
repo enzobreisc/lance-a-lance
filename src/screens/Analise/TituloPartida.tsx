@@ -22,8 +22,12 @@ export function TituloPartida({
         <span>
           <span className={styles.destaque}>{dados.eco}</span> {dados.abertura}
         </span>
-        <span>{`${dados.local}, ${dados.ano}`}</span>
-        <span>{dados.evento}</span>
+        <span>
+          {[dados.local, dados.ano]
+            .filter((parte) => parte !== undefined && parte !== '')
+            .join(', ')}
+        </span>
+        {dados.evento && <span>{dados.evento}</span>}
         <span className={styles.destaque}>{dados.resultado}</span>
         <span>{t('lancesTotal', { n: lancesTotal })}</span>
       </div>

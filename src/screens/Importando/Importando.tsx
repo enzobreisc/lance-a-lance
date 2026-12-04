@@ -1,27 +1,30 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { navigate } from '../../app/router'
-import { useT, type Vars } from '../../i18n'
+import { cancelarImportacao, iniciarImportacao, useImportacao } from '../../dados/importar'
+import { useLocale, useT, type Vars } from '../../i18n'
 import importando, { type ImportandoKey } from '../../i18n/importando'
 import { Board } from '../../ui/Board'
+import { Button } from '../../ui/Button'
 import { cx } from '../../ui/cx'
 import { Header } from '../../ui/Header'
 import { PieceSwatch } from '../../ui/PieceSwatch'
 import { ResultMark } from '../../ui/ResultMark'
 import {
-  IMPORTACAO,
+  montarImportacao,
+  type Importacao,
   type MesImportacao,
+  type PartidaLida,
   type PartidaRecente,
-  type ResultadoPartida,
-} from './fixtures'
-import { montarPosicoes, posicaoEm, useReplay } from './replay'
+} from './dados'
+import { montarPosicoes, posicaoEm, useReduzirMovimento, useReplay } from './replay'
 import styles from './Importando.module.css'
-import { Button } from '../../ui/Button'
 
 type Tr = (chave: ImportandoKey, vars?: Vars) => string
 
-const POSICOES = montarPosicoes(IMPORTACAO.lances)
+/** Meses buscados quando o usuário amplia a importação. */
+const MESES_AMPLIADOS = 24
 
-const RESULTADO: Record<ResultadoPartida, 'win' | 'draw' | 'loss'> = {
+const RESULTADO: Record<PartidaRecente['resultado'], 'win' | 'draw' | 'loss'> = {
   vitoria: 'win',
   empate: 'draw',
   derrota: 'loss',
@@ -38,9 +41,13 @@ function lanceNoIdioma(san: string, t: Tr): string {
 
 function Mes({ item, t }: { item: MesImportacao; t: Tr }) {
   const mes = t(`mes.${item.mes}`)
-  if (item.situacao === 'fila') {
+  if (item.situacao === 'fila' || item.situacao === 'erro') {
+    const rotulo =
+      item.situacao === 'fila'
+        ? t('aria.mesFila', { mes, ano: item.ano })
+        : t('aria.mesErro', { mes, ano: item.ano })
     return (
-      <li aria-label={t('aria.mesFila', { mes, ano: item.ano })} className={styles.mes}>
+      <li aria-label={rotulo} className={styles.mes}>
         <span className={styles.mesTexto}>{mes}</span>
       </li>
     )
@@ -99,10 +106,10 @@ function Recente({ partida, indice, t }: { partida: PartidaRecente; indice: numb
   )
 }
 
-function Notacao({ t }: { t: Tr }) {
+function Notacao({ lances, t }: { lances: readonly string[]; t: Tr }) {
   return (
     <p className={cx(styles.notacao, styles.motion)}>
-      {IMPORTACAO.lances.map((san, k) => (
+      {lances.map((san, k) => (
         <span key={k} className={styles[`tok${k}`]}>
           {k % 2 === 0 ? `${k / 2 + 1}. ` : ''}
           {lanceNoIdioma(san, t)}
@@ -113,45 +120,57 @@ function Notacao({ t }: { t: Tr }) {
 }
 
 function Tabuleiro({
-  posicao,
+  fen,
+  lastMove,
+  orientacao,
   label,
 }: {
-  posicao: { fen: string; lastMove?: [string, string] }
+  fen: string
+  lastMove?: [string, string]
+  orientacao: 'white' | 'black'
   label: string
 }) {
   return (
     <div className={cx(styles.tabuleiro, styles.motion)}>
       <Board
-        fen={posicao.fen}
-        orientation="black"
+        fen={fen}
+        orientation={orientacao}
         animationMs={350}
-        lastMove={posicao.lastMove}
+        lastMove={lastMove}
         label={label}
       />
     </div>
   )
 }
 
-export function Importando() {
+/** Texto do tabuleiro e da legenda para o último lance repassado, ex.: "6. Be3". */
+function ultimoNoIdioma(lendo: PartidaLida, t: Tr): string | undefined {
+  const ultimo = lendo.ultimo
+  if (!ultimo) return undefined
+  const marca = ultimo.brancas ? '.' : '...'
+  return `${ultimo.numero}${marca} ${lanceNoIdioma(ultimo.san, t)}`
+}
+
+export interface ImportandoViewProps {
+  /** Visão já com a partida que está sendo repassada (ver o contêiner). */
+  visao: Importacao
+  /** Estado do ciclo de reprodução do tabuleiro. */
+  replay: { ciclo: number; aplicados: number }
+  onAmpliar: () => void
+  onCancelar: () => void
+}
+
+/** Tela Importando, sem dados próprios: recebe a visão pronta. */
+export function ImportandoView({ visao, replay, onAmpliar, onCancelar }: ImportandoViewProps) {
   const t = useT(importando)
-  const { ciclo, aplicados } = useReplay(IMPORTACAO.lances.length)
-  const posicao = posicaoEm(POSICOES, aplicados)
-  const {
-    fonte,
-    jogador,
-    mesesTotal,
-    mesesFeitos,
-    partidasImportadas,
-    meses,
-    recentes,
-    lendo,
-    aberturaLida,
-  } = IMPORTACAO
+  const { ciclo, aplicados } = replay
+  const { lendo, mesesTotal, mesesFeitos, partidasImportadas } = visao
+  const posicoes = useMemo(() => montarPosicoes(lendo?.lances ?? []), [lendo])
+  const posicao = posicaoEm(posicoes, aplicados)
   const progresso = t('progresso.valor', { feitos: mesesFeitos, total: mesesTotal })
-  const contagemEstilo = {
-    '--to': String(partidasImportadas),
-    '--n': String(partidasImportadas),
-  } as CSSProperties
+  const percentual = mesesTotal === 0 ? 0 : (mesesFeitos / mesesTotal) * 100
+  const contagemEstilo = { '--n': String(partidasImportadas) } as CSSProperties
+  const ultimo = lendo ? ultimoNoIdioma(lendo, t) : undefined
 
   return (
     <>
@@ -165,18 +184,20 @@ export function Importando() {
         aria-valuetext={progresso}
         className={cx(styles.progresso, styles.motion)}
       >
-        <span className={styles.progressoFeito} />
-        <span className={styles.progressoBase}>
+        <span className={styles.progressoFeito} style={{ width: `${percentual}%` }} />
+        <span className={styles.progressoBase} style={{ left: `${percentual}%` }}>
           <span className={styles.progressoScan} />
         </span>
       </div>
       <main className={styles.main}>
         <div className={styles.colEsq}>
           <div className={styles.titulo}>
-            <div className={styles.origem}>{t('origem', { fonte })}</div>
+            <div className={styles.origem}>
+              {t('origem', { fonte: visao.fonte, n: mesesTotal })}
+            </div>
             <h1 className={styles.h1}>
               {t('titulo')} <span className={styles.soDesk}>{t('titulo.resto')} </span>
-              <span className={styles.nomeTitulo}>{jogador}</span>
+              <span className={styles.nomeTitulo}>{visao.jogador}</span>
             </h1>
           </div>
 
@@ -190,23 +211,27 @@ export function Importando() {
                 >
                   <span
                     aria-hidden="true"
-                    className={cx(styles.contagemValor, styles.motion)}
+                    className={styles.contagemValor}
                     style={contagemEstilo}
                   />
                 </span>
                 <span className={styles.contadorTexto}>
                   {t('contador.partidas')}
                   <span className={styles.soDesk}> {t('contador.importadas')}</span>
-                  <br className={styles.soDesk} />
-                  <span className={cx(styles.muted, styles.soDesk)}>
-                    {t('contador.agoraLendo', { mes: IMPORTACAO.mesAtualNome })}
-                  </span>
+                  {visao.mesAtualNome && (
+                    <>
+                      <br className={styles.soDesk} />
+                      <span className={cx(styles.muted, styles.soDesk)}>
+                        {t('contador.agoraLendo', { mes: visao.mesAtualNome })}
+                      </span>
+                    </>
+                  )}
                 </span>
               </div>
               <span className={styles.valorProgresso}>{progresso}</span>
             </div>
             <ol aria-label={t('meses.rotulo')} className={cx(styles.meses, styles.motion)}>
-              {meses.map((item) => (
+              {visao.meses.map((item) => (
                 <Mes key={`${item.ano}-${item.mes}`} item={item} t={t} />
               ))}
             </ol>
@@ -222,9 +247,9 @@ export function Importando() {
               </span>
             </div>
             <ul className={cx(styles.lista, styles.motion)}>
-              {recentes.map((partida, indice) => (
+              {visao.recentes.map((partida, indice) => (
                 <Recente
-                  key={`${partida.dia}-${partida.jogador}`}
+                  key={`${indice}-${partida.dia}-${partida.jogador}`}
                   partida={partida}
                   indice={indice}
                   t={t}
@@ -237,27 +262,38 @@ export function Importando() {
         <div className={styles.colDir}>
           <section className={styles.cartao}>
             <div className={styles.lado}>
-              <div className={styles.lendo}>
-                <span className={styles.lendoRotulo}>
-                  {t('lendo.rotulo', { dia: lendo.dia, mes: t(`mes.${lendo.mes}`) })}
-                </span>
-                <span className={styles.lendoNomes}>
-                  <span className={styles.nome}>{lendo.jogadores[0]}</span>{' '}
-                  <span className={styles.muted}>{t('lendo.vs')}</span>{' '}
-                  <span className={styles.nome}>{lendo.jogadores[1]}</span>
-                </span>
-              </div>
+              {lendo && (
+                <div className={styles.lendo}>
+                  <span className={styles.lendoRotulo}>
+                    {t('lendo.rotulo', { dia: lendo.dia, mes: t(`mes.${lendo.mes}`) })}
+                  </span>
+                  <span className={styles.lendoNomes}>
+                    <span className={styles.nome}>{lendo.jogadores[0]}</span>{' '}
+                    <span className={styles.muted}>{t('lendo.vs')}</span>{' '}
+                    <span className={styles.nome}>{lendo.jogadores[1]}</span>
+                  </span>
+                </div>
+              )}
               <div className={styles.notacaoBloco}>
-                <Notacao key={ciclo} t={t} />
-                <span className={cx(styles.legenda, styles.soDesk)}>
-                  <span className={styles.eco}>{aberturaLida.eco}</span> {aberturaLida.nome}
-                </span>
+                {lendo && <Notacao key={ciclo} lances={lendo.lances} t={t} />}
+                {lendo && (
+                  <span className={cx(styles.legenda, styles.soDesk)}>
+                    <span className={styles.eco}>{lendo.eco}</span> {lendo.nome}
+                    {lendo.ultimo && <>, {t('legenda.ate', { n: lendo.ultimo.numero })}</>}
+                  </span>
+                )}
               </div>
             </div>
             <Tabuleiro
               key={ciclo}
-              posicao={posicao}
-              label={t('tabuleiro', { abertura: aberturaLida.nome, lance: aberturaLida.ate })}
+              fen={posicao.fen}
+              lastMove={posicao.lastMove}
+              orientacao={lendo?.orientacao ?? 'white'}
+              label={
+                lendo && ultimo
+                  ? t('tabuleiro', { abertura: lendo.nome, lance: ultimo })
+                  : t('tabuleiro.inicial')
+              }
             />
           </section>
 
@@ -268,17 +304,11 @@ export function Importando() {
               <Button variant="secondary" size={44} onClick={() => navigate('/biblioteca')}>
                 {t('acao.biblioteca')}
               </Button>
-              {/* fase 3: ampliar o período */}
-              <Button variant="secondary" size={44}>
+              <Button variant="secondary" size={44} onClick={onAmpliar}>
                 {t('acao.ampliar')}
               </Button>
             </div>
-            <Button
-              variant="link"
-              size={36}
-              className={styles.acaoAlinhada}
-              onClick={() => navigate('/')}
-            >
+            <Button variant="link" size={36} className={styles.acaoAlinhada} onClick={onCancelar}>
               {t('acao.cancelarImportacao')}
             </Button>
           </section>
@@ -288,11 +318,10 @@ export function Importando() {
               {t('acao.biblioteca')}
             </Button>
             <div className={styles.celLinha}>
-              {/* fase 3: ampliar o período */}
-              <Button variant="link" size={44}>
+              <Button variant="link" size={44} onClick={onAmpliar}>
                 {t('acao.ampliar')}
               </Button>
-              <Button variant="link" size={44} onClick={() => navigate('/')}>
+              <Button variant="link" size={44} onClick={onCancelar}>
                 {t('acao.cancelar')}
               </Button>
             </div>
@@ -300,5 +329,61 @@ export function Importando() {
         </div>
       </main>
     </>
+  )
+}
+
+/**
+ * Tela Importando: lê a importação em curso. Sem importação, volta ao Início; quando termina sem
+ * erro, vai para a biblioteca; com erro, volta ao Início, que mostra a mensagem.
+ */
+export function Importando() {
+  const { locale } = useLocale()
+  const progresso = useImportacao()
+  const cancelado = useRef(false)
+  const visao = useMemo(
+    () => (progresso ? montarImportacao(progresso, locale) : undefined),
+    [progresso, locale],
+  )
+  const alvo = visao?.lendo
+
+  // O tabuleiro só troca de partida no início do ciclo seguinte (ou na hora, com movimento reduzido).
+  const reduzir = useReduzirMovimento()
+  const [exibido, setExibido] = useState<PartidaLida | undefined>(alvo)
+  const [cicloVisto, setCicloVisto] = useState(0)
+  const { ciclo, aplicados } = useReplay(exibido?.lances.length ?? 0)
+  if (ciclo !== cicloVisto || (reduzir && alvo?.id !== exibido?.id)) {
+    setCicloVisto(ciclo)
+    setExibido(alvo)
+  }
+
+  useEffect(() => {
+    if (progresso === undefined) {
+      navigate('/')
+      return
+    }
+    if (!progresso.concluida || cancelado.current) return
+    navigate(progresso.erro === undefined ? '/biblioteca' : '/')
+  }, [progresso])
+
+  if (!progresso || !visao) return null
+
+  function ampliar() {
+    if (!progresso) return
+    iniciarImportacao(progresso.fonte, progresso.usuario, MESES_AMPLIADOS)
+  }
+
+  function cancelar() {
+    cancelado.current = true
+    cancelarImportacao()
+    navigate('/')
+  }
+
+  return (
+    <ImportandoView
+      visao={{ ...visao, lendo: exibido }}
+      replay={{ ciclo, aplicados }}
+      onAmpliar={ampliar}
+      onCancelar={cancelar}
+    />
   )
 }

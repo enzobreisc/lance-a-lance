@@ -1,14 +1,17 @@
 import { useT } from '../../i18n'
 import biblioteca from '../../i18n/biblioteca'
-import { PERIODOS, type CorPartida, type ResultadoPartida, type Ritmo } from './fixtures'
-import { RESULTADOS, RITMOS, aberturasDisponiveis, type Contagens, type Filtros } from './filtros'
+import { RESULTADOS, RITMOS, type Contagens, type Filtros } from './filtros'
+import type { Abertura, CorPartida, PeriodoBiblioteca, ResultadoPartida, Ritmo } from './tipos'
 import styles from './Biblioteca.module.css'
 
 interface CamposProps {
   filtros: Filtros
   onChange: (filtros: Filtros) => void
-  rotuloPeriodo: (id: string) => string
+  rotuloPeriodo: (id: PeriodoBiblioteca['id']) => string
   contagem: Contagens
+  /** Aberturas da biblioteca, de `aberturasDisponiveis`. */
+  aberturas: Abertura[]
+  periodos: PeriodoBiblioteca[]
 }
 
 const CORES: ('todas' | CorPartida)[] = ['todas', 'brancas', 'pretas']
@@ -20,9 +23,15 @@ const COR_CHAVE: Record<'todas' | CorPartida, 'cor.todas' | 'cor.brancas' | 'cor
 }
 
 /** Os filtros da Biblioteca: cor, resultado, ritmo, abertura e período. Usado na coluna e no painel do celular. */
-export function Campos({ filtros, onChange, rotuloPeriodo, contagem }: CamposProps) {
+export function Campos({
+  filtros,
+  onChange,
+  rotuloPeriodo,
+  contagem,
+  aberturas,
+  periodos,
+}: CamposProps) {
   const t = useT(biblioteca)
-  const aberturas = aberturasDisponiveis()
 
   function alternarResultado(resultado: ResultadoPartida) {
     const proximos = filtros.resultados.includes(resultado)
@@ -111,9 +120,12 @@ export function Campos({ filtros, onChange, rotuloPeriodo, contagem }: CamposPro
         <select
           className={styles.select}
           value={filtros.periodo}
-          onChange={(event) => onChange({ ...filtros, periodo: event.target.value })}
+          onChange={(event) => {
+            const escolhido = periodos.find((item) => item.id === event.target.value)
+            if (escolhido) onChange({ ...filtros, periodo: escolhido.id })
+          }}
         >
-          {PERIODOS.map((periodo) => (
+          {periodos.map((periodo) => (
             <option key={periodo.id} value={periodo.id}>
               {rotuloPeriodo(periodo.id)}
             </option>

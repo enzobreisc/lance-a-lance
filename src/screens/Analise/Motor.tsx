@@ -1,7 +1,7 @@
 import { useLocale, useT } from '../../i18n'
 import analise from '../../i18n/analise'
 import { formatarAvaliacao, sanLocal } from './game'
-import type { PartidaDados } from './fixtures'
+import type { LinhaMotorDados } from './fixtures'
 import styles from './Motor.module.css'
 
 /** Estado "Analisando": progresso do motor. No celular não tem título próprio. */
@@ -10,7 +10,10 @@ export function ProgressoMotor({
   analisadas,
   total,
   lancesTotal,
-  dados,
+  profundidade,
+  segundosPorLance,
+  titulo,
+  faltam,
   onParar,
   parado,
 }: {
@@ -18,14 +21,18 @@ export function ProgressoMotor({
   analisadas: number
   total: number
   lancesTotal: number
-  dados: PartidaDados
+  profundidade: number
+  segundosPorLance: number
+  /** Título do cartão no desktop, ex.: "Stockfish 17 · no navegador". */
+  titulo: string
+  /** Texto do rodapé: quanto falta, estimado ou o da fixture. */
+  faltam: string
   onParar: () => void
   parado: boolean
 }) {
   const t = useT(analise)
   const { locale } = useLocale()
   const atual = Math.ceil(analisadas / 2)
-  const { profundidade, segundosPorLance } = dados.motor.progresso
   const segundos = segundosPorLance.toLocaleString(locale === 'pt' ? 'pt-BR' : 'en', {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
@@ -58,7 +65,7 @@ export function ProgressoMotor({
         <span className={styles.preenchido} style={{ width: `${percentual}%` }} />
       </div>
       <div className={styles.rodape}>
-        <span>{t('faltam')}</span>
+        <span>{faltam}</span>
         <button type="button" className={styles.parar} onClick={onParar} disabled={parado}>
           {t('parar')}
         </button>
@@ -72,32 +79,40 @@ export function ProgressoMotor({
   return (
     <section className={styles.cartao}>
       <div className={styles.cabecalho}>
-        <h2 className={styles.titulo}>{t('motorNavegador')}</h2>
+        <h2 className={styles.titulo}>{titulo}</h2>
       </div>
       {cartao}
     </section>
   )
 }
 
-/** Linhas do motor para a posição do melhor lance (só no desktop). */
-export function LinhasMotor({ dados }: { dados: PartidaDados }) {
+/** Linhas do motor para a posição atual (só no desktop). */
+export function LinhasMotor({
+  titulo,
+  profundidade,
+  linhas,
+}: {
+  titulo: string
+  profundidade: number
+  linhas: LinhaMotorDados[]
+}) {
   const t = useT(analise)
   return (
     <section className={styles.cartao}>
       <div className={styles.cabecalho}>
-        <h2 className={styles.titulo}>{t('motor')}</h2>
+        <h2 className={styles.titulo}>{titulo}</h2>
         <span className={styles.profundidade}>
           {t('profundidadeLinhas', {
-            profundidade: dados.motor.profundidade,
-            linhas: dados.motor.linhas.length,
+            profundidade,
+            linhas: linhas.length,
           })}
         </span>
       </div>
       <div className={styles.lista}>
-        {dados.motor.linhas.map((linha, indice) => (
+        {linhas.map((linha, indice) => (
           <div key={indice} className={styles.linha}>
             <span className={indice === 0 ? styles.avaliacaoMelhor : styles.avaliacao}>
-              {formatarAvaliacao(linha.avaliacao)}
+              {formatarAvaliacao(linha.avaliacao, linha.mate)}
             </span>
             <span className={indice === 0 ? styles.pv : styles.pvSecundaria}>
               {linha.pv

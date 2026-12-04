@@ -1,19 +1,33 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { navigate } from '../../app/router'
+import { lerPgn } from '../../core/sources/pgn'
+import type { Fonte } from '../../core/types'
+import { useBiblioteca } from '../../dados/biblioteca'
+import {
+  importarPgn,
+  iniciarImportacao,
+  lerImportacao,
+  limparErroImportacao,
+} from '../../dados/importar'
 import { Board } from '../../ui/Board'
 import { Button } from '../../ui/Button'
 import { cx } from '../../ui/cx'
 import { Header } from '../../ui/Header'
 import { ResultBar } from '../../ui/ResultBar'
 import { Segmented } from '../../ui/Segmented'
-import { usuarioAtual } from '../../fixtures/usuario'
-import { useT } from '../../i18n'
+import { useT, type Vars } from '../../i18n'
 import inicio, { type InicioKey } from '../../i18n/inicio'
-import { exemploInicio, fenDeLances, USUARIO_SUGERIDO, usuarioInexistente } from './fixtures'
+import {
+  campoDoPerfil,
+  erroDaImportacao,
+  mesesDoPeriodo,
+  PERIODOS,
+  type Conta,
+  type ErroTela,
+  type Periodo,
+} from './dados'
+import { exemploInicio, fenDeLances } from './fixtures'
 import styles from './Inicio.module.css'
-
-type Conta = 'lichess' | 'chesscom'
-type Fonte = Conta | 'pgn'
 
 interface TextosConta {
   nome: InicioKey
@@ -34,32 +48,105 @@ const CONTA: Record<Conta, TextosConta> = {
   },
 }
 
+const TEXTO_ERRO: Record<Exclude<ErroTela['tipo'], 'usuario-inexistente'>, InicioKey> = {
+  rede: 'erro.rede',
+  limite: 'erro.limite',
+  desconhecido: 'erro.desconhecido',
+  pgn: 'erro.pgn',
+}
+
 const ERRO_ID = 'erro-usuario'
 
 const FEN_EXEMPLO = fenDeLances(exemploInicio.posicao.lances)
 const { vitorias, empates, derrotas, aproveitamento } = exemploInicio.resultados
 const TOTAL_PARTIDAS = vitorias + empates + derrotas
 
-/** Tela de Início: formulário de importação, com o estado de usuário não encontrado. */
+type Tr = (chave: InicioKey, vars?: Vars) => string
+
+/** Texto do erro: a mensagem de usuário inexistente cita o nome digitado e a fonte. */
+function textoDoErro(erro: ErroTela, t: Tr): ReactNode {
+  if (erro.tipo !== 'usuario-inexistente') return t(TEXTO_ERRO[erro.tipo])
+  return (
+    <>
+      {t('erro.naoExiste')} <span className={styles.mono}>{erro.usuario.trim()}</span>{' '}
+      {t('erro.noFonte', { fonte: t(CONTA[erro.fonte].nome) })}
+    </>
+  )
+}
+
+/** Tela de Início: formulário de importação e o exemplo da abertura. */
 export function Inicio() {
   const t = useT(inicio)
-  const [fonte, setFonte] = useState<Fonte>('lichess')
-  const [usuario, setUsuario] = useState(usuarioAtual.nome)
-  const [erro, setErro] = useState(false)
+  const biblioteca = useBiblioteca()
+  const perfil = biblioteca.perfil
+
+  // Uma falha da importação anterior (que terminou na tela Importando) aparece aqui, com o nome que foi
+  // digitado. Editar o campo ou trocar de aba a tira.
+  const [falha] = useState(() => erroDaImportacao(lerImportacao()))
+  const [fonte, setFonte] = useState<Fonte>(falha?.fonte ?? 'lichess')
+  const [usuario, setUsuario] = useState(falha?.usuario ?? '')
+  const [periodo, setPeriodo] = useState<Periodo>('12m')
+  const [arquivo, setArquivo] = useState<File | undefined>()
+  const [erro, setErro] = useState<ErroTela | undefined>(falha)
+  // Depois de o usuário mexer no formulário, o perfil salvo não sobrescreve o que ele digitou.
+  const tocado = useRef(falha !== undefined)
+
+  // A falha aparece uma vez: depois de lida, sai do estado da importação.
+  useEffect(() => {
+    if (falha) limparErroImportacao()
+  }, [falha])
+
+  useEffect(() => {
+    if (tocado.current || !perfil) return
+    const campo = campoDoPerfil(perfil)
+    setFonte(campo.fonte)
+    setUsuario(campo.usuario)
+  }, [perfil])
 
   const conta = fonte === 'pgn' ? null : CONTA[fonte]
+  const erroUsuario = erro?.tipo === 'usuario-inexistente'
 
   function escolherFonte(proxima: Fonte) {
+    tocado.current = true
     setFonte(proxima)
-    setErro(false)
+    setErro(undefined)
   }
 
-  function enviar(event: FormEvent<HTMLFormElement>) {
+  function alterarUsuario(valor: string) {
+    tocado.current = true
+    setUsuario(valor)
+    setErro(undefined)
+  }
+
+  function alterarArquivo(event: { target: { files: FileList | null } }) {
+    setArquivo(event.target.files?.[0])
+    setErro(undefined)
+  }
+
+  async function importarArquivo(escolhido: File) {
+    try {
+      const texto = await escolhido.text()
+      // Confere antes de importar: importarPgn apaga a biblioteca de outro usuário antes de gravar.
+      if (lerPgn(texto).partidas.length === 0) {
+        setErro({ tipo: 'pgn', fonte: 'pgn', usuario: '' })
+        return
+      }
+      await importarPgn(texto)
+      navigate('/biblioteca')
+    } catch {
+      setErro({ tipo: 'desconhecido', fonte: 'pgn', usuario: '' })
+    }
+  }
+
+  async function enviar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (conta && usuarioInexistente(usuario)) {
-      setErro(true)
+    if (fonte === 'pgn') {
+      if (arquivo) await importarArquivo(arquivo)
       return
     }
+    const nome = usuario.trim()
+    if (nome === '') return
+    iniciarImportacao(fonte, nome, mesesDoPeriodo(periodo))
     navigate('/importando')
   }
 
@@ -93,30 +180,40 @@ export function Inicio() {
                   {t(conta.campo)}
                   <input
                     type="text"
-                    className={cx(styles.entrada, erro && styles.entradaErro)}
+                    className={cx(styles.entrada, erroUsuario && styles.entradaErro)}
                     value={usuario}
-                    aria-invalid={erro || undefined}
+                    aria-invalid={erroUsuario || undefined}
                     aria-describedby={erro ? ERRO_ID : undefined}
-                    onChange={(event) => {
-                      setUsuario(event.target.value)
-                      setErro(false)
-                    }}
+                    onChange={(event) => alterarUsuario(event.target.value)}
                   />
                 </label>
               ) : (
                 <label className={styles.campo}>
                   {t('campo.pgn')}
-                  <input type="file" accept=".pgn" className={styles.entrada} />
+                  <input
+                    type="file"
+                    accept=".pgn"
+                    className={styles.entrada}
+                    aria-describedby={erro ? ERRO_ID : undefined}
+                    onChange={alterarArquivo}
+                  />
                 </label>
               )}
 
               {conta && (
                 <label className={styles.campoPeriodo}>
                   {t('periodo')}
-                  <select className={styles.seletor}>
-                    <option>{t('periodo.12m')}</option>
-                    <option>{t('periodo.24m')}</option>
-                    <option>{t('periodo.tudo')}</option>
+                  <select
+                    className={styles.seletor}
+                    value={periodo}
+                    onChange={(event) => {
+                      const escolhido = PERIODOS.find((p) => p === event.target.value)
+                      if (escolhido) setPeriodo(escolhido)
+                    }}
+                  >
+                    <option value="12m">{t('periodo.12m')}</option>
+                    <option value="24m">{t('periodo.24m')}</option>
+                    <option value="tudo">{t('periodo.tudo')}</option>
                   </select>
                 </label>
               )}
@@ -126,7 +223,7 @@ export function Inicio() {
               </Button>
             </div>
 
-            {erro && conta && (
+            {erro && (
               <p id={ERRO_ID} className={styles.erro}>
                 <span className={styles.iconeErro}>
                   <svg
@@ -146,12 +243,7 @@ export function Inicio() {
                     <line x1="12" y1="16" x2="12.01" y2="16" />
                   </svg>
                 </span>
-                <span>
-                  {t('erro.naoExiste')} <span className={styles.mono}>{usuario.trim()}</span>{' '}
-                  {t('erro.noFonte', { fonte: t(conta.nome) })}{' '}
-                  <span className={styles.monoForte}>{USUARIO_SUGERIDO}</span>
-                  {t('erro.fim')}
-                </span>
+                <span>{textoDoErro(erro, t)}</span>
               </p>
             )}
 

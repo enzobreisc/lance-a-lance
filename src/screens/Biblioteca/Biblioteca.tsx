@@ -1,27 +1,20 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { BottomNav } from '../../ui/BottomNav'
-import { Header } from '../../ui/Header'
+import { Header, type HeaderUser } from '../../ui/Header'
 import { PieceSwatch } from '../../ui/PieceSwatch'
 import { ResultMark } from '../../ui/ResultMark'
 import { useT } from '../../i18n'
 import biblioteca, { type BibliotecaKey } from '../../i18n/biblioteca'
-import { usuarioAtual } from '../../fixtures/usuario'
+import { useExigirBiblioteca, useUsuarioCabecalho, temBiblioteca } from '../../dados/sessao'
 import { cx } from '../../ui/cx'
 import { Campos } from './Campos'
-import {
-  PARTIDAS,
-  PERIODOS,
-  type AnalisePartida,
-  type PartidaBiblioteca,
-  type ResultadoPartida,
-} from './fixtures'
+import { aberturasDisponiveis, partidasBiblioteca, periodosBiblioteca } from './dados'
 import {
   ESTADO_PADRAO,
   RESULTADOS,
   RITMOS,
   FILTROS_PADRAO,
   POR_PAGINA,
-  aberturasDisponiveis,
   filtrar,
   analisadas,
   contagens,
@@ -30,6 +23,12 @@ import {
   type EstadoBiblioteca,
   type Filtros,
 } from './filtros'
+import type {
+  AnalisePartida,
+  PartidaBiblioteca,
+  PeriodoBiblioteca,
+  ResultadoPartida,
+} from './tipos'
 import styles from './Biblioteca.module.css'
 import { Button } from '../../ui/Button'
 
@@ -56,25 +55,14 @@ const RESULTADO_MARCA: Record<ResultadoPartida, 'win' | 'draw' | 'loss'> = {
 
 type Tradutor = (key: BibliotecaKey, vars?: Record<string, string | number>) => string
 
-function mesDoIso(iso: string, t: Tradutor): { mes: string; dia: number; ano: number } {
-  const [ano, mes, dia] = iso.split('-').map(Number)
-  return { mes: t(MESES[(mes ?? 1) - 1] ?? 'mes.1'), dia: dia ?? 1, ano: ano ?? 0 }
-}
-
 function formatarData(iso: string, t: Tradutor): string {
-  const { mes, dia } = mesDoIso(iso, t)
-  return t('data.formato', { dia, mes })
+  if (iso === '') return t('data.semData')
+  const [, mes, dia] = iso.split('-').map(Number)
+  return t('data.formato', { dia: dia ?? 1, mes: t(MESES[(mes ?? 1) - 1] ?? 'mes.1') })
 }
 
-function rotuloPeriodo(id: string, t: Tradutor): string {
-  const periodo = PERIODOS.find((item) => item.id === id)
-  if (!periodo) return id
-  const inicio = mesDoIso(periodo.inicio, t)
-  const fim = mesDoIso(periodo.fim, t)
-  return t('periodo.intervalo', {
-    inicio: `${inicio.mes} ${inicio.ano}`,
-    fim: `${fim.mes} ${fim.ano}`,
-  })
+function rotuloPeriodo(id: PeriodoBiblioteca['id'], t: Tradutor): string {
+  return t(`periodo.${id}`)
 }
 
 function IconeLupa({ size }: { size: number }) {
@@ -173,7 +161,7 @@ function LinhaTabela({ partida, t }: { partida: PartidaBiblioteca; t: Tradutor }
       <td className={styles.td}>
         <span className={styles.linhaNome}>
           <PieceSwatch color={lado === 'brancas' ? 'white' : 'black'} label={t(`cor.${lado}`)} />
-          <a href={`#/partida/${partida.id}`} className={styles.linkNome}>
+          <a href={`#/partida/${encodeURIComponent(partida.id)}`} className={styles.linkNome}>
             {partida.adversario}
           </a>
           <span className={styles.rating}>{partida.rating}</span>
@@ -207,7 +195,7 @@ function ItemLista({ partida, t }: { partida: PartidaBiblioteca; t: Tradutor }) 
   const temErro = partida.analise.estado === 'com-erros'
   return (
     <li>
-      <a href={`#/partida/${partida.id}`} className={styles.itemLista}>
+      <a href={`#/partida/${encodeURIComponent(partida.id)}`} className={styles.itemLista}>
         <PieceSwatch color={lado === 'brancas' ? 'white' : 'black'} label={t(`cor.${lado}`)} />
         <span className={styles.nomeLista}>
           <span className={styles.nomeTexto}>{partida.adversario}</span>
@@ -236,6 +224,12 @@ function ItemLista({ partida, t }: { partida: PartidaBiblioteca; t: Tradutor }) 
 }
 
 export interface BibliotecaViewProps {
+  /** A biblioteca inteira, de `partidasBiblioteca`. */
+  partidas: PartidaBiblioteca[]
+  /** Os períodos do filtro, de `periodosBiblioteca`. */
+  periodos: PeriodoBiblioteca[]
+  /** Usuário do cabeçalho, quando há biblioteca. */
+  usuario?: HeaderUser
   estado: EstadoBiblioteca
   painelAberto: boolean
   onChange: (estado: EstadoBiblioteca) => void
@@ -244,8 +238,11 @@ export interface BibliotecaViewProps {
   onPagina: (pagina: number) => void
 }
 
-/** A tela de Biblioteca com o estado vindo de fora. Usada por `Biblioteca` e pelos testes. */
+/** A tela de Biblioteca com os dados e o estado vindos de fora. Usada por `Biblioteca` e pelos testes. */
 export function BibliotecaView({
+  partidas,
+  periodos,
+  usuario,
   estado,
   painelAberto,
   onChange,
@@ -255,16 +252,17 @@ export function BibliotecaView({
 }: BibliotecaViewProps) {
   const t = useT(biblioteca)
   const { filtros, busca } = estado
-  const filtradas = filtrar(PARTIDAS, estado)
+  const filtradas = filtrar(partidas, estado, periodos)
   const vazia = filtradas.length === 0
   const totalPaginas = totalDePaginas(filtradas.length)
   const paginaAtual = Math.min(pagina, totalPaginas - 1)
   const inicio = paginaAtual * POR_PAGINA
   const visiveis = filtradas.slice(inicio, inicio + POR_PAGINA)
   const numeros = { total: filtradas.length, analisadas: analisadas(filtradas) }
-  const contagem = contagens(PARTIDAS)
-  const sugestao = vazia ? sugestaoSemResultado(PARTIDAS, estado) : null
-  const aberturaSelecionada = aberturasDisponiveis().find((item) => item.eco === filtros.abertura)
+  const contagem = contagens(partidas)
+  const aberturas = aberturasDisponiveis(partidas)
+  const sugestao = vazia ? sugestaoSemResultado(partidas, estado) : null
+  const aberturaSelecionada = aberturas.find((item) => item.eco === filtros.abertura)
   const corSelecionada = filtros.cor === 'todas' ? null : filtros.cor
   const tituloVazia =
     corSelecionada && aberturaSelecionada && filtros.ritmos.length === 1 && filtros.ritmos[0]
@@ -347,7 +345,7 @@ export function BibliotecaView({
     <>
       <Header
         active="biblioteca"
-        user={usuarioAtual}
+        user={usuario}
         mobileEnd={
           <button
             type="button"
@@ -385,6 +383,8 @@ export function BibliotecaView({
             filtros={filtros}
             onChange={atualizarFiltros}
             rotuloPeriodo={(id) => rotuloPeriodo(id, t)}
+            aberturas={aberturas}
+            periodos={periodos}
           />
         </aside>
 
@@ -394,7 +394,7 @@ export function BibliotecaView({
               <h1 className={styles.titulo}>{t('titulo')}</h1>
               <p className={styles.resumo}>
                 <span className={styles.numeroDestaque}>{numeros.total}</span> {t('resumo.de')}{' '}
-                <span className={styles.numero}>{PARTIDAS.length}</span>{' '}
+                <span className={styles.numero}>{partidas.length}</span>{' '}
                 <span className={styles.soDesk}>{t('resumo.partidasFiltros')}</span>
                 <span className={styles.soMob}>{t('resumo.partidas')}</span>
                 {numeros.analisadas > 0 && (
@@ -553,12 +553,25 @@ export function BibliotecaView({
   )
 }
 
+/** A biblioteca importada, lida do banco. Sem biblioteca, ou enquanto carrega, não mostra nada. */
 export function Biblioteca() {
+  const biblioteca = useExigirBiblioteca()
+  const usuario = useUsuarioCabecalho()
+  const [agora] = useState(() => new Date())
   const [estado, setEstado] = useState<EstadoBiblioteca>(ESTADO_PADRAO)
   const [painelAberto, setPainelAberto] = useState(false)
   const [pagina, setPagina] = useState(0)
+  const partidas = useMemo(
+    () => partidasBiblioteca(biblioteca.partidas, biblioteca.analises),
+    [biblioteca.partidas, biblioteca.analises],
+  )
+  const periodos = useMemo(() => periodosBiblioteca(agora), [agora])
+  if (!temBiblioteca(biblioteca)) return null
   return (
     <BibliotecaView
+      partidas={partidas}
+      periodos={periodos}
+      usuario={usuario}
       estado={estado}
       painelAberto={painelAberto}
       pagina={pagina}
