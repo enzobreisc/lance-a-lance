@@ -17,6 +17,11 @@ export function Aberturas() {
     [biblioteca.partidas, outras, posicaoBase],
   )
 
+  const corInicial = useMemo(() => {
+    const brancas = biblioteca.partidas.filter((p) => p.cor === 'brancas').length
+    return brancas >= biblioteca.partidas.length - brancas ? 'brancas' : 'pretas'
+  }, [biblioteca.partidas])
+
   if (!temBiblioteca(biblioteca)) return null
-  return <AberturasView dados={dados} usuario={usuario} />
+  return <AberturasView dados={dados} usuario={usuario} corInicial={corInicial} />
 }

@@ -7,13 +7,14 @@
 
 .desk {
   width: 100%;
-  max-width: 1360px;
+  /* 1360px de conteúdo mais o padding lateral. */
+  max-width: 1424px;
   margin: 0 auto;
   padding: 28px 32px 48px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  box-sizing: content-box;
+  box-sizing: border-box;
 }
 
 .linhaPrincipal {

@@ -94,13 +94,20 @@ export interface AberturasViewProps {
    * sai de `piorAbertura` sobre `dados`.
    */
   resumo?: Partial<Record<Cor, { maisJogada: string; piorAbertura?: string }>>
+  /** Cor aberta de início. O mockup abre nas pretas; com dados reais, a cor com mais partidas. */
+  corInicial?: Cor
 }
 
 /** Aberturas: lista por cor, com a abertura selecionada em detalhe (desktop) e as variantes. */
-export function AberturasView({ dados, usuario, resumo }: AberturasViewProps) {
+export function AberturasView({
+  dados,
+  usuario,
+  resumo,
+  corInicial = 'pretas',
+}: AberturasViewProps) {
   const t = useT(aberturasMensagens)
-  const [cor, setCor] = useState<Cor>('pretas')
-  const [nomeSelecionado, setNomeSelecionado] = useState(dados.pretas[0]?.nome ?? '')
+  const [cor, setCor] = useState<Cor>(corInicial)
+  const [nomeSelecionado, setNomeSelecionado] = useState(dados[corInicial][0]?.nome ?? '')
   const [indiceVariante, setIndiceVariante] = useState(0)
 
   const lista = dados[cor]

@@ -102,10 +102,9 @@ export function LinhasMotor({
       <div className={styles.cabecalho}>
         <h2 className={styles.titulo}>{titulo}</h2>
         <span className={styles.profundidade}>
-          {t('profundidadeLinhas', {
-            profundidade,
-            linhas: linhas.length,
-          })}
+          {linhas.length === 1
+            ? t('profundidadeLinha', { profundidade })
+            : t('profundidadeLinhas', { profundidade, linhas: linhas.length })}
         </span>
       </div>
       <div className={styles.lista}>
