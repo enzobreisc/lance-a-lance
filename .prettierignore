@@ -2,3 +2,5 @@ dist
 package-lock.json
 LICENSE
 tests/fixtures
+design/
+.vitest/

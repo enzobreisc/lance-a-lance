@@ -1,0 +1,16 @@
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--piece-edge);
+}
+
+.white {
+  background: var(--piece-light);
+}
+
+.black {
+  background: var(--piece-dark);
+}

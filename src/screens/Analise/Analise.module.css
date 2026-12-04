@@ -1,0 +1,80 @@
+/* A tela ocupa o espaço do .lal (que já define fundo, cor e fonte). Sem alturas fixas. */
+.tela {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.desk {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: content-box;
+}
+
+.linhaPrincipal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.colunaTabuleiro {
+  flex: 0 1 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barraTabuleiro {
+  display: flex;
+  gap: 10px;
+}
+
+.areaTabuleiro {
+  flex: 1;
+  min-width: 0;
+}
+
+.colunaLances {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mob {
+  display: none;
+}
+
+.navMob {
+  margin-top: auto;
+}
+
+.nota {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .desk {
+    display: none;
+  }
+
+  .mob {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px 20px;
+    box-sizing: border-box;
+  }
+}

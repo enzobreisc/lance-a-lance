@@ -1,0 +1,25 @@
+.bar {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  gap: 1px;
+}
+
+.sm {
+  height: 8px;
+}
+
+.win {
+  background: var(--win);
+}
+
+.draw {
+  background: var(--draw);
+}
+
+.loss {
+  background: var(--loss);
+}

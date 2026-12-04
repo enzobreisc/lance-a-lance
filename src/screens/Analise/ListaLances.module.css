@@ -1,0 +1,74 @@
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.janela {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.janelaAnalise {
+  max-height: 340px;
+  overflow: hidden;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  align-items: center;
+}
+
+.numero {
+  color: var(--muted);
+  text-align: right;
+}
+
+.celula {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 4px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+}
+
+.atual {
+  background: var(--raised);
+}
+
+.pendente {
+  color: var(--muted);
+}

@@ -1,0 +1,14 @@
+.lal {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+@media (max-width: 720px) {
+  .lal {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+}

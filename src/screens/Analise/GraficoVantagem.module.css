@@ -1,0 +1,91 @@
+/* Alturas do gráfico: desktop 170px (120px analisando), celular 64px (56px analisando). */
+.desk,
+.mob,
+.deskAnalise,
+.mobAnalise {
+  position: relative;
+}
+
+.desk {
+  height: 170px;
+}
+
+.deskAnalise {
+  height: 120px;
+}
+
+.mob {
+  height: 64px;
+}
+
+.mobAnalise {
+  height: 56px;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grade {
+  stroke: var(--rule);
+  stroke-width: 1;
+  fill: none;
+}
+
+.eixo {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.area {
+  fill: var(--green);
+  fill-opacity: 0.16;
+  stroke: none;
+}
+
+.linha {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.atual {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.5;
+}
+
+.pendente {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 6px, var(--raised) 6px 7px);
+  opacity: 0.9;
+}
+
+.fronteira {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--green);
+}
+
+.ponto {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+}

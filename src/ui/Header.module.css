@@ -1,0 +1,94 @@
+.header {
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.desktop {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.navLink {
+  text-decoration: none;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.navLinkActive {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+
+.end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.userName {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mobile {
+  display: none;
+  height: 56px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 16px;
+}
+
+.mobileBrand {
+  flex: 1;
+}
+
+.mobileLang {
+  height: 44px;
+  padding: 0 10px;
+}
+
+.hideOnMobile {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+  }
+
+  .hideOnMobile {
+    display: none;
+  }
+}

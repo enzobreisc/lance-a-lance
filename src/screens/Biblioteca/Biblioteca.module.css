@@ -1,0 +1,530 @@
+/* Desktop (acima de 720px). Os valores são os do mockup Biblioteca.dc.html. */
+
+.main {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 32px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.aside {
+  flex: 0 0 232px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.legenda {
+  padding: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.opcaoTexto {
+  flex: 1;
+}
+
+.contagem,
+.rating,
+.placar,
+.codigo,
+.lances,
+.contagemErro,
+.numero,
+.numeroDestaque,
+.nomeTexto,
+.linkNome {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.contagem,
+.rating,
+.contagemErro {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rotuloSeletor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.conteudo {
+  flex: 1 1 640px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tituloBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.resumo {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.numeroDestaque {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.buscaRotulo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lupa {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+}
+
+.iconeBlock {
+  display: block;
+  flex: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.busca {
+  width: 260px;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.tabelaWrap {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.th {
+  text-align: left;
+  padding: 0 12px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.thDireita {
+  text-align: right;
+}
+
+.td {
+  padding: 0 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.tdData {
+  padding: 0 12px;
+  height: 48px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tdSemQuebra {
+  white-space: nowrap;
+}
+
+.tdApagado {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tdAbertura {
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tdDireita {
+  text-align: right;
+}
+
+.linhaNome {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.linkNome {
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.placar {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.codigo {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.lances {
+  font-size: 13px;
+}
+
+.apagado {
+  color: var(--muted);
+}
+
+.analise {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.grupoErro {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 3px;
+  color: var(--on-alert);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badgeGrave {
+  background: var(--grave);
+}
+
+.badgeErro {
+  background: var(--erro);
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.botoesPaginacao {
+  display: flex;
+  gap: 8px;
+}
+
+.vazia {
+  border-top: 1px solid var(--rule);
+  padding: 56px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.vaziaTitulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.vaziaTexto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.vaziaAcoes {
+  display: flex;
+  gap: 10px;
+}
+
+/* Só o celular: a barra de cabeçalho e os filtros em chips. */
+
+.botaoBuscaMobile {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px 14px;
+}
+
+.chip {
+  flex: none;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chipAtivo {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+.chipContagem {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.itemLista {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 11px 16px;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nomeLista {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nomeTexto {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resultadoLista {
+  font-size: 13px;
+  text-align: right;
+}
+
+.aberturaLista {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.direitaLista {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.soMob {
+  display: none;
+}
+
+/* Abaixo de 720px: o layout do celular (Biblioteca Celular.dc.html). */
+@media (max-width: 720px) {
+  .soDesk {
+    display: none;
+  }
+
+  .soMob {
+    display: inline;
+  }
+
+  .main {
+    flex: 1 1 auto;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    gap: 0;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .aside {
+    display: none;
+    flex: none;
+  }
+
+  .asideAberto {
+    display: flex;
+    flex: none;
+    padding: 0 16px 14px;
+  }
+
+  .busca.buscaMobile {
+    width: 100%;
+  }
+
+  .conteudo {
+    flex: 1 1 auto;
+    gap: 0;
+  }
+
+  .topo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 16px 12px;
+    gap: 4px;
+  }
+
+  .tituloBloco {
+    gap: 4px;
+  }
+
+  .titulo {
+    font-size: 30px;
+  }
+
+  .resumo {
+    font-size: 13px;
+  }
+
+  .vazia {
+    padding: 32px 16px;
+    gap: 14px;
+    max-width: none;
+    align-items: stretch;
+  }
+
+  .vaziaTitulo {
+    font-size: 21px;
+  }
+
+  .vaziaTexto {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .vaziaAcoes {
+    display: contents;
+  }
+
+  .acao {
+    height: 48px;
+    width: 100%;
+  }
+}

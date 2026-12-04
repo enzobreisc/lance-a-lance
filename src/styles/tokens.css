@@ -1,0 +1,87 @@
+/* Tokens copiados verbatim dos mockups (helmet de design/telas/legivel). */
+
+.lal {
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --raised: #eaeee8;
+  --rule: #d5ddd4;
+  --ink: #13201a;
+  --muted: #55665c;
+  --green: #2e6b4a;
+  --on-green: #ffffff;
+  --sq-light: #e9ede3;
+  --hl: rgba(226, 181, 63, 0.45);
+  --grave: #8e2433;
+  --erro: #c65a1e;
+  --imp: #e2b53f;
+  --forte: #2b6cb0;
+  --on-imp: #1a1406;
+  --on-alert: #ffffff;
+  --win: #2e6b4a;
+  --draw: #b7c2b9;
+  --loss: #13201a;
+  color-scheme: light;
+}
+
+.lal[data-theme='escuro'] {
+  --bg: #0d1511;
+  --surface: #131e18;
+  --raised: #1a2720;
+  --rule: #26352d;
+  --ink: #e6ede8;
+  --muted: #93a69a;
+  --green: #5fb386;
+  --on-green: #0d1511;
+  --sq-light: #dce3d6;
+  --win: #5fb386;
+  --draw: #93a69a;
+  --loss: #3b4b42;
+  color-scheme: dark;
+}
+
+/*
+ * Definido aqui e nao em base.css: o mockup grava --sq inline a cada tela
+ * ({{boardDark}}), e o valor padrao e o mesmo nos dois temas.
+ */
+.lal {
+  --sq: #4f7f63;
+}
+
+/* Cores literais que os mockups usam inline (pecas e swatches de cor). */
+.lal {
+  --result-edge: rgba(19, 32, 26, 0.25);
+  --piece-light: #f2f4f0;
+  --piece-dark: #1a221e;
+  --piece-edge: rgba(19, 32, 26, 0.35);
+}
+
+.lal button:focus-visible,
+.lal a:focus-visible,
+.lal input:focus-visible,
+.lal select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.lal tbody tr:hover {
+  background: var(--raised);
+}
+
+/* Resets do mockup. */
+body {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}

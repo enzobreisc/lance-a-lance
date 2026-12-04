@@ -1,0 +1,934 @@
+/*
+ * Importando: portado de design/telas/legivel/Importando.dc.html (1440) e ImportandoCelular.dc.html (390).
+ * Keyframes e tempos vêm do helmet dos mockups. A reprodução de 16 s dirige o tabuleiro (replay.ts);
+ * notação, contador, faixas e selos seguem os keyframes originais em CSS.
+ */
+
+@property --n {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+@keyframes lal-count {
+  from {
+    --n: 0;
+  }
+  to {
+    --n: var(--to);
+  }
+}
+
+@keyframes lal-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes lal-num {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lal-stripes {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(16.97px);
+  }
+}
+
+@keyframes lal-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes lal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lal-new {
+  0%,
+  30% {
+    background: color-mix(in srgb, var(--green) 12%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes lal-scan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes lal-layer {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  91% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes imdn0 {
+  0%,
+  9.625% {
+    opacity: 0.28;
+  }
+  9.687%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn1 {
+  0%,
+  16.188% {
+    opacity: 0.28;
+  }
+  16.250%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn2 {
+  0%,
+  22.750% {
+    opacity: 0.28;
+  }
+  22.812%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn3 {
+  0%,
+  29.313% {
+    opacity: 0.28;
+  }
+  29.375%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn4 {
+  0%,
+  35.875% {
+    opacity: 0.28;
+  }
+  35.938%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn5 {
+  0%,
+  42.438% {
+    opacity: 0.28;
+  }
+  42.500%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn6 {
+  0%,
+  49.000% {
+    opacity: 0.28;
+  }
+  49.062%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn7 {
+  0%,
+  55.562% {
+    opacity: 0.28;
+  }
+  55.625%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn8 {
+  0%,
+  62.125% {
+    opacity: 0.28;
+  }
+  62.187%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn9 {
+  0%,
+  68.688% {
+    opacity: 0.28;
+  }
+  68.750%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes imdn10 {
+  0%,
+  75.250% {
+    opacity: 0.28;
+  }
+  75.312%,
+  93% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion,
+  .motion *,
+  .motion *::after {
+    animation: none !important;
+  }
+}
+
+/* ---------- Estrutura: desktop ---------- */
+
+.main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 32px 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.colEsq {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.colDir {
+  flex: 0 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.soCel {
+  display: none;
+}
+
+.acoesCel {
+  display: none;
+}
+
+.progresso {
+  position: relative;
+  height: 3px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.progressoFeito {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 41.7%;
+  background: var(--green);
+}
+
+.progressoBase {
+  position: absolute;
+  left: 41.7%;
+  top: 0;
+  bottom: 0;
+  width: 8.3%;
+  overflow: hidden;
+}
+
+.progressoScan {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--green);
+  opacity: 0.7;
+  animation: lal-scan 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.origem {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.h1 {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.nomeTitulo {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+.contagem {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.linhaContagem {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.numeroLinha {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.contador {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.contagemValor {
+  counter-reset: n var(--n);
+  animation: lal-count 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s both;
+}
+
+.contagemValor::after {
+  content: counter(n);
+}
+
+.contadorTexto {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.valorProgresso {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+
+.ajuda {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Meses: uma casa por mês, 12 colunas no desktop e 6 no celular. */
+
+.meses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mes {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: var(--sq-light);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 9px;
+  box-sizing: border-box;
+}
+
+.mesTexto {
+  position: relative;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.mesAgora {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  overflow: hidden;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--sq);
+}
+
+.faixas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -34px;
+  right: 0;
+  background: repeating-linear-gradient(135deg, var(--sq) 0 6px, var(--sq-light) 6px 12px);
+  opacity: 0.55;
+  animation: lal-stripes 0.9s linear infinite;
+}
+
+.mesAgoraCorpo {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 9px;
+  box-sizing: border-box;
+}
+
+.mesAgoraNome {
+  position: relative;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.selo {
+  align-self: flex-start;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface);
+  padding: 0 4px;
+  border-radius: 2px;
+  animation: lal-breathe 1.6s ease-in-out infinite;
+}
+
+.mesFeito {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: var(--sq-light);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+
+.mesFeitoFundo {
+  position: absolute;
+  inset: 0;
+  background: var(--sq);
+  color: var(--sq-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 9px;
+  box-sizing: border-box;
+  animation: lal-rise 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) var(--subida) both;
+}
+
+.mesFeitoNumero {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 500;
+  animation: lal-num 0.3s ease-out var(--numero) both;
+}
+
+/* Chegaram agora */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedCab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.aoVivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 500;
+}
+
+.pontoVivo {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--green);
+  animation: lal-breathe 1.6s ease-in-out infinite;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 56px 14px minmax(0, 1fr) 90px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 8px;
+  margin: 0 -8px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  animation: lal-in 0.4s ease-out both;
+}
+
+.itemNovo {
+  animation:
+    lal-in 0.4s ease-out both,
+    lal-new 2.4s ease-out both;
+}
+
+.data {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nomes {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nome {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.dataCel {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Lendo agora e tabuleiro */
+
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.lado {
+  display: contents;
+}
+
+.lendo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  order: 1;
+}
+
+.lendoRotulo {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lendoNomes {
+  font-size: 14px;
+}
+
+.tabuleiro {
+  order: 2;
+  width: 100%;
+  --board-coord: 10px;
+  --board-radius: 4px;
+}
+
+.tabuleiro :global(cg-board) {
+  animation: lal-layer 16s linear 1 both;
+}
+
+.notacaoBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  order: 3;
+}
+
+.notacao {
+  margin: 0;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+
+.tok0 {
+  animation: imdn0 16s linear 1 both;
+}
+
+.tok1 {
+  animation: imdn1 16s linear 1 both;
+}
+
+.tok2 {
+  animation: imdn2 16s linear 1 both;
+}
+
+.tok3 {
+  animation: imdn3 16s linear 1 both;
+}
+
+.tok4 {
+  animation: imdn4 16s linear 1 both;
+}
+
+.tok5 {
+  animation: imdn5 16s linear 1 both;
+}
+
+.tok6 {
+  animation: imdn6 16s linear 1 both;
+}
+
+.tok7 {
+  animation: imdn7 16s linear 1 both;
+}
+
+.tok8 {
+  animation: imdn8 16s linear 1 both;
+}
+
+.tok9 {
+  animation: imdn9 16s linear 1 both;
+}
+
+.tok10 {
+  animation: imdn10 16s linear 1 both;
+}
+
+.legenda {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.eco {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enquanto importa (desktop) */
+
+.enquanto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.enquantoTexto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.linhaBotoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Celular: bloco de ações, em linhas */
+
+.acaoAlinhada {
+  align-self: flex-start;
+}
+
+.celLinha {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 720px) {
+  .main {
+    max-width: none;
+    margin: 0;
+    flex: 1;
+    padding: 20px 16px 16px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .colEsq,
+  .colDir {
+    display: contents;
+  }
+
+  .soDesk {
+    display: none;
+  }
+
+  .soCel {
+    display: revert;
+  }
+
+  .titulo {
+    order: 1;
+    gap: 6px;
+  }
+
+  .h1 {
+    font-size: 28px;
+    line-height: 1.12;
+    letter-spacing: normal;
+  }
+
+  .nomeTitulo {
+    font-size: 0.8em;
+  }
+
+  .cartao {
+    order: 2;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+  }
+
+  .lado {
+    order: 1;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lendo {
+    order: 0;
+    gap: 2px;
+  }
+
+  .lendoNomes {
+    font-size: 13px;
+  }
+
+  .tabuleiro {
+    order: 0;
+    width: 136px;
+    flex: none;
+    --board-coord: 8px;
+    --board-radius: 3px;
+  }
+
+  .notacaoBloco {
+    display: contents;
+  }
+
+  .notacao {
+    font-size: 12px;
+  }
+
+  .contagem {
+    order: 3;
+    gap: 10px;
+  }
+
+  .linhaContagem {
+    align-items: baseline;
+    gap: 0;
+  }
+
+  .numeroLinha {
+    gap: 8px;
+  }
+
+  .contador {
+    font-size: 36px;
+  }
+
+  .contadorTexto {
+    font-size: 14px;
+    line-height: normal;
+  }
+
+  .valorProgresso {
+    font-size: 12px;
+    padding-bottom: 0;
+  }
+
+  .meses {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .mes,
+  .mesAgoraCorpo,
+  .mesFeitoFundo {
+    padding: 5px 6px;
+  }
+
+  .mesFeitoNumero {
+    font-size: 14px;
+  }
+
+  .selo {
+    font-size: 12px;
+  }
+
+  .feed {
+    order: 4;
+    gap: 4px;
+  }
+
+  .item {
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .acoesCel {
+    order: 5;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .item .nome {
+    font-size: 13px;
+  }
+
+  .acoesDesk {
+    display: none;
+  }
+}

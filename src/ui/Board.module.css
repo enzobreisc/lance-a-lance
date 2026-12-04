@@ -1,0 +1,142 @@
+/*
+ * Tabuleiro quadrado. O xadrez 8x8 é um conic-gradient no cg-board, que é a caixa
+ * exata onde as peças são posicionadas. O chessground arredonda o tamanho do seu
+ * contêiner para múltiplos de 8px, então o fundo precisa usar essa mesma caixa,
+ * e não o div externo (a1 escuro, h1 claro).
+ * Tamanhos por tabuleiro: --board-radius e --board-coord (ver README).
+ *
+ * Classes e elementos do chessground são globais (:global), porque o CSS Modules
+ * faria hash nas classes locais e elas nunca bateriam com o DOM gerado.
+ */
+.board {
+  position: relative;
+  width: 100%;
+  /* Fallback para navegadores sem round() em CSS. */
+  width: round(down, 100%, 8px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--board-radius, 4px);
+  overflow: hidden;
+}
+
+/* Área do chessground: ocupa o tabuleiro inteiro, por baixo dos overlays. */
+.cg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.board .cg :global(cg-board) {
+  background-image: conic-gradient(
+    var(--sq) 0 25%,
+    var(--sq-light) 0 50%,
+    var(--sq) 0 75%,
+    var(--sq-light) 0 100%
+  );
+  background-size: 25% 25%;
+}
+
+.board .cg :global(cg-board square.last-move) {
+  background: var(--hl);
+}
+
+/*
+ * Coordenadas como no mockup: números na coluna a (canto superior esquerdo de cada
+ * casa), letras na fileira 1 (canto inferior direito). A cor é o contrário da casa.
+ * Os paddings em % seguem a largura do bloco que os contém, então valem a casa inteira.
+ * Os seletores têm especificidade maior que a do chessground.base.css (.cg-wrap coords...).
+ */
+.board .cg :global(coords) {
+  position: absolute;
+  display: flex;
+  pointer-events: none;
+  opacity: 1;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: var(--board-coord, 11px);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.board .cg :global(coords.ranks) {
+  left: 0;
+  top: 0;
+  width: 12.5%;
+  height: 100%;
+  flex-flow: column-reverse;
+}
+
+.board .cg :global(coords.ranks.black) {
+  flex-flow: column;
+}
+
+.board .cg :global(coords.files) {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 12.5%;
+  flex-flow: row;
+  text-align: right;
+  text-transform: none;
+}
+
+.board .cg :global(coords.files.black) {
+  flex-flow: row-reverse;
+}
+
+.board .cg :global(coords) :global(coord) {
+  flex: 1 1 0;
+  transform: none;
+  text-align: left;
+}
+
+.board .cg :global(coords.ranks) :global(coord) {
+  transform: none;
+  padding: 2% 0 0 4%;
+}
+
+.board .cg :global(coords.files) :global(coord) {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 0.625% 0.125% 0;
+  text-align: right;
+}
+
+/* Número da linha: ímpar é casa escura (cor clara no texto), par é casa clara. */
+.board .cg :global(coords.ranks) :global(coord:nth-child(odd)) {
+  color: var(--sq-light);
+}
+
+.board .cg :global(coords.ranks) :global(coord:nth-child(even)) {
+  color: var(--sq);
+}
+
+/* Letra da coluna: a1 é escura, então a, c, e, g ficam claras e b, d, f, h escuras. */
+.board .cg :global(coords.files) :global(coord:nth-child(odd)) {
+  color: var(--sq-light);
+}
+
+.board .cg :global(coords.files) :global(coord:nth-child(even)) {
+  color: var(--sq);
+}
+
+/* Com o tabuleiro virado (pretas embaixo), as cores invertem: rank 1 e a ficam --sq. */
+.board .cg :global(coords.ranks.black) :global(coord:nth-child(odd)) {
+  color: var(--sq);
+}
+
+.board .cg :global(coords.ranks.black) :global(coord:nth-child(even)) {
+  color: var(--sq-light);
+}
+
+.board .cg :global(coords.files.black) :global(coord:nth-child(odd)) {
+  color: var(--sq);
+}
+
+.board .cg :global(coords.files.black) :global(coord:nth-child(even)) {
+  color: var(--sq-light);
+}
+
+.noCoordinates .cg :global(coords) {
+  display: none;
+}

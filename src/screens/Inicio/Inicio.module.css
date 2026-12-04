@@ -1,0 +1,288 @@
+/* Início. Desktop: Inicio.dc.html (1440). Celular: InicioCelular.dc.html (390). */
+
+.principal {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 56px 32px 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.coluna {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 24px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 60px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 640px;
+}
+
+.intro {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Intro do celular: só aparece até 720px. */
+.introCelular {
+  display: none;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.abas {
+  align-self: flex-start;
+}
+
+.linha {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.campo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.campoPeriodo {
+  flex: 0 0 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.entrada {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.entradaErro {
+  border: 1px solid var(--grave);
+  box-shadow: 0 0 0 1px var(--grave);
+}
+
+.seletor {
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.erro {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.iconeErro {
+  color: var(--grave);
+  margin-top: 2px;
+}
+
+.icone {
+  display: block;
+  flex: none;
+}
+
+.nota {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.monoForte {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.figura {
+  flex: 0 1 440px;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legenda {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lances {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.codigo {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.resultadoRotulo {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.percentual {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* Prévia do celular: some no desktop. */
+.previa {
+  display: none;
+}
+
+.miniatura {
+  width: 88px;
+  flex: none;
+  --board-coord: 7px;
+  --board-radius: 3px;
+}
+
+.previaTexto {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.codigoCelular {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .tela {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .principal {
+    flex: 1;
+    max-width: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 24px;
+    padding: 28px 16px 24px;
+  }
+
+  /* O celular não tem a coluna do desktop: título, formulário e prévia viram irmãos. */
+  .coluna {
+    display: contents;
+  }
+
+  .cabecalho {
+    gap: 12px;
+  }
+
+  .titulo {
+    font-size: 38px;
+    line-height: 1.04;
+    text-wrap: wrap;
+    max-width: none;
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .introCelular {
+    display: block;
+  }
+
+  .linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .campoPeriodo {
+    flex: 1;
+  }
+
+  .figura {
+    display: none;
+  }
+
+  .previa {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+}

@@ -1,0 +1,166 @@
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.legendaSimples {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.corpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.colunaGrafico {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grafico {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 6px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.eixoY,
+.eixoX {
+  position: relative;
+}
+
+.eixoY span,
+.eixoX span {
+  position: absolute;
+  transform: translateY(-50%);
+}
+
+.y5 {
+  right: 0;
+  top: 6.2%;
+}
+
+.y0 {
+  right: 0;
+  top: 50%;
+}
+
+.ym5 {
+  right: 0;
+  top: 93.8%;
+}
+
+.eixoX {
+  height: 14px;
+}
+
+.eixoX span {
+  transform: translateX(-50%);
+}
+
+.x1 {
+  left: 3%;
+}
+
+.x5 {
+  left: 27.3%;
+}
+
+.x10 {
+  left: 57.6%;
+}
+
+.x15 {
+  left: 87.9%;
+}
+
+.x17 {
+  left: 100%;
+}
+
+.estatisticas {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 64px;
+  gap: 8px;
+}
+
+.linhaCabecalho {
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.linhaEstatistica {
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+.coluna {
+  text-align: right;
+}
+
+.numero {
+  text-align: right;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

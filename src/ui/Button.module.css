@@ -1,0 +1,58 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.s36 {
+  height: 36px;
+}
+
+.s40 {
+  height: 40px;
+}
+
+.s44 {
+  height: 44px;
+}
+
+.s48 {
+  height: 48px;
+}
+
+.primary {
+  padding: 0 18px;
+  background: var(--green);
+  color: var(--on-green);
+}
+
+/* Primary de 40px usa padding menor, como no cabeçalho e na barra de Análise. */
+.primary.s40 {
+  padding: 0 16px;
+}
+
+.secondary {
+  padding: 0 18px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Link de Importando ("Cancelar importação"): 36px, sublinhado, sem fundo. */
+.link {
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.block {
+  width: 100%;
+}
