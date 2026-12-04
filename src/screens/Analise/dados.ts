@@ -4,6 +4,7 @@ import type {
   LinhaMotor,
   Partida,
   ResumoLado,
+  Ritmo,
 } from '../../core/types'
 import type { Vars } from '../../i18n'
 import type { AnaliseKey } from '../../i18n/analise'
@@ -26,6 +27,18 @@ export interface VisaoAnalise {
   segundosPorLance?: number
 }
 
+/** Chave da trilha ("Biblioteca / Partidas de …") por ritmo. */
+const CHAVE_TRILHA: Record<Ritmo, AnaliseKey> = {
+  bullet: 'trilha.bullet',
+  blitz: 'trilha.blitz',
+  rapida: 'trilha.rapida',
+  classica: 'trilha.classica',
+  diaria: 'trilha.diaria',
+}
+
+/** Quantos meio-lances a linha do motor mostra: como na fixture, três lances completos. */
+const PV_MAX_MEIOS_LANCES = 6
+
 const NOME_FONTE: Record<Partida['fonte'], string> = {
   lichess: 'Lichess',
   chesscom: 'Chess.com',
@@ -39,6 +52,15 @@ const ESTATISTICAS_VAZIAS: ResumoLado = {
   imprecisoes: 0,
   erros: 0,
   errosGraves: 0,
+}
+
+/** Precisão e perda média inteiras, como na fixture ("96", "9"). Contagens já são inteiras. */
+function arredondarResumo(resumo: ResumoLado): ResumoLado {
+  return {
+    ...resumo,
+    precisao: Math.round(resumo.precisao),
+    perdaMedia: Math.round(resumo.perdaMedia),
+  }
 }
 
 /** Visão de uma análise terminada. */
@@ -88,7 +110,8 @@ export function formatarPv(pv: string[], ply: number): string {
 
 function linhasDoMotor(linhas: LinhaMotor[], ply: number): LinhaMotorDados[] {
   return linhas.map((linha) => {
-    const dado: LinhaMotorDados = { avaliacao: linha.avaliacao, pv: formatarPv(linha.pv, ply) }
+    const pv = formatarPv(linha.pv.slice(0, PV_MAX_MEIOS_LANCES), ply)
+    const dado: LinhaMotorDados = { avaliacao: linha.avaliacao, pv }
     if (linha.mate !== undefined) dado.mate = linha.mate
     return dado
   })
@@ -175,6 +198,7 @@ export function montarDados(partida: Partida, visao: VisaoAnalise, t: Traduzir):
     local: partida.local ?? NOME_FONTE[partida.fonte],
     ano: partida.inicio === undefined ? undefined : new Date(partida.inicio).getUTCFullYear(),
     evento: partida.evento ?? '',
+    trilha: t(CHAVE_TRILHA[partida.ritmo]),
     resultado: partida.placar,
     avaliacaoInicial: visao.avaliacaoInicial,
     lanceInicial: 0,
@@ -189,6 +213,11 @@ export function montarDados(partida: Partida, visao: VisaoAnalise, t: Traduzir):
       },
     },
     posicoes,
-    estatisticas: visao.resumo ?? { brancas: ESTATISTICAS_VAZIAS, pretas: ESTATISTICAS_VAZIAS },
+    estatisticas: visao.resumo
+      ? {
+          brancas: arredondarResumo(visao.resumo.brancas),
+          pretas: arredondarResumo(visao.resumo.pretas),
+        }
+      : { brancas: ESTATISTICAS_VAZIAS, pretas: ESTATISTICAS_VAZIAS },
   }
 }

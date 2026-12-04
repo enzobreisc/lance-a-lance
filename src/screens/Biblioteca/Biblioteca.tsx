@@ -5,6 +5,7 @@ import { PieceSwatch } from '../../ui/PieceSwatch'
 import { ResultMark } from '../../ui/ResultMark'
 import { useT } from '../../i18n'
 import biblioteca, { type BibliotecaKey } from '../../i18n/biblioteca'
+import { navigate } from '../../app/router'
 import { useExigirBiblioteca, useUsuarioCabecalho, temBiblioteca } from '../../dados/sessao'
 import { cx } from '../../ui/cx'
 import { Campos } from './Campos'
@@ -156,7 +157,7 @@ function AnaliseTabela({ analise, t }: { analise: AnalisePartida; t: Tradutor })
 function LinhaTabela({ partida, t }: { partida: PartidaBiblioteca; t: Tradutor }) {
   const lado = partida.cor === 'brancas' ? 'brancas' : 'pretas'
   return (
-    <tr>
+    <tr onClick={() => navigate(`/partida/${encodeURIComponent(partida.id)}`)}>
       <td className={styles.tdData}>{formatarData(partida.data, t)}</td>
       <td className={styles.td}>
         <span className={styles.linhaNome}>

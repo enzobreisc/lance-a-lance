@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { analisarPartida } from '../src/core/engine/analisar'
+import { winPercent } from '../src/core/engine/classificacao'
 import type { LinhaMotor, Partida } from '../src/core/types'
 
 const INICIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
@@ -93,6 +94,33 @@ describe('analisarPartida', () => {
     expect(analise.brancas.errosGraves).toBe(1)
     expect(analise.brancas.precisao).toBeLessThan(100)
     expect(analise.pretas.errosGraves).toBe(0)
+  })
+
+  it('lance melhor não vira grave quando a busca seguinte perde o mate (horizonte)', async () => {
+    // Antes de f3, a melhor linha é f3 com +11.15 (mate visto). Depois de f3, a busca só acha +2.44.
+    const depoisF3 = 'rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1'
+    const motor = motorFalso(
+      {
+        [INICIO]: [
+          { avaliacao: 11.15, pv: ['f3', 'e5'] },
+          { avaliacao: 0.1, pv: ['e4'] },
+        ],
+        [depoisF3]: [
+          { avaliacao: 2.44, pv: ['e5'] },
+          { avaliacao: 2, pv: ['Nc6'] },
+        ],
+      },
+      [{ avaliacao: 0, pv: [] }],
+    )
+
+    const analise = await analisarPartida(partida(['f3', 'e5']), motor, {})
+
+    const [f3, e5] = analise.lances
+    expect(f3?.classe).toBeUndefined()
+    expect(f3?.avaliacao).toBe(11.15)
+    expect(f3?.chanceBrancas).toBeCloseTo(winPercent(1115), 9)
+    expect(e5?.classe).toBeUndefined()
+    expect(analise.brancas.errosGraves).toBe(0)
   })
 
   it('cancelado antes de começar não chama o motor', async () => {

@@ -12,8 +12,38 @@ import aberturasMensagens, { type AberturasKey } from '../../i18n/aberturas'
 import type { Abertura, Cor, Resultado } from './fixtures'
 import { formatarPontos, jogos, percentual, pontos, resultadoAbertura, totalCor } from './calculos'
 import { formatarLance, formatarLinha, posicao, type LetraPeca } from './notacao'
+import { piorAbertura } from './dados'
 import styles from './Aberturas.module.css'
 import { Button } from '../../ui/Button'
+
+/** Frase do resumo: a mais jogada também é a que menos rende, outra, ou não há base para comparar. */
+type Caso = 'mesma' | 'outra' | 'simples'
+
+const CHAVES_RESUMO: Record<Cor, Record<Caso, AberturasKey>> = {
+  pretas: {
+    mesma: 'resumo.pretas',
+    outra: 'resumo.pretas.outra',
+    simples: 'resumo.pretas.simples',
+  },
+  brancas: {
+    mesma: 'resumo.brancas',
+    outra: 'resumo.brancas.outra',
+    simples: 'resumo.brancas.simples',
+  },
+}
+
+const CHAVES_CELULAR: Record<Cor, Record<Caso, AberturasKey>> = {
+  pretas: {
+    mesma: 'celular.pretas',
+    outra: 'celular.pretas.outra',
+    simples: 'celular.pretas.simples',
+  },
+  brancas: {
+    mesma: 'celular.brancas',
+    outra: 'celular.brancas.outra',
+    simples: 'celular.brancas.simples',
+  },
+}
 
 const PECA: Record<LetraPeca, AberturasKey> = {
   N: 'peca.N',
@@ -59,10 +89,15 @@ export interface AberturasViewProps {
   /** Aberturas por cor, já agregadas. Lista vazia quando a cor não tem partidas identificadas. */
   dados: Record<Cor, Abertura[]>
   usuario?: HeaderUser
+  /**
+   * Escolha da frase do resumo por cor, quando já vem decidida (desenho do mockup). Sem ela, a frase
+   * sai de `piorAbertura` sobre `dados`.
+   */
+  resumo?: Partial<Record<Cor, { maisJogada: string; piorAbertura?: string }>>
 }
 
 /** Aberturas: lista por cor, com a abertura selecionada em detalhe (desktop) e as variantes. */
-export function AberturasView({ dados, usuario }: AberturasViewProps) {
+export function AberturasView({ dados, usuario, resumo }: AberturasViewProps) {
   const t = useT(aberturasMensagens)
   const [cor, setCor] = useState<Cor>('pretas')
   const [nomeSelecionado, setNomeSelecionado] = useState(dados.pretas[0]?.nome ?? '')
@@ -108,11 +143,22 @@ export function AberturasView({ dados, usuario }: AberturasViewProps) {
 
   const textoResultado = (r: Resultado) =>
     t('resultado', {
-      v: r.vitorias,
-      e: r.empates,
-      d: r.derrotas,
-      n: jogos(r),
+      vitorias: contagem(r.vitorias, 'vitorias.1', 'vitorias.n'),
+      empates: contagem(r.empates, 'empates.1', 'empates.n'),
+      derrotas: contagem(r.derrotas, 'derrotas.1', 'derrotas.n'),
+      partidas: textoPartidas(jogos(r)),
     })
+
+  const textoPartidas = (n: number) => t(n === 1 ? 'partidas.1' : 'partidas.n', { n })
+  const contagem = (n: number, um: AberturasKey, varias: AberturasKey) =>
+    t(n === 1 ? um : varias, { n })
+  // Resumo: a mais jogada também é a que menos rende? Só conta abertura com pelo menos 2 partidas.
+  const escolha = resumo?.[cor]
+  const piorNome = escolha ? escolha.piorAbertura : piorAbertura(lista)?.nome
+  const pior = lista.find((a) => a.nome === piorNome)
+  const maisJogadaNome = escolha ? escolha.maisJogada : topo?.nome
+  const caso: Caso = !piorNome ? 'simples' : piorNome === maisJogadaNome ? 'mesma' : 'outra'
+  const palavraPontos = t(pontos(topoVariante ?? zero) === 1 ? 'pontos.1' : 'pontos.n')
 
   const nosResumo = {
     pct: <span className={styles.numero}>{`${percentual(topoResultado ?? zero)}%`}</span>,
@@ -120,17 +166,18 @@ export function AberturasView({ dados, usuario }: AberturasViewProps) {
   }
   const valoresResumo = {
     curta: topo?.curta ?? '',
-    jogos: jogos(topoResultado ?? zero),
+    jogos: textoPartidas(jogos(topoResultado ?? zero)),
     variante: topoVariante?.nome ?? '',
-    jogosVariante: jogos(topoVariante ?? zero),
+    jogosVariante: textoPartidas(jogos(topoVariante ?? zero)),
+    palavraPontos,
+    piorCurta: pior?.curta ?? '',
+    pctPior: pior ? `${percentual(resultadoAbertura(pior))}%` : '',
+    jogosPior: pior ? textoPartidas(jogos(resultadoAbertura(pior))) : '',
     pct: marcador('pct'),
     pontos: marcador('pontos'),
   }
-  const resumoTexto = t(cor === 'pretas' ? 'resumo.pretas' : 'resumo.brancas', valoresResumo)
-  const celularTexto = t(cor === 'pretas' ? 'celular.pretas' : 'celular.brancas', {
-    ...valoresResumo,
-    pct: marcador('pct'),
-  })
+  const resumoTexto = t(CHAVES_RESUMO[cor][caso], valoresResumo)
+  const celularTexto = t(CHAVES_CELULAR[cor][caso], valoresResumo)
 
   return (
     <div className={styles.tela}>
@@ -255,7 +302,7 @@ export function AberturasView({ dados, usuario }: AberturasViewProps) {
                     t('detalhe', {
                       eco: marcador('eco'),
                       lado: t(cor === 'pretas' ? 'lado.pretas' : 'lado.brancas'),
-                      jogos: jogos(resultado),
+                      jogos: textoPartidas(jogos(resultado)),
                     }),
                     {
                       eco: <span className={styles.ecoDetalhe}>{abertura.eco}</span>,
@@ -323,7 +370,9 @@ export function AberturasView({ dados, usuario }: AberturasViewProps) {
               <div className={styles.botoes}>
                 {/* fase 3: abrir a biblioteca já filtrada */}
                 <Button size={44} onClick={() => navigate('/biblioteca')}>
-                  {t('acao.verPartidas', { n: jogos(resultado) })}
+                  {t(jogos(resultado) === 1 ? 'acao.verPartidas.1' : 'acao.verPartidas.n', {
+                    n: jogos(resultado),
+                  })}
                 </Button>
                 {/* fase 3: abrir a biblioteca já filtrada */}
                 <Button variant="secondary" size={44} onClick={() => navigate('/biblioteca')}>

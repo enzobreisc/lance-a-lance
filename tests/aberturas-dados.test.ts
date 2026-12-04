@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { AberturaIdentificada, Cor, Partida, Resultado } from '../src/core/types'
-import { agregarAberturas, MAXIMO_VARIANTES } from '../src/screens/Aberturas/dados'
+import { agregarAberturas, MAXIMO_VARIANTES, piorAbertura } from '../src/screens/Aberturas/dados'
+import type { Abertura } from '../src/screens/Aberturas/fixtures'
 import { jogos, resultadoAbertura } from '../src/screens/Aberturas/calculos'
 
 const ROTULOS = { outras: 'Outras', posicaoBase: 'Posição base' }
@@ -237,5 +238,44 @@ describe('agregarAberturas', () => {
       ['Averbakh', 'Be2'],
       ['Classical', 'e4'],
     ])
+  })
+})
+
+describe('piorAbertura', () => {
+  const abertura = (
+    nome: string,
+    vitorias: number,
+    empates: number,
+    derrotas: number,
+  ): Abertura => ({
+    eco: 'A00',
+    nome,
+    curta: nome,
+    lances: [],
+    variantes: [{ nome: 'x', vitorias, empates, derrotas }],
+  })
+
+  it('ignores openings with fewer than 2 games', () => {
+    const lista = [
+      abertura('Pouco', 0, 0, 1),
+      abertura('Muito', 1, 0, 3),
+      abertura('Meio', 1, 0, 1),
+    ]
+    expect(piorAbertura(lista)?.nome).toBe('Muito')
+  })
+
+  it('returns undefined when no opening has 2 games', () => {
+    expect(piorAbertura([abertura('Um', 1, 0, 0)])).toBeUndefined()
+    expect(piorAbertura([])).toBeUndefined()
+  })
+
+  it('compares points per game, not raw points, and keeps the first on ties', () => {
+    const lista = [
+      abertura('Primeira', 2, 0, 0),
+      abertura('Segunda', 1, 0, 1),
+      abertura('Terceira', 0, 2, 0),
+    ]
+    // Primeira 100%, Segunda 50%, Terceira 50%: empate fica com a Segunda (vem antes).
+    expect(piorAbertura(lista)?.nome).toBe('Segunda')
   })
 })

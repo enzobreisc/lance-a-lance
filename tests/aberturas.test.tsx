@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../src/i18n'
 import { AberturasView } from '../src/screens/Aberturas/AberturasView'
-import { ABERTURAS } from '../src/screens/Aberturas/fixtures'
+import { ABERTURAS, type Abertura } from '../src/screens/Aberturas/fixtures'
 import {
   formatarPontos,
   jogos,
@@ -69,5 +69,87 @@ describe('Aberturas', () => {
   it('formats half points with ½', () => {
     expect(formatarPontos(4)).toBe('4')
     expect(formatarPontos(4.5)).toBe('4½')
+  })
+
+  it('keeps the drawn summary sentence when the mockup choice is given', () => {
+    const html = renderToStaticMarkup(
+      <LocaleProvider>
+        <AberturasView
+          dados={ABERTURAS}
+          resumo={{
+            pretas: {
+              maisJogada: 'Defesa Siciliana, Najdorf',
+              piorAbertura: 'Defesa Siciliana, Najdorf',
+            },
+          }}
+        />
+      </LocaleProvider>,
+    )
+    expect(html).toContain(
+      'De pretas, a Najdorf é a sua abertura mais jogada e a que menos rende: ',
+    )
+    expect(html).toContain('dos pontos em 34 partidas. Contra o Ataque Inglês')
+  })
+
+  it('names the worst-scoring opening only when it differs from the most played', () => {
+    const html = renderToStaticMarkup(
+      <LocaleProvider>
+        <AberturasView dados={ABERTURAS} />
+      </LocaleProvider>,
+    )
+    expect(html).toContain('A que menos rende: Índia do Rei, com 36% dos pontos em 14 partidas')
+  })
+
+  it('uses singular forms for one game and one point', () => {
+    const umaPartida = (nome: string, resultado: 'v' | 'd'): Abertura => ({
+      curta: nome,
+      nome,
+      eco: 'B00',
+      genero: 'f' as const,
+      lances: [],
+      variantes: [
+        {
+          nome: 'Linha',
+          lance: 'e4',
+          vitorias: resultado === 'v' ? 1 : 0,
+          empates: 0,
+          derrotas: resultado === 'd' ? 1 : 0,
+        },
+      ],
+    })
+    const html = renderToStaticMarkup(
+      <LocaleProvider>
+        <AberturasView
+          dados={{
+            brancas: [],
+            pretas: [umaPartida('Barnes Opening', 'v'), umaPartida('Sicilian Defense', 'd')],
+          }}
+        />
+      </LocaleProvider>,
+    )
+    expect(html).toContain('Ver a partida')
+    expect(html).toContain('em 1 partida')
+    expect(html).toContain('ponto em 1 partida')
+    expect(html).toContain('1 vitória, 0 empates e 0 derrotas em 1 partida')
+    expect(html).not.toContain('menos rende')
+    expect(html).not.toContain('1 partidas')
+  })
+
+  it('uses the combined sentence when the most played opening also scores least', () => {
+    const abertura = (nome: string, vitorias: number, derrotas: number): Abertura => ({
+      curta: nome,
+      nome,
+      eco: 'B00',
+      lances: [],
+      variantes: [{ nome: 'Linha', vitorias, empates: 0, derrotas }],
+    })
+    const html = renderToStaticMarkup(
+      <LocaleProvider>
+        <AberturasView
+          dados={{ brancas: [], pretas: [abertura('Pior', 1, 2), abertura('Outra', 2, 0)] }}
+        />
+      </LocaleProvider>,
+    )
+    expect(html).toContain('mais jogada e a que menos rende')
   })
 })

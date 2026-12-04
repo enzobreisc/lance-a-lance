@@ -14,7 +14,7 @@ export function TituloPartida({
   const t = useT(analise)
   return (
     <div className={styles.bloco}>
-      <div className={styles.trilha}>{t('trilha')}</div>
+      <div className={styles.trilha}>{dados.trilha ?? t('trilha')}</div>
       <h1 className={styles.titulo}>
         {t('titulo', { brancas: dados.brancas, pretas: dados.pretas })}
       </h1>

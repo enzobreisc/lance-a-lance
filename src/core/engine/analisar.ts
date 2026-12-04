@@ -102,8 +102,13 @@ export async function analisarPartida(
     if (k >= 1) {
       const ply = k - 1
       const antes = linhasPorPosicao[ply] ?? []
-      const depois = cpBrancas(principal)
       const san = sans[ply] ?? ''
+      // Se o lance jogado é a primeira linha da posição anterior, a busca daquela linha já viu o
+      // resultado do lance. A busca da posição seguinte pode perder um mate (horizonte). Por isso
+      // a avaliação do lance vem da linha anterior. Posição final (sem lances) usa a estática.
+      const naLinha = fim ? undefined : antes.find((linha) => linha.pv[0] === san)
+      const apos = naLinha ?? principal
+      const depois = cpBrancas(apos)
       const melhor = antes[0]?.pv[0]
 
       const classe = classificar({
@@ -117,11 +122,11 @@ export async function analisarPartida(
       const lance: LanceAnalisado = {
         ply,
         san,
-        avaliacao: principal.avaliacao,
+        avaliacao: apos.avaliacao,
         chanceBrancas: winPercent(depois),
         linhas: antes,
       }
-      if (principal.mate !== undefined) lance.mate = principal.mate
+      if (apos.mate !== undefined) lance.mate = apos.mate
       if (classe) lance.classe = classe
       if (melhor !== undefined && melhor !== san) lance.melhor = melhor
       lances.push(lance)

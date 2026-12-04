@@ -1,5 +1,5 @@
 import type { AberturaIdentificada, Partida } from '../../core/types'
-import { jogos, resultadoAbertura } from './calculos'
+import { jogos, pontos, resultadoAbertura } from './calculos'
 import type { Abertura, Cor, Resultado, Variante } from './fixtures'
 
 /** Textos que a agregação precisa e que vêm da tela (i18n), para este módulo continuar puro. */
@@ -8,6 +8,21 @@ export interface RotulosAberturas {
   outras: string
   /** Linha das partidas que param na posição-base da família. */
   posicaoBase: string
+}
+
+/**
+ * Abertura que menos rende (menor proporção de pontos) entre as com pelo menos 2 partidas. Sem
+ * nenhuma, `undefined`. Empate: a primeira da lista (a mais jogada).
+ */
+export function piorAbertura(lista: readonly Abertura[]): Abertura | undefined {
+  return lista.reduce<Abertura | undefined>((pior, abertura) => {
+    const r = resultadoAbertura(abertura)
+    if (jogos(r) < 2) return pior
+    if (!pior) return abertura
+    const p = resultadoAbertura(pior)
+    // Compara pontos/partidas por produto cruzado, sem arredondar.
+    return pontos(r) * jogos(p) < pontos(p) * jogos(r) ? abertura : pior
+  }, undefined)
 }
 
 /** Máximo de linhas de variante por abertura; as restantes somam em "Outras". */

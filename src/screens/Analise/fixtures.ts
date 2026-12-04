@@ -37,6 +37,8 @@ export interface EstatisticasLado {
 }
 
 export interface PartidaDados {
+  /** Trilha do cabeçalho já traduzida (partidas reais, pelo ritmo). Ausente: texto da fixture. */
+  trilha?: string
   brancas: string
   pretas: string
   pretasCurto: string

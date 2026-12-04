@@ -6,10 +6,17 @@ import { ALVOS, PARTIDAS, PERIODOS, PERIODO_PADRAO } from '../src/screens/Biblio
 import {
   ESTADO_PADRAO,
   FILTROS_PADRAO,
+  RITMOS,
   contagens,
   filtrar,
 } from '../src/screens/Biblioteca/filtros'
 import { usuarioAtual } from '../src/fixtures/usuario'
+
+/** Estado do mockup: sem bullet, para os números 236 e 248 dos desenhos. */
+const ESTADO_MOCKUP = {
+  ...ESTADO_PADRAO,
+  filtros: { ...FILTROS_PADRAO, ritmos: RITMOS.filter((ritmo) => ritmo !== 'bullet') },
+}
 
 function render(extra: { estado?: typeof ESTADO_PADRAO; pagina?: number } = {}) {
   return renderToStaticMarkup(
@@ -18,7 +25,7 @@ function render(extra: { estado?: typeof ESTADO_PADRAO; pagina?: number } = {}) 
         partidas={PARTIDAS}
         periodos={PERIODOS}
         usuario={usuarioAtual}
-        estado={extra.estado ?? ESTADO_PADRAO}
+        estado={extra.estado ?? ESTADO_MOCKUP}
         painelAberto={false}
         pagina={extra.pagina ?? 0}
         onPagina={() => {}}
@@ -55,7 +62,9 @@ describe('Biblioteca', () => {
       resultado: ALVOS.resultado,
       ritmo: ALVOS.ritmo,
     })
-    expect(filtrar(PARTIDAS, ESTADO_PADRAO, PERIODOS)).toHaveLength(236)
+    expect(filtrar(PARTIDAS, ESTADO_MOCKUP, PERIODOS)).toHaveLength(236)
+    // Sem filtro de ritmo, o padrão real mostra todas as partidas, bullet inclusive.
+    expect(filtrar(PARTIDAS, ESTADO_PADRAO, PERIODOS)).toHaveLength(248)
     expect(PARTIDAS.filter((partida) => partida.analise.estado !== 'nao')).toHaveLength(
       ALVOS.analisadas,
     )

@@ -30,11 +30,11 @@ export interface EstadoBiblioteca {
   busca: string
 }
 
-/** Estado inicial da tela, igual ao desenhado em `Biblioteca.dc.html`. */
+/** Estado inicial da tela: todas as cores, resultados e ritmos, no período padrão. */
 export const FILTROS_PADRAO: Filtros = {
   cor: 'todas',
   resultados: [...RESULTADOS],
-  ritmos: ['blitz', 'rapida', 'classica', 'diaria'],
+  ritmos: [...RITMOS],
   abertura: 'todas',
   periodo: PERIODO_PADRAO,
 }

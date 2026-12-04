@@ -176,7 +176,7 @@ export function Inicio() {
 
             <div className={styles.linha}>
               {conta ? (
-                <label className={styles.campo}>
+                <label key="usuario" className={styles.campo}>
                   {t(conta.campo)}
                   <input
                     type="text"
@@ -188,7 +188,7 @@ export function Inicio() {
                   />
                 </label>
               ) : (
-                <label className={styles.campo}>
+                <label key="arquivo" className={styles.campo}>
                   {t('campo.pgn')}
                   <input
                     type="file"
