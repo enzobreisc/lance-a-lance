@@ -1,0 +1,2436 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>lance a lance · Importando</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          button {
+            font-family: inherit;
+            cursor: pointer;
+          }
+          input,
+          select {
+            font-family: inherit;
+          }
+          a {
+            color: inherit;
+          }
+          .lal {
+            --bg: #f4f6f2;
+            --surface: #ffffff;
+            --raised: #eaeee8;
+            --rule: #d5ddd4;
+            --ink: #13201a;
+            --muted: #55665c;
+            --green: #2e6b4a;
+            --on-green: #ffffff;
+            --sq-light: #e9ede3;
+            --hl: rgba(226, 181, 63, 0.45);
+            --grave: #8e2433;
+            --erro: #c65a1e;
+            --imp: #e2b53f;
+            --forte: #2b6cb0;
+            --on-imp: #1a1406;
+            --win: #2e6b4a;
+            --draw: #b7c2b9;
+            --loss: #13201a;
+            color-scheme: light;
+          }
+          .lal[data-theme='escuro'] {
+            --bg: #0d1511;
+            --surface: #131e18;
+            --raised: #1a2720;
+            --rule: #26352d;
+            --ink: #e6ede8;
+            --muted: #93a69a;
+            --green: #5fb386;
+            --on-green: #0d1511;
+            --sq-light: #dce3d6;
+            --win: #5fb386;
+            --draw: #93a69a;
+            --loss: #3b4b42;
+            color-scheme: dark;
+          }
+          .lal button:focus-visible,
+          .lal a:focus-visible,
+          .lal input:focus-visible,
+          .lal select:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+          }
+          .lal tbody tr:hover {
+            background: var(--raised);
+          }
+
+          @property --n {
+            syntax: '<integer>';
+            initial-value: 0;
+            inherits: false;
+          }
+          @keyframes lal-count {
+            from {
+              --n: 0;
+            }
+            to {
+              --n: var(--to);
+            }
+          }
+          .lal-count {
+            counter-reset: n var(--n);
+            animation: lal-count 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) 0.2s both;
+          }
+          .lal-count::after {
+            content: counter(n);
+          }
+          @keyframes lal-rise {
+            from {
+              clip-path: inset(100% 0 0 0);
+            }
+            to {
+              clip-path: inset(0 0 0 0);
+            }
+          }
+          @keyframes lal-num {
+            from {
+              opacity: 0;
+              transform: translateY(4px);
+            }
+            to {
+              opacity: 1;
+              transform: none;
+            }
+          }
+          @keyframes lal-stripes {
+            from {
+              transform: translateX(0);
+            }
+            to {
+              transform: translateX(16.97px);
+            }
+          }
+          @keyframes lal-breathe {
+            0%,
+            100% {
+              opacity: 1;
+            }
+            50% {
+              opacity: 0.45;
+            }
+          }
+          @keyframes lal-in {
+            from {
+              opacity: 0;
+              transform: translateY(-6px);
+            }
+            to {
+              opacity: 1;
+              transform: none;
+            }
+          }
+          @keyframes lal-new {
+            0%,
+            30% {
+              background: color-mix(in srgb, var(--green) 12%, transparent);
+            }
+            100% {
+              background: transparent;
+            }
+          }
+          @keyframes lal-scan {
+            from {
+              transform: translateX(-100%);
+            }
+            to {
+              transform: translateX(250%);
+            }
+          }
+          @keyframes lal-layer {
+            0% {
+              opacity: 0;
+            }
+            4%,
+            91% {
+              opacity: 1;
+            }
+            95%,
+            100% {
+              opacity: 0;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .lal-motion,
+            .lal-motion *,
+            .lal-motion *::after {
+              animation: none !important;
+            }
+          }
+          @keyframes imdh1 {
+            0% {
+              transform: translate(300%, 100%);
+              opacity: 0;
+            }
+            7.438% {
+              transform: translate(300%, 100%);
+              opacity: 0;
+            }
+            7.500% {
+              transform: translate(300%, 100%);
+              opacity: 1;
+            }
+            14.000% {
+              transform: translate(300%, 100%);
+              opacity: 1;
+            }
+            14.062% {
+              transform: translate(500%, 600%);
+              opacity: 1;
+            }
+            20.562% {
+              transform: translate(500%, 600%);
+              opacity: 1;
+            }
+            20.625% {
+              transform: translate(100%, 0%);
+              opacity: 1;
+            }
+            27.125% {
+              transform: translate(100%, 0%);
+              opacity: 1;
+            }
+            27.188% {
+              transform: translate(400%, 600%);
+              opacity: 1;
+            }
+            33.688% {
+              transform: translate(400%, 600%);
+              opacity: 1;
+            }
+            33.750% {
+              transform: translate(400%, 100%);
+              opacity: 1;
+            }
+            40.250% {
+              transform: translate(400%, 100%);
+              opacity: 1;
+            }
+            40.312% {
+              transform: translate(500%, 400%);
+              opacity: 1;
+            }
+            46.813% {
+              transform: translate(500%, 400%);
+              opacity: 1;
+            }
+            46.875% {
+              transform: translate(200%, 200%);
+              opacity: 1;
+            }
+            53.375% {
+              transform: translate(200%, 200%);
+              opacity: 1;
+            }
+            53.438% {
+              transform: translate(100%, 700%);
+              opacity: 1;
+            }
+            59.938% {
+              transform: translate(100%, 700%);
+              opacity: 1;
+            }
+            60.000% {
+              transform: translate(600%, 0%);
+              opacity: 1;
+            }
+            66.500% {
+              transform: translate(600%, 0%);
+              opacity: 1;
+            }
+            66.562% {
+              transform: translate(700%, 600%);
+              opacity: 1;
+            }
+            73.062% {
+              transform: translate(700%, 600%);
+              opacity: 1;
+            }
+            73.125% {
+              transform: translate(500%, 0%);
+              opacity: 1;
+            }
+            100.000% {
+              transform: translate(500%, 0%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdh2 {
+            0% {
+              transform: translate(300%, 100%);
+              opacity: 0;
+            }
+            7.438% {
+              transform: translate(300%, 100%);
+              opacity: 0;
+            }
+            7.500% {
+              transform: translate(300%, 300%);
+              opacity: 1;
+            }
+            14.000% {
+              transform: translate(300%, 300%);
+              opacity: 1;
+            }
+            14.062% {
+              transform: translate(500%, 400%);
+              opacity: 1;
+            }
+            20.562% {
+              transform: translate(500%, 400%);
+              opacity: 1;
+            }
+            20.625% {
+              transform: translate(200%, 200%);
+              opacity: 1;
+            }
+            27.125% {
+              transform: translate(200%, 200%);
+              opacity: 1;
+            }
+            27.188% {
+              transform: translate(400%, 500%);
+              opacity: 1;
+            }
+            33.688% {
+              transform: translate(400%, 500%);
+              opacity: 1;
+            }
+            33.750% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            40.250% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            40.312% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            46.813% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            46.875% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            53.375% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            53.438% {
+              transform: translate(200%, 500%);
+              opacity: 1;
+            }
+            59.938% {
+              transform: translate(200%, 500%);
+              opacity: 1;
+            }
+            60.000% {
+              transform: translate(500%, 200%);
+              opacity: 1;
+            }
+            66.500% {
+              transform: translate(500%, 200%);
+              opacity: 1;
+            }
+            66.562% {
+              transform: translate(700%, 500%);
+              opacity: 1;
+            }
+            73.062% {
+              transform: translate(700%, 500%);
+              opacity: 1;
+            }
+            73.125% {
+              transform: translate(300%, 200%);
+              opacity: 1;
+            }
+            100.000% {
+              transform: translate(300%, 200%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpa7 {
+            0% {
+              transform: translate(700%, 600%);
+              opacity: 1;
+            }
+            66.562% {
+              transform: translate(700%, 600%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            68.750% {
+              transform: translate(700%, 500%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(700%, 500%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpb1 {
+            0% {
+              transform: translate(600%, 0%);
+              opacity: 1;
+            }
+            60.000% {
+              transform: translate(600%, 0%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            62.187% {
+              transform: translate(500%, 200%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(500%, 200%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpc1 {
+            0% {
+              transform: translate(500%, 0%);
+              opacity: 1;
+            }
+            73.125% {
+              transform: translate(500%, 0%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            75.312% {
+              transform: translate(300%, 200%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(300%, 200%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpc7 {
+            0% {
+              transform: translate(500%, 600%);
+              opacity: 1;
+            }
+            14.062% {
+              transform: translate(500%, 600%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            16.250% {
+              transform: translate(500%, 400%);
+              opacity: 1;
+            }
+            40.312% {
+              transform: translate(500%, 400%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            42.500% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            48.688% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            49.062% {
+              transform: translate(400%, 300%);
+              opacity: 0;
+            }
+            100% {
+              transform: translate(400%, 300%);
+              opacity: 0;
+            }
+          }
+          @keyframes imdpd2 {
+            0% {
+              transform: translate(400%, 100%);
+              opacity: 1;
+            }
+            33.750% {
+              transform: translate(400%, 100%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            35.938% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            42.125% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            42.500% {
+              transform: translate(400%, 300%);
+              opacity: 0;
+            }
+            100% {
+              transform: translate(400%, 300%);
+              opacity: 0;
+            }
+          }
+          @keyframes imdpd7 {
+            0% {
+              transform: translate(400%, 600%);
+              opacity: 1;
+            }
+            27.188% {
+              transform: translate(400%, 600%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            29.375% {
+              transform: translate(400%, 500%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(400%, 500%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpe2 {
+            0% {
+              transform: translate(300%, 100%);
+              opacity: 1;
+            }
+            7.500% {
+              transform: translate(300%, 100%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            9.687% {
+              transform: translate(300%, 300%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(300%, 300%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpg1 {
+            0% {
+              transform: translate(100%, 0%);
+              opacity: 1;
+            }
+            20.625% {
+              transform: translate(100%, 0%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            22.812% {
+              transform: translate(200%, 200%);
+              opacity: 1;
+            }
+            46.875% {
+              transform: translate(200%, 200%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            49.062% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(400%, 300%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdpg8 {
+            0% {
+              transform: translate(100%, 700%);
+              opacity: 1;
+            }
+            53.438% {
+              transform: translate(100%, 700%);
+              opacity: 1;
+              animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+            }
+            55.625% {
+              transform: translate(200%, 500%);
+              opacity: 1;
+            }
+            100% {
+              transform: translate(200%, 500%);
+              opacity: 1;
+            }
+          }
+          @keyframes imdn0 {
+            0%,
+            9.625% {
+              opacity: 0.28;
+            }
+            9.687%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn1 {
+            0%,
+            16.188% {
+              opacity: 0.28;
+            }
+            16.250%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn2 {
+            0%,
+            22.750% {
+              opacity: 0.28;
+            }
+            22.812%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn3 {
+            0%,
+            29.313% {
+              opacity: 0.28;
+            }
+            29.375%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn4 {
+            0%,
+            35.875% {
+              opacity: 0.28;
+            }
+            35.938%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn5 {
+            0%,
+            42.438% {
+              opacity: 0.28;
+            }
+            42.500%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn6 {
+            0%,
+            49.000% {
+              opacity: 0.28;
+            }
+            49.062%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn7 {
+            0%,
+            55.562% {
+              opacity: 0.28;
+            }
+            55.625%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn8 {
+            0%,
+            62.125% {
+              opacity: 0.28;
+            }
+            62.187%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn9 {
+            0%,
+            68.688% {
+              opacity: 0.28;
+            }
+            68.750%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+          @keyframes imdn10 {
+            0%,
+            75.250% {
+              opacity: 0.28;
+            }
+            75.312%,
+            93% {
+              opacity: 1;
+            }
+            97%,
+            100% {
+              opacity: 0.28;
+            }
+          }
+        </style>
+      </helmet>
+      <div
+        class="lal"
+        data-theme="{{tema}}"
+        style="--sq: {{boardDark}}; background: var(--bg); color: var(--ink); font-family: 'Geist', system-ui, sans-serif; min-height: 940px"
+      >
+        <header style="border-bottom: 1px solid var(--rule); background: var(--surface)">
+          <div
+            style="
+              max-width: 1360px;
+              margin: 0 auto;
+              padding: 0 32px;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              column-gap: 32px;
+            "
+          >
+            <div style="display: flex; align-items: center; height: 64px">
+              <span
+                role="img"
+                aria-label="lance a lance"
+                style="
+                  display: inline-flex;
+                  align-items: baseline;
+                  gap: 6px;
+                  font-family: 'Newsreader', Georgia, serif;
+                  font-weight: 500;
+                  font-size: 24px;
+                  line-height: 1;
+                  letter-spacing: -0.025em;
+                  color: var(--ink);
+                  white-space: nowrap;
+                "
+                >lance<span
+                  style="
+                    align-self: center;
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 3px;
+                    background: var(--sq);
+                    color: var(--sq-light);
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-size: 11px;
+                    font-weight: 500;
+                    letter-spacing: 0;
+                    display: inline-flex;
+                    align-items: flex-end;
+                    justify-content: flex-end;
+                    padding: 0 2px 1px 0;
+                    box-sizing: border-box;
+                  "
+                  >a</span
+                >lance</span
+              >
+            </div>
+            <div style="margin-left: auto">
+              <button
+                type="button"
+                aria-label="Idioma: português. Mudar para inglês"
+                style="
+                  height: 40px;
+                  padding: 0 8px;
+                  border: none;
+                  background: transparent;
+                  color: var(--muted);
+                  font-family: 'Geist Mono', ui-monospace, monospace;
+                  font-size: 12px;
+                "
+              >
+                <span style="color: var(--ink)">PT</span> / EN
+              </button>
+            </div>
+          </div>
+        </header>
+        <div
+          role="progressbar"
+          aria-label="Progresso da importação"
+          aria-valuemin="0"
+          aria-valuemax="12"
+          aria-valuenow="5"
+          aria-valuetext="5 de 12 meses"
+          class="lal-motion"
+          style="position: relative; height: 3px; background: var(--raised); overflow: hidden"
+        >
+          <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 41.7%; background: var(--green)"></span
+          ><span style="position: absolute; left: 41.7%; top: 0; bottom: 0; width: 8.3%; overflow: hidden"
+            ><span
+              style="
+                position: absolute;
+                inset: 0;
+                width: 40%;
+                background: var(--green);
+                opacity: 0.7;
+                animation: lal-scan 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+              "
+            ></span
+          ></span>
+        </div>
+        <main
+          style="
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 56px 32px 64px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 64px;
+            align-items: flex-start;
+          "
+        >
+          <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 13px; color: var(--muted)">Lichess · últimos 12 meses</div>
+              <h1
+                style="
+                  margin: 0;
+                  font-family: 'Newsreader', Georgia, serif;
+                  font-weight: 500;
+                  font-size: 44px;
+                  line-height: 1.08;
+                  letter-spacing: -0.015em;
+                "
+              >
+                Importando as partidas de
+                <span
+                  style="
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-variant-numeric: tabular-nums;
+                    font-size: 0.82em;
+                    font-weight: 500;
+                  "
+                  >tabiya_rio</span
+                >
+              </h1>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+                <div style="display: flex; align-items: baseline; gap: 14px">
+                  <span
+                    role="text"
+                    aria-label="117"
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 72px;
+                      font-weight: 500;
+                      line-height: 1;
+                      letter-spacing: -0.03em;
+                      font-variant-numeric: tabular-nums;
+                    "
+                    ><span aria-hidden="true" class="lal-count lal-motion" style="--to: 117; --n: 117"></span></span
+                  ><span style="font-size: 15px; line-height: 1.35"
+                    >partidas importadas<br /><span style="color: var(--muted)">agora lendo junho</span></span
+                  >
+                </div>
+                <span
+                  style="
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-size: 13px;
+                    color: var(--muted);
+                    padding-bottom: 4px;
+                  "
+                  >5 de 12 meses</span
+                >
+              </div>
+              <ol
+                aria-label="Meses importados"
+                class="lal-motion"
+                style="
+                  list-style: none;
+                  margin: 0;
+                  padding: 0;
+                  display: grid;
+                  grid-template-columns: repeat(12, minmax(0, 1fr));
+                  gap: 4px;
+                "
+              >
+                <li
+                  aria-label="dez 2025: na fila"
+                  style="
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    color: var(--muted);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: 8px 9px;
+                    box-sizing: border-box;
+                  "
+                >
+                  <span
+                    style="
+                      position: relative;
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 11px;
+                      opacity: 0.9;
+                    "
+                    >dez</span
+                  >
+                </li>
+                <li
+                  aria-label="jan 2026: na fila"
+                  style="
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    color: var(--muted);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: 8px 9px;
+                    box-sizing: border-box;
+                  "
+                >
+                  <span
+                    style="
+                      position: relative;
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 11px;
+                      opacity: 0.9;
+                    "
+                    >jan</span
+                  >
+                </li>
+                <li
+                  aria-label="fev 2026: na fila"
+                  style="
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    color: var(--muted);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: 8px 9px;
+                    box-sizing: border-box;
+                  "
+                >
+                  <span
+                    style="
+                      position: relative;
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 11px;
+                      opacity: 0.9;
+                    "
+                    >fev</span
+                  >
+                </li>
+                <li
+                  aria-label="mar 2026: na fila"
+                  style="
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    color: var(--muted);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: 8px 9px;
+                    box-sizing: border-box;
+                  "
+                >
+                  <span
+                    style="
+                      position: relative;
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 11px;
+                      opacity: 0.9;
+                    "
+                    >mar</span
+                  >
+                </li>
+                <li
+                  aria-label="abr 2026: na fila"
+                  style="
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    color: var(--muted);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: 8px 9px;
+                    box-sizing: border-box;
+                  "
+                >
+                  <span
+                    style="
+                      position: relative;
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 11px;
+                      opacity: 0.9;
+                    "
+                    >abr</span
+                  >
+                </li>
+                <li
+                  aria-label="mai 2026: na fila"
+                  style="
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    color: var(--muted);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: 8px 9px;
+                    box-sizing: border-box;
+                  "
+                >
+                  <span
+                    style="
+                      position: relative;
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-size: 11px;
+                      opacity: 0.9;
+                    "
+                    >mai</span
+                  >
+                </li>
+                <li
+                  aria-label="jun 2026: importando agora"
+                  style="
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    overflow: hidden;
+                    color: var(--ink);
+                    box-shadow: inset 0 0 0 2px var(--sq);
+                  "
+                >
+                  <span
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      top: 0;
+                      bottom: 0;
+                      left: -34px;
+                      right: 0;
+                      background: repeating-linear-gradient(135deg, var(--sq) 0 6px, var(--sq-light) 6px 12px);
+                      opacity: 0.55;
+                      animation: lal-stripes 0.9s linear infinite;
+                    "
+                  ></span
+                  ><span
+                    style="
+                      position: relative;
+                      height: 100%;
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      padding: 8px 9px;
+                      box-sizing: border-box;
+                    "
+                    ><span
+                      style="
+                        position: relative;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 11px;
+                        opacity: 1;
+                        font-weight: 500;
+                      "
+                      >jun</span
+                    ><span
+                      style="
+                        align-self: flex-start;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 13px;
+                        font-weight: 500;
+                        background: var(--surface);
+                        padding: 0 4px;
+                        border-radius: 2px;
+                        animation: lal-breathe 1.6s ease-in-out infinite;
+                      "
+                      >agora</span
+                    ></span
+                  >
+                </li>
+                <li
+                  aria-label="jul 2026: importado, 25 partidas"
+                  style="
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    overflow: hidden;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      inset: 0;
+                      background: var(--sq);
+                      color: var(--sq-light);
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      padding: 8px 9px;
+                      box-sizing: border-box;
+                      animation: lal-rise 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.81s both;
+                    "
+                    ><span
+                      style="
+                        position: relative;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 11px;
+                        opacity: 0.9;
+                      "
+                      >jul</span
+                    ><span
+                      style="
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 18px;
+                        font-weight: 500;
+                        animation: lal-num 0.3s ease-out 1.16s both;
+                      "
+                      >25</span
+                    ></span
+                  >
+                </li>
+                <li
+                  aria-label="ago 2026: importado, 22 partidas"
+                  style="
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    overflow: hidden;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      inset: 0;
+                      background: var(--sq);
+                      color: var(--sq-light);
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      padding: 8px 9px;
+                      box-sizing: border-box;
+                      animation: lal-rise 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.67s both;
+                    "
+                    ><span
+                      style="
+                        position: relative;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 11px;
+                        opacity: 0.9;
+                      "
+                      >ago</span
+                    ><span
+                      style="
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 18px;
+                        font-weight: 500;
+                        animation: lal-num 0.3s ease-out 1.02s both;
+                      "
+                      >22</span
+                    ></span
+                  >
+                </li>
+                <li
+                  aria-label="set 2026: importado, 26 partidas"
+                  style="
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    overflow: hidden;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      inset: 0;
+                      background: var(--sq);
+                      color: var(--sq-light);
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      padding: 8px 9px;
+                      box-sizing: border-box;
+                      animation: lal-rise 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.53s both;
+                    "
+                    ><span
+                      style="
+                        position: relative;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 11px;
+                        opacity: 0.9;
+                      "
+                      >set</span
+                    ><span
+                      style="
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 18px;
+                        font-weight: 500;
+                        animation: lal-num 0.3s ease-out 0.88s both;
+                      "
+                      >26</span
+                    ></span
+                  >
+                </li>
+                <li
+                  aria-label="out 2026: importado, 20 partidas"
+                  style="
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    overflow: hidden;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      inset: 0;
+                      background: var(--sq);
+                      color: var(--sq-light);
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      padding: 8px 9px;
+                      box-sizing: border-box;
+                      animation: lal-rise 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.39s both;
+                    "
+                    ><span
+                      style="
+                        position: relative;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 11px;
+                        opacity: 0.9;
+                      "
+                      >out</span
+                    ><span
+                      style="
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 18px;
+                        font-weight: 500;
+                        animation: lal-num 0.3s ease-out 0.74s both;
+                      "
+                      >20</span
+                    ></span
+                  >
+                </li>
+                <li
+                  aria-label="nov 2026: importado, 24 partidas"
+                  style="
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 3px;
+                    background: var(--sq-light);
+                    box-shadow: inset 0 0 0 1px var(--rule);
+                    overflow: hidden;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      inset: 0;
+                      background: var(--sq);
+                      color: var(--sq-light);
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      padding: 8px 9px;
+                      box-sizing: border-box;
+                      animation: lal-rise 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s both;
+                    "
+                    ><span
+                      style="
+                        position: relative;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 11px;
+                        opacity: 0.9;
+                      "
+                      >nov</span
+                    ><span
+                      style="
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 18px;
+                        font-weight: 500;
+                        animation: lal-num 0.3s ease-out 0.6s both;
+                      "
+                      >24</span
+                    ></span
+                  >
+                </li>
+              </ol>
+              <p style="margin: 0; font-size: 13px; color: var(--muted)">
+                Do mês mais recente para o mais antigo. Cada casa é um mês; o número é quantas partidas vieram dele.
+              </p>
+            </div>
+            <section style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted)">Chegaram agora</h2>
+                <span
+                  style="
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12px;
+                    color: var(--green);
+                    font-weight: 500;
+                  "
+                  ><span
+                    aria-hidden="true"
+                    class="lal-motion"
+                    style="
+                      width: 7px;
+                      height: 7px;
+                      border-radius: 1px;
+                      background: var(--green);
+                      animation: lal-breathe 1.6s ease-in-out infinite;
+                    "
+                  ></span
+                  >ao vivo</span
+                >
+              </div>
+              <ul style="list-style: none; margin: 0; padding: 0">
+                <li
+                  class="lal-motion"
+                  style="
+                    display: grid;
+                    grid-template-columns: 56px 14px minmax(0, 1fr) 90px;
+                    gap: 12px;
+                    align-items: center;
+                    padding: 10px 8px;
+                    margin: 0 -8px;
+                    border-top: 1px solid var(--rule);
+                    font-size: 14px;
+                    animation:
+                      lal-in 0.4s ease-out 0.6s both,
+                      lal-new 2.4s ease-out 0.6s both;
+                  "
+                >
+                  <span style="color: var(--muted); font-size: 13px">28 jun</span
+                  ><span
+                    role="img"
+                    aria-label="Pretas"
+                    title="Pretas"
+                    style="
+                      display: inline-block;
+                      flex: none;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 2px;
+                      background: #1a221e;
+                      box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                    "
+                  ></span
+                  ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                    ><span
+                      style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                      >gambito_ze</span
+                    >
+                    <span style="color: var(--muted)">· Defesa Petrov</span></span
+                  ><span style="display: inline-flex; align-items: center; gap: 8px"
+                    ><span
+                      aria-hidden="true"
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 1px;
+                        background: var(--win);
+                        box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.25);
+                      "
+                    ></span
+                    >Vitória</span
+                  >
+                </li>
+                <li
+                  class="lal-motion"
+                  style="
+                    display: grid;
+                    grid-template-columns: 56px 14px minmax(0, 1fr) 90px;
+                    gap: 12px;
+                    align-items: center;
+                    padding: 10px 8px;
+                    margin: 0 -8px;
+                    border-top: 1px solid var(--rule);
+                    font-size: 14px;
+                    animation: lal-in 0.4s ease-out 0.72s both;
+                  "
+                >
+                  <span style="color: var(--muted); font-size: 13px">28 jun</span
+                  ><span
+                    role="img"
+                    aria-label="Brancas"
+                    title="Brancas"
+                    style="
+                      display: inline-block;
+                      flex: none;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 2px;
+                      background: #f2f4f0;
+                      box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                    "
+                  ></span
+                  ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                    ><span
+                      style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                      >AnaKasparova</span
+                    >
+                    <span style="color: var(--muted)">· Abertura Italiana</span></span
+                  ><span style="display: inline-flex; align-items: center; gap: 8px"
+                    ><span
+                      aria-hidden="true"
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 1px;
+                        background: var(--draw);
+                        box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.25);
+                      "
+                    ></span
+                    >Empate</span
+                  >
+                </li>
+                <li
+                  class="lal-motion"
+                  style="
+                    display: grid;
+                    grid-template-columns: 56px 14px minmax(0, 1fr) 90px;
+                    gap: 12px;
+                    align-items: center;
+                    padding: 10px 8px;
+                    margin: 0 -8px;
+                    border-top: 1px solid var(--rule);
+                    font-size: 14px;
+                    animation: lal-in 0.4s ease-out 0.84s both;
+                  "
+                >
+                  <span style="color: var(--muted); font-size: 13px">27 jun</span
+                  ><span
+                    role="img"
+                    aria-label="Pretas"
+                    title="Pretas"
+                    style="
+                      display: inline-block;
+                      flex: none;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 2px;
+                      background: #1a221e;
+                      box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                    "
+                  ></span
+                  ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                    ><span
+                      style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                      >el_alfil</span
+                    >
+                    <span style="color: var(--muted)">· Siciliana Najdorf, Ataque Inglês</span></span
+                  ><span style="display: inline-flex; align-items: center; gap: 8px"
+                    ><span
+                      aria-hidden="true"
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 1px;
+                        background: var(--loss);
+                        box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.25);
+                      "
+                    ></span
+                    >Derrota</span
+                  >
+                </li>
+                <li
+                  class="lal-motion"
+                  style="
+                    display: grid;
+                    grid-template-columns: 56px 14px minmax(0, 1fr) 90px;
+                    gap: 12px;
+                    align-items: center;
+                    padding: 10px 8px;
+                    margin: 0 -8px;
+                    border-top: 1px solid var(--rule);
+                    font-size: 14px;
+                    animation: lal-in 0.4s ease-out 0.96s both;
+                  "
+                >
+                  <span style="color: var(--muted); font-size: 13px">27 jun</span
+                  ><span
+                    role="img"
+                    aria-label="Brancas"
+                    title="Brancas"
+                    style="
+                      display: inline-block;
+                      flex: none;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 2px;
+                      background: #f2f4f0;
+                      box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                    "
+                  ></span
+                  ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                    ><span
+                      style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                      >quixote_64</span
+                    >
+                    <span style="color: var(--muted)">· Sistema Londres</span></span
+                  ><span style="display: inline-flex; align-items: center; gap: 8px"
+                    ><span
+                      aria-hidden="true"
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 1px;
+                        background: var(--win);
+                        box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.25);
+                      "
+                    ></span
+                    >Vitória</span
+                  >
+                </li>
+                <li
+                  class="lal-motion"
+                  style="
+                    display: grid;
+                    grid-template-columns: 56px 14px minmax(0, 1fr) 90px;
+                    gap: 12px;
+                    align-items: center;
+                    padding: 10px 8px;
+                    margin: 0 -8px;
+                    border-top: 1px solid var(--rule);
+                    font-size: 14px;
+                    animation: lal-in 0.4s ease-out 1.08s both;
+                  "
+                >
+                  <span style="color: var(--muted); font-size: 13px">26 jun</span
+                  ><span
+                    role="img"
+                    aria-label="Pretas"
+                    title="Pretas"
+                    style="
+                      display: inline-block;
+                      flex: none;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 2px;
+                      background: #1a221e;
+                      box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                    "
+                  ></span
+                  ><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"
+                    ><span
+                      style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                      >murilo.ck</span
+                    >
+                    <span style="color: var(--muted)">· Caro-Kann, Variante do Avanço</span></span
+                  ><span style="display: inline-flex; align-items: center; gap: 8px"
+                    ><span
+                      aria-hidden="true"
+                      style="
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 1px;
+                        background: var(--win);
+                        box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.25);
+                      "
+                    ></span
+                    >Vitória</span
+                  >
+                </li>
+              </ul>
+            </section>
+          </div>
+          <div style="flex: 0 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+            <section
+              style="
+                background: var(--surface);
+                border: 1px solid var(--rule);
+                border-radius: 8px;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                box-sizing: border-box;
+              "
+            >
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 12px; color: var(--muted)">Lendo agora · 26 jun</span
+                ><span style="font-size: 14px"
+                  ><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                    >luan_brz</span
+                  >
+                  <span style="color: var(--muted)">×</span>
+                  <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                    >tabiya_rio</span
+                  ></span
+                >
+              </div>
+              <div
+                role="img"
+                aria-label="Tabuleiro, visto pelas pretas, repassando a abertura da partida que está sendo lida: Siciliana Najdorf, Ataque Inglês, até 6. Be3"
+                class="lal-motion"
+                style="position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden"
+              >
+                <div
+                  aria-hidden="true"
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: grid;
+                    grid-template-columns: repeat(8, minmax(0, 1fr));
+                    grid-template-rows: repeat(8, minmax(0, 1fr));
+                  "
+                >
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >1</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >2</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >3</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >4</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >5</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >6</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >7</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >8</span
+                    ><span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >h</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >g</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >f</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >e</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >d</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >c</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >b</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 10px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >a</span
+                    >
+                  </div>
+                </div>
+                <div aria-hidden="true" style="position: absolute; inset: 0; animation: lal-layer 16s linear infinite">
+                  <span
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      background: var(--hl);
+                      transform: translate(500%, 0%);
+                      animation: imdh1 16s linear infinite;
+                    "
+                  ></span
+                  ><span
+                    aria-hidden="true"
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      background: var(--hl);
+                      transform: translate(300%, 200%);
+                      animation: imdh2 16s linear infinite;
+                    "
+                  ></span
+                  ><img
+                    src="/_blob/61f617180e90ff4ff6b274757695a921"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(700%, 0%);
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(700%, 100%);
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(700%, 500%);
+                      opacity: 1;
+                      animation: imdpa7 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/9109e29f5da24cb6f09e07cef81c026f"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(700%, 700%);
+                    "
+                  /><img
+                    src="/_blob/f588a133694da26d1d45485809925ee7"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(500%, 200%);
+                      opacity: 1;
+                      animation: imdpb1 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(600%, 100%);
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(600%, 600%);
+                    "
+                  /><img
+                    src="/_blob/3fc27a75dc8b72f5ea98a5ca60226f20"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(600%, 700%);
+                    "
+                  /><img
+                    src="/_blob/99bd6bf99721c599ee88e672b6f2b227"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(300%, 200%);
+                      opacity: 1;
+                      animation: imdpc1 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(500%, 100%);
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(400%, 300%);
+                      opacity: 0;
+                      animation: imdpc7 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/0225ddac9486354f767c4d40ceb02d86"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(500%, 700%);
+                    "
+                  /><img
+                    src="/_blob/801bd1fbc7ccc7b42acea49027bacb85"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(400%, 0%);
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(400%, 300%);
+                      opacity: 0;
+                      animation: imdpd2 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(400%, 500%);
+                      opacity: 1;
+                      animation: imdpd7 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/91515bfa21ada2c00a40c2e5c5e6c090"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(400%, 700%);
+                    "
+                  /><img
+                    src="/_blob/d824d26ea22b3d623fbb5f4c380edb20"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(300%, 0%);
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(300%, 300%);
+                      opacity: 1;
+                      animation: imdpe2 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(300%, 600%);
+                    "
+                  /><img
+                    src="/_blob/c1caeecd0e45b6f0cc45162507309830"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(300%, 700%);
+                    "
+                  /><img
+                    src="/_blob/99bd6bf99721c599ee88e672b6f2b227"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(200%, 0%);
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(200%, 100%);
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(200%, 600%);
+                    "
+                  /><img
+                    src="/_blob/0225ddac9486354f767c4d40ceb02d86"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(200%, 700%);
+                    "
+                  /><img
+                    src="/_blob/f588a133694da26d1d45485809925ee7"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(400%, 300%);
+                      opacity: 1;
+                      animation: imdpg1 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(100%, 100%);
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(100%, 600%);
+                    "
+                  /><img
+                    src="/_blob/3fc27a75dc8b72f5ea98a5ca60226f20"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(200%, 500%);
+                      opacity: 1;
+                      animation: imdpg8 16s linear infinite;
+                    "
+                  /><img
+                    src="/_blob/61f617180e90ff4ff6b274757695a921"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(0%, 0%);
+                    "
+                  /><img
+                    src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(0%, 100%);
+                    "
+                  /><img
+                    src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(0%, 600%);
+                    "
+                  /><img
+                    src="/_blob/9109e29f5da24cb6f09e07cef81c026f"
+                    alt=""
+                    style="
+                      position: absolute;
+                      left: 0;
+                      top: 0;
+                      width: 12.5%;
+                      height: 12.5%;
+                      transform: translate(0%, 700%);
+                    "
+                  />
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <p
+                  class="lal-motion"
+                  style="
+                    margin: 0;
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-size: 13px;
+                    line-height: 1.6;
+                    display: flex;
+                    flex-wrap: wrap;
+                    column-gap: 8px;
+                  "
+                >
+                  <span style="animation: imdn0 16s linear infinite">1. e4</span
+                  ><span style="animation: imdn1 16s linear infinite">c5</span
+                  ><span style="animation: imdn2 16s linear infinite">2. Cf3</span
+                  ><span style="animation: imdn3 16s linear infinite">d6</span
+                  ><span style="animation: imdn4 16s linear infinite">3. d4</span
+                  ><span style="animation: imdn5 16s linear infinite">cxd4</span
+                  ><span style="animation: imdn6 16s linear infinite">4. Cxd4</span
+                  ><span style="animation: imdn7 16s linear infinite">Cf6</span
+                  ><span style="animation: imdn8 16s linear infinite">5. Cc3</span
+                  ><span style="animation: imdn9 16s linear infinite">a6</span
+                  ><span style="animation: imdn10 16s linear infinite">6. Be3</span>
+                </p>
+                <span style="font-size: 13px; color: var(--muted)"
+                  ><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums"
+                    >B90</span
+                  >
+                  Siciliana Najdorf, Ataque Inglês</span
+                >
+              </div>
+            </section>
+            <section style="display: flex; flex-direction: column; gap: 14px">
+              <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted)">Enquanto importa</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55">
+                Já dá para abrir a biblioteca: as partidas que chegaram aparecem lá e as estatísticas de abertura se
+                atualizam no fim.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <button
+                  type="button"
+                  style="
+                    height: 44px;
+                    padding: 0 18px;
+                    border-radius: 6px;
+                    border: 1px solid var(--rule);
+                    background: var(--surface);
+                    color: var(--ink);
+                    font-size: 14px;
+                    font-weight: 600;
+                    white-space: nowrap;
+                  "
+                >
+                  Abrir a biblioteca</button
+                ><button
+                  type="button"
+                  style="
+                    height: 44px;
+                    padding: 0 18px;
+                    border-radius: 6px;
+                    border: 1px solid var(--rule);
+                    background: var(--surface);
+                    color: var(--ink);
+                    font-size: 14px;
+                    font-weight: 600;
+                    white-space: nowrap;
+                  "
+                >
+                  Ampliar para 24 meses
+                </button>
+              </div>
+              <button
+                type="button"
+                style="
+                  height: 36px;
+                  padding: 0 6px;
+                  border-radius: 6px;
+                  border: none;
+                  background: transparent;
+                  color: var(--muted);
+                  text-decoration: underline;
+                  text-underline-offset: 3px;
+                  font-size: 14px;
+                  font-weight: 600;
+                  white-space: nowrap;
+                  align-self: flex-start;
+                "
+              >
+                Cancelar importação
+              </button>
+            </section>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"boardDark":{"editor":"color","options":["#4F7F63","#6E9A78","#86A56C","#3F6B58"],"default":"#4F7F63"},"$preview":{"width":1440,"height":940}}'
+    >
+      class Component extends DCLogic {
+      renderVals() {
+      return { tema: this.props.tema ?? 'claro', boardDark: this.props.boardDark ?? '#4F7F63' };
+      }
+      }
+    </script>
+  </body>
+</html>

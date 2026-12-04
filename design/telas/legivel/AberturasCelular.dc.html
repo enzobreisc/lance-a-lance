@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>lance a lance · Aberturas no celular</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          button {
+            font-family: inherit;
+            cursor: pointer;
+          }
+          input,
+          select {
+            font-family: inherit;
+          }
+          a {
+            color: inherit;
+          }
+          .lal {
+            --bg: #f4f6f2;
+            --surface: #ffffff;
+            --raised: #eaeee8;
+            --rule: #d5ddd4;
+            --ink: #13201a;
+            --muted: #55665c;
+            --green: #2e6b4a;
+            --on-green: #ffffff;
+            --sq-light: #e9ede3;
+            --hl: rgba(226, 181, 63, 0.45);
+            --grave: #8e2433;
+            --erro: #c65a1e;
+            --imp: #e2b53f;
+            --forte: #2b6cb0;
+            --on-imp: #1a1406;
+            --win: #2e6b4a;
+            --draw: #b7c2b9;
+            --loss: #13201a;
+            color-scheme: light;
+          }
+          .lal[data-theme='escuro'] {
+            --bg: #0d1511;
+            --surface: #131e18;
+            --raised: #1a2720;
+            --rule: #26352d;
+            --ink: #e6ede8;
+            --muted: #93a69a;
+            --green: #5fb386;
+            --on-green: #0d1511;
+            --sq-light: #dce3d6;
+            --win: #5fb386;
+            --draw: #93a69a;
+            --loss: #3b4b42;
+            color-scheme: dark;
+          }
+          .lal button:focus-visible,
+          .lal a:focus-visible,
+          .lal input:focus-visible,
+          .lal select:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+          }
+          .lal tbody tr:hover {
+            background: var(--raised);
+          }
+        </style>
+      </helmet>
+      <div
+        class="lal"
+        data-theme="{{tema}}"
+        style="--sq: {{boardDark}}; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column"
+      >
+        <header
+          style="
+            flex: none;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--rule);
+            padding: 0 8px 0 16px;
+            background: var(--surface);
+          "
+        >
+          <div style="flex: 1">
+            <span
+              role="img"
+              aria-label="lance a lance"
+              style="
+                display: inline-flex;
+                align-items: baseline;
+                gap: 5px;
+                font-family: 'Newsreader', Georgia, serif;
+                font-weight: 500;
+                font-size: 21px;
+                line-height: 1;
+                letter-spacing: -0.025em;
+                color: var(--ink);
+                white-space: nowrap;
+              "
+              >lance<span
+                style="
+                  align-self: center;
+                  width: 18px;
+                  height: 18px;
+                  border-radius: 3px;
+                  background: var(--sq);
+                  color: var(--sq-light);
+                  font-family: 'Geist Mono', ui-monospace, monospace;
+                  font-size: 10px;
+                  font-weight: 500;
+                  letter-spacing: 0;
+                  display: inline-flex;
+                  align-items: flex-end;
+                  justify-content: flex-end;
+                  padding: 0 2px 1px 0;
+                  box-sizing: border-box;
+                "
+                >a</span
+              >lance</span
+            >
+          </div>
+        </header>
+        <main style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column">
+          <div style="padding: 20px 16px 14px; display: flex; flex-direction: column; gap: 14px">
+            <h1
+              style="
+                margin: 0;
+                font-family: 'Newsreader', Georgia, serif;
+                font-weight: 500;
+                font-size: 30px;
+                line-height: 1.1;
+              "
+            >
+              Aberturas
+            </h1>
+            <div
+              role="tablist"
+              aria-label="Cor"
+              style="display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--raised)"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                style="
+                  height: 40px;
+                  padding: 0 14px;
+                  border: none;
+                  border-radius: 5px;
+                  background: transparent;
+                  color: var(--muted);
+                  font-weight: 500;
+                  font-size: 14px;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                "
+              >
+                <span
+                  role="img"
+                  aria-label="Brancas"
+                  title="Brancas"
+                  style="
+                    display: inline-block;
+                    flex: none;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 2px;
+                    background: #f2f4f0;
+                    box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                  "
+                ></span
+                >Brancas
+                <span
+                  style="
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-variant-numeric: tabular-nums;
+                    font-size: 12px;
+                    color: var(--muted);
+                  "
+                  >131</span
+                ></button
+              ><button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                style="
+                  height: 40px;
+                  padding: 0 14px;
+                  border: none;
+                  border-radius: 5px;
+                  background: var(--surface);
+                  color: var(--ink);
+                  box-shadow: 0 0 0 1px var(--rule);
+                  font-weight: 600;
+                  font-size: 14px;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                "
+              >
+                <span
+                  role="img"
+                  aria-label="Pretas"
+                  title="Pretas"
+                  style="
+                    display: inline-block;
+                    flex: none;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 2px;
+                    background: #1a221e;
+                    box-shadow: inset 0 0 0 1px rgba(19, 32, 26, 0.35);
+                  "
+                ></span
+                >Pretas
+                <span
+                  style="
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-variant-numeric: tabular-nums;
+                    font-size: 12px;
+                    color: var(--muted);
+                  "
+                  >117</span
+                >
+              </button>
+            </div>
+            <p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.35">
+              De pretas, a Najdorf é a mais jogada e a que menos rende:
+              <span
+                style="
+                  font-family: 'Geist Mono', ui-monospace, monospace;
+                  font-variant-numeric: tabular-nums;
+                  font-size: 0.85em;
+                  font-weight: 500;
+                "
+                >38%</span
+              >
+              dos pontos em 34 partidas.
+            </p>
+            <div style="display: flex; gap: 16px; font-size: 12px; color: var(--muted)">
+              <span style="display: inline-flex; align-items: center; gap: 6px"
+                ><span
+                  aria-hidden="true"
+                  style="width: 10px; height: 10px; border-radius: 1px; background: var(--win)"
+                ></span
+                >Vitória</span
+              ><span style="display: inline-flex; align-items: center; gap: 6px"
+                ><span
+                  aria-hidden="true"
+                  style="width: 10px; height: 10px; border-radius: 1px; background: var(--draw)"
+                ></span
+                >Empate</span
+              ><span style="display: inline-flex; align-items: center; gap: 6px"
+                ><span
+                  aria-hidden="true"
+                  style="width: 10px; height: 10px; border-radius: 1px; background: var(--loss)"
+                ></span
+                >Derrota</span
+              >
+            </div>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >B90</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Defesa Siciliana, Najdorf</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >38%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="11 vitórias, 4 empates e 19 derrotas em 34 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 11 0 0; background: var(--win)"></span
+                    ><span style="flex: 4 0 0; background: var(--draw)"></span
+                    ><span style="flex: 19 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >34</span
+                  ></span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >C42</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Defesa Petrov</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >61%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="10 vitórias, 7 empates e 5 derrotas em 22 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 10 0 0; background: var(--win)"></span
+                    ><span style="flex: 7 0 0; background: var(--draw)"></span
+                    ><span style="flex: 5 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >22</span
+                  ></span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >B12</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Caro-Kann, Variante do Avanço</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >53%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="8 vitórias, 3 empates e 7 derrotas em 18 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 8 0 0; background: var(--win)"></span
+                    ><span style="flex: 3 0 0; background: var(--draw)"></span
+                    ><span style="flex: 7 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >18</span
+                  ></span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >D30</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Gambito da Dama Recusado</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >56%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="7 vitórias, 5 empates e 5 derrotas em 17 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 7 0 0; background: var(--win)"></span
+                    ><span style="flex: 5 0 0; background: var(--draw)"></span
+                    ><span style="flex: 5 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >17</span
+                  ></span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >E60</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Defesa Índia do Rei</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >36%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="4 vitórias, 2 empates e 8 derrotas em 14 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 4 0 0; background: var(--win)"></span
+                    ><span style="flex: 2 0 0; background: var(--draw)"></span
+                    ><span style="flex: 8 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >14</span
+                  ></span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >A45</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Ataque Trompowsky</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >50%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="3 vitórias, 1 empates e 3 derrotas em 7 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 3 0 0; background: var(--win)"></span
+                    ><span style="flex: 1 0 0; background: var(--draw)"></span
+                    ><span style="flex: 3 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >7</span
+                  ></span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 12px 16px;
+                  border-top: 1px solid var(--rule);
+                  text-decoration: none;
+                  color: var(--ink);
+                "
+                ><span style="display: flex; align-items: baseline; gap: 8px"
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 11px;
+                      color: var(--muted);
+                    "
+                    >B01</span
+                  ><span
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      font-family: 'Newsreader', Georgia, serif;
+                      font-size: 18px;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                    >Defesa Escandinava</span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 14px;
+                      font-weight: 500;
+                    "
+                    >40%</span
+                  ></span
+                ><span style="display: flex; align-items: center; gap: 10px"
+                  ><span
+                    role="img"
+                    aria-label="2 vitórias, 0 empates e 3 derrotas em 5 partidas"
+                    style="
+                      flex: 1;
+                      min-width: 0;
+                      height: 8px;
+                      border-radius: 2px;
+                      overflow: hidden;
+                      display: flex;
+                      gap: 1px;
+                    "
+                    ><span style="flex: 2 0 0; background: var(--win)"></span
+                    ><span style="flex: 0 0 0; background: var(--draw)"></span
+                    ><span style="flex: 3 0 0; background: var(--loss)"></span></span
+                  ><span
+                    style="
+                      font-family: 'Geist Mono', ui-monospace, monospace;
+                      font-variant-numeric: tabular-nums;
+                      font-size: 12px;
+                      color: var(--muted);
+                      width: 22px;
+                      text-align: right;
+                    "
+                    >5</span
+                  ></span
+                ></a
+              >
+            </li>
+          </ul>
+        </main>
+        <nav
+          aria-label="Principal"
+          style="
+            flex: none;
+            margin-top: auto;
+            display: flex;
+            border-top: 1px solid var(--rule);
+            background: var(--surface);
+          "
+        >
+          <a
+            href="#"
+            style="
+              flex: 1;
+              height: 60px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 4px;
+              text-decoration: none;
+              color: var(--muted);
+              font-size: 11px;
+              font-weight: 500;
+            "
+            ><svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="display: block; flex: none"
+            >
+              <line x1="8" y1="6" x2="20" y2="6"></line>
+              <line x1="8" y1="12" x2="20" y2="12"></line>
+              <line x1="8" y1="18" x2="20" y2="18"></line>
+              <line x1="4" y1="6" x2="4.01" y2="6"></line>
+              <line x1="4" y1="12" x2="4.01" y2="12"></line>
+              <line x1="4" y1="18" x2="4.01" y2="18"></line></svg
+            >Biblioteca</a
+          ><a
+            href="#"
+            aria-current="page"
+            style="
+              flex: 1;
+              height: 60px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 4px;
+              text-decoration: none;
+              color: var(--ink);
+              font-size: 11px;
+              font-weight: 500;
+              box-shadow: inset 0 2px 0 var(--green);
+            "
+            ><svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="display: block; flex: none"
+            >
+              <line x1="4" y1="20" x2="4" y2="10"></line>
+              <line x1="10" y1="20" x2="10" y2="4"></line>
+              <line x1="16" y1="20" x2="16" y2="13"></line>
+              <line x1="22" y1="20" x2="2" y2="20"></line></svg
+            >Aberturas</a
+          ><a
+            href="#"
+            style="
+              flex: 1;
+              height: 60px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 4px;
+              text-decoration: none;
+              color: var(--muted);
+              font-size: 11px;
+              font-weight: 500;
+            "
+            ><svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="display: block; flex: none"
+            >
+              <path d="M12 4v11"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <path d="M4 20h16"></path></svg
+            >Importar</a
+          >
+        </nav>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"boardDark":{"editor":"color","options":["#4F7F63","#6E9A78","#86A56C","#3F6B58"],"default":"#4F7F63"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+      renderVals() {
+      return { tema: this.props.tema ?? 'claro', boardDark: this.props.boardDark ?? '#4F7F63' };
+      }
+      }
+    </script>
+  </body>
+</html>

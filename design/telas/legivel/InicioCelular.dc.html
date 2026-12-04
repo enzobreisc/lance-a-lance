@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>lance a lance · Início no celular</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          button {
+            font-family: inherit;
+            cursor: pointer;
+          }
+          input,
+          select {
+            font-family: inherit;
+          }
+          a {
+            color: inherit;
+          }
+          .lal {
+            --bg: #f4f6f2;
+            --surface: #ffffff;
+            --raised: #eaeee8;
+            --rule: #d5ddd4;
+            --ink: #13201a;
+            --muted: #55665c;
+            --green: #2e6b4a;
+            --on-green: #ffffff;
+            --sq-light: #e9ede3;
+            --hl: rgba(226, 181, 63, 0.45);
+            --grave: #8e2433;
+            --erro: #c65a1e;
+            --imp: #e2b53f;
+            --forte: #2b6cb0;
+            --on-imp: #1a1406;
+            --win: #2e6b4a;
+            --draw: #b7c2b9;
+            --loss: #13201a;
+            color-scheme: light;
+          }
+          .lal[data-theme='escuro'] {
+            --bg: #0d1511;
+            --surface: #131e18;
+            --raised: #1a2720;
+            --rule: #26352d;
+            --ink: #e6ede8;
+            --muted: #93a69a;
+            --green: #5fb386;
+            --on-green: #0d1511;
+            --sq-light: #dce3d6;
+            --win: #5fb386;
+            --draw: #93a69a;
+            --loss: #3b4b42;
+            color-scheme: dark;
+          }
+          .lal button:focus-visible,
+          .lal a:focus-visible,
+          .lal input:focus-visible,
+          .lal select:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+          }
+          .lal tbody tr:hover {
+            background: var(--raised);
+          }
+        </style>
+      </helmet>
+      <div
+        class="lal"
+        data-theme="{{tema}}"
+        style="--sq: {{boardDark}}; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column"
+      >
+        <header
+          style="
+            flex: none;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--rule);
+            padding: 0 8px 0 16px;
+            background: var(--surface);
+          "
+        >
+          <div style="flex: 1">
+            <span
+              role="img"
+              aria-label="lance a lance"
+              style="
+                display: inline-flex;
+                align-items: baseline;
+                gap: 5px;
+                font-family: 'Newsreader', Georgia, serif;
+                font-weight: 500;
+                font-size: 21px;
+                line-height: 1;
+                letter-spacing: -0.025em;
+                color: var(--ink);
+                white-space: nowrap;
+              "
+              >lance<span
+                style="
+                  align-self: center;
+                  width: 18px;
+                  height: 18px;
+                  border-radius: 3px;
+                  background: var(--sq);
+                  color: var(--sq-light);
+                  font-family: 'Geist Mono', ui-monospace, monospace;
+                  font-size: 10px;
+                  font-weight: 500;
+                  letter-spacing: 0;
+                  display: inline-flex;
+                  align-items: flex-end;
+                  justify-content: flex-end;
+                  padding: 0 2px 1px 0;
+                  box-sizing: border-box;
+                "
+                >a</span
+              >lance</span
+            >
+          </div>
+          <button
+            type="button"
+            aria-label="Idioma: português. Mudar para inglês"
+            style="
+              height: 44px;
+              padding: 0 10px;
+              border: none;
+              background: transparent;
+              color: var(--muted);
+              font-family: 'Geist Mono', ui-monospace, monospace;
+              font-size: 12px;
+            "
+          >
+            <span style="color: var(--ink)">PT</span> / EN
+          </button>
+        </header>
+        <main
+          style="flex: 1; overflow: hidden; padding: 28px 16px 24px; display: flex; flex-direction: column; gap: 24px"
+        >
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <h1
+              style="
+                margin: 0;
+                font-family: 'Newsreader', Georgia, serif;
+                font-weight: 500;
+                font-size: 38px;
+                line-height: 1.04;
+                letter-spacing: -0.02em;
+              "
+            >
+              Onde as suas partidas escapam
+            </h1>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted)">
+              Resultado por abertura, gráfico de vantagem e os lances que mudaram o jogo. Sem cadastro.
+            </p>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 16px">
+            <div
+              role="tablist"
+              aria-label="Fonte das partidas"
+              style="
+                display: inline-flex;
+                gap: 2px;
+                padding: 3px;
+                border-radius: 8px;
+                background: var(--raised);
+                align-self: flex-start;
+              "
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                style="
+                  height: 40px;
+                  padding: 0 16px;
+                  border: none;
+                  border-radius: 5px;
+                  background: var(--surface);
+                  color: var(--ink);
+                  font-size: 14px;
+                  font-weight: 600;
+                  box-shadow: 0 0 0 1px var(--rule);
+                "
+              >
+                Lichess</button
+              ><button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                style="
+                  height: 40px;
+                  padding: 0 16px;
+                  border: none;
+                  border-radius: 5px;
+                  background: transparent;
+                  color: var(--muted);
+                  font-size: 14px;
+                  font-weight: 500;
+                "
+              >
+                Chess.com</button
+              ><button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                style="
+                  height: 40px;
+                  padding: 0 16px;
+                  border: none;
+                  border-radius: 5px;
+                  background: transparent;
+                  color: var(--muted);
+                  font-size: 14px;
+                  font-weight: 500;
+                "
+              >
+                Arquivo PGN
+              </button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px; align-items: stretch">
+              <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500"
+                >Usuário no Lichess<input
+                  type="text"
+                  value="tabiya_rio"
+                  style="
+                    height: 48px;
+                    padding: 0 14px;
+                    border: 1px solid var(--rule);
+                    border-radius: 6px;
+                    background: var(--surface);
+                    color: var(--ink);
+                    font-family: 'Geist Mono', ui-monospace, monospace;
+                    font-size: 16px;
+                    box-sizing: border-box;
+                  " /></label
+              ><label
+                style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500"
+                >Período<select
+                  style="
+                    height: 48px;
+                    padding: 0 12px;
+                    border: 1px solid var(--rule);
+                    border-radius: 6px;
+                    background: var(--surface);
+                    color: var(--ink);
+                    font-size: 15px;
+                  "
+                >
+                  <option>Últimos 12 meses</option>
+                  <option>Últimos 24 meses</option>
+                  <option>Tudo</option>
+                </select></label
+              ><button
+                type="button"
+                style="
+                  height: 48px;
+                  padding: 0 18px;
+                  border-radius: 6px;
+                  border: none;
+                  background: var(--green);
+                  color: var(--on-green);
+                  font-size: 14px;
+                  font-weight: 600;
+                  white-space: nowrap;
+                "
+              >
+                Importar partidas
+              </button>
+            </div>
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">
+              Usa a API pública do Lichess. As partidas e as análises ficam salvas só neste navegador.
+            </p>
+          </form>
+          <div style="display: flex; align-items: center; gap: 12px; padding-top: 4px">
+            <div style="width: 88px; flex: none">
+              <div
+                role="img"
+                aria-label="Abertura Italiana"
+                style="position: relative; width: 100%; aspect-ratio: 1 / 1"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    inset: 0;
+                    display: grid;
+                    grid-template-columns: repeat(8, minmax(0, 1fr));
+                    grid-template-rows: repeat(8, minmax(0, 1fr));
+                    border-radius: 3px;
+                    overflow: hidden;
+                  "
+                >
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >8</span
+                    ><img
+                      src="/_blob/9109e29f5da24cb6f09e07cef81c026f"
+                      alt="Torre preta em a8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/0225ddac9486354f767c4d40ceb02d86"
+                      alt="Bispo preto em c8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/91515bfa21ada2c00a40c2e5c5e6c090"
+                      alt="Dama preta em d8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/c1caeecd0e45b6f0cc45162507309830"
+                      alt="Rei preto em e8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/0225ddac9486354f767c4d40ceb02d86"
+                      alt="Bispo preto em f8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/3fc27a75dc8b72f5ea98a5ca60226f20"
+                      alt="Cavalo preto em g8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/9109e29f5da24cb6f09e07cef81c026f"
+                      alt="Torre preta em h8"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >7</span
+                    ><img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em a7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em b7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em c7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em d7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em f7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em g7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em h7"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >6</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/3fc27a75dc8b72f5ea98a5ca60226f20"
+                      alt="Cavalo preto em c6"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >5</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/5b0900e18c2180e072ea7a2416a2c8ff"
+                      alt="Peão preto em e5"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >4</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/99bd6bf99721c599ee88e672b6f2b227"
+                      alt="Bispo branco em c4"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em e4"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >3</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/f588a133694da26d1d45485809925ee7"
+                      alt="Cavalo branco em f3"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)"></div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >2</span
+                    ><img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em a2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em b2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em c2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em d2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)"></div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em f2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em g2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <img
+                      src="/_blob/9a950cf9b08f45a1ba2a8c01c7a7b6b6"
+                      alt="Peão branco em h2"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 4%;
+                        top: 2%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >1</span
+                    ><span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >a</span
+                    ><img
+                      src="/_blob/61f617180e90ff4ff6b274757695a921"
+                      alt="Torre branca em a1"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >b</span
+                    ><img
+                      src="/_blob/f588a133694da26d1d45485809925ee7"
+                      alt="Cavalo branco em b1"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >c</span
+                    ><img
+                      src="/_blob/99bd6bf99721c599ee88e672b6f2b227"
+                      alt="Bispo branco em c1"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >d</span
+                    ><img
+                      src="/_blob/801bd1fbc7ccc7b42acea49027bacb85"
+                      alt="Dama branca em d1"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >e</span
+                    ><img
+                      src="/_blob/d824d26ea22b3d623fbb5f4c380edb20"
+                      alt="Rei branco em e1"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >f</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq-light);
+                      "
+                      >g</span
+                    >
+                  </div>
+                  <div style="position: relative; background: var(--sq-light)">
+                    <span
+                      style="
+                        position: absolute;
+                        right: 5%;
+                        bottom: 1%;
+                        font-family: 'Geist Mono', ui-monospace, monospace;
+                        font-size: 7px;
+                        font-weight: 500;
+                        color: var(--sq);
+                      "
+                      >h</span
+                    ><img
+                      src="/_blob/61f617180e90ff4ff6b274757695a921"
+                      alt="Torre branca em h1"
+                      style="position: absolute; inset: 0; width: 100%; height: 100%"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="font-size: 13px; line-height: 1.5; color: var(--muted)">
+              <span
+                style="
+                  font-family: 'Geist Mono', ui-monospace, monospace;
+                  font-variant-numeric: tabular-nums;
+                  color: var(--ink);
+                "
+                >C50</span
+              >
+              Abertura Italiana<br />Exemplo de como cada abertura aparece depois da importação.
+            </div>
+          </div>
+        </main>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"boardDark":{"editor":"color","options":["#4F7F63","#6E9A78","#86A56C","#3F6B58"],"default":"#4F7F63"},"$preview":{"width":390,"height":844}}'
+    >
+      class Component extends DCLogic {
+      renderVals() {
+      return { tema: this.props.tema ?? 'claro', boardDark: this.props.boardDark ?? '#4F7F63' };
+      }
+      }
+    </script>
+  </body>
+</html>
