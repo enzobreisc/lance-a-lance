@@ -260,3 +260,29 @@ core stays in `src/core/` (eslint forbids React, window and indexedDB there).
   are illustrative (e.g. "Análise do Stockfish 19 lite, profundidade {n}, feita no seu navegador.").
 - Header "Análise" link: keep `#/partida/exemplo` default.
 - Not found (`nao-encontrada`): navigate to `#/biblioteca`.
+
+## Estado em 2026-12-04 (noite)
+
+Done and committed locally (not pushed): waves 1 and 2, the Opus review of wave 1 with its fixes, and
+an end-to-end browser test (PGN import → Biblioteca → Aberturas → Análise with the real engine).
+
+Measured: Stockfish 19 lite single-thread, depth 14, multipv 2, analyses Morphy's Opera game
+(33 plies) in about 6 s in Chromium. A typical game should take 15–20 s, so `coi-serviceworker` is not
+needed for now.
+
+Decisions taken while the user was away (review them):
+- Browser code lives in `src/dados/`; `src/core/` stays free of React, window and IndexedDB.
+- A move the engine already listed in the lines of the previous position keeps that line's evaluation
+  (fixes horizon effects at depth 14, e.g. 15. Bxd7+ in the Opera game was classified 'grave').
+- Biblioteca shows every time control by default (the mockup's example state hid bullet).
+- The Aberturas sentence names the most-played and the worst-scoring opening separately when they
+  differ; the example data keeps the canvas sentence.
+- Removed from Início the fake "Você quis dizer" suggestion; Importando's count-up animation is gone
+  (it would freeze at 0 on real data).
+- Opening names stay in English, as they come from the Lichess base.
+
+Not verified:
+- Live import from Lichess and Chess.com in a real browser. Both APIs reject headless browsers by user
+  agent, so only the unit tests (recorded responses) cover them. Check by hand: `npm run dev`, import a
+  real account on each source.
+- Publication (enable `DEPLOY_PAGES`, README with GIF and link) was left for the user.
