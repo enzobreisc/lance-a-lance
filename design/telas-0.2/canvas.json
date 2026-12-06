@@ -1,0 +1,401 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Aberturas.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "page": "desktop",
+      "title": "Aberturas",
+      "w": 1440,
+      "x": 3040,
+      "y": 1660
+    },
+    "AberturasCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Aberturas",
+      "w": 390,
+      "x": 940,
+      "y": 1564
+    },
+    "Analisando.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "page": "desktop",
+      "title": "Análise · engine trabalhando",
+      "w": 1440,
+      "x": 1520,
+      "y": 3160
+    },
+    "AnalisandoCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Análise · engine trabalhando",
+      "w": 390,
+      "x": 470,
+      "y": 2828
+    },
+    "Analise.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "page": "desktop",
+      "title": "Análise",
+      "w": 1440,
+      "x": 0,
+      "y": 3160
+    },
+    "Biblioteca.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "desktop",
+      "title": "Biblioteca",
+      "w": 1440,
+      "x": 0,
+      "y": 1660
+    },
+    "BibliotecaCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Biblioteca",
+      "w": 390,
+      "x": 0,
+      "y": 1564
+    },
+    "BibliotecaVazia.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "page": "desktop",
+      "title": "Biblioteca · filtro sem resultado",
+      "w": 1440,
+      "x": 1520,
+      "y": 1660
+    },
+    "BibliotecaVaziaCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Biblioteca · filtro sem resultado",
+      "w": 390,
+      "x": 470,
+      "y": 1564
+    },
+    "Celular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Análise",
+      "w": 390,
+      "x": 0,
+      "y": 2828
+    },
+    "Importando.dc.html": {
+      "expand": "fill",
+      "h": 940,
+      "page": "desktop",
+      "w": 1440,
+      "x": 3040,
+      "y": 300
+    },
+    "ImportandoCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Importando",
+      "w": 390,
+      "x": 940,
+      "y": 300
+    },
+    "Inicio.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "page": "desktop",
+      "title": "Início",
+      "w": 1440,
+      "x": 0,
+      "y": 300
+    },
+    "InicioCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Início",
+      "w": 390,
+      "x": 0,
+      "y": 300
+    },
+    "InicioErro.dc.html": {
+      "expand": "fill",
+      "h": 860,
+      "page": "desktop",
+      "title": "Início · usuário não encontrado",
+      "w": 1440,
+      "x": 1520,
+      "y": 300
+    },
+    "InicioErroCelular.dc.html": {
+      "h": 844,
+      "page": "mobile",
+      "title": "Início · usuário não encontrado",
+      "w": 390,
+      "x": 470,
+      "y": 300
+    },
+    "Logos.dc.html": {
+      "h": 720,
+      "page": "identidade",
+      "title": "Opções de logo",
+      "w": 1480,
+      "x": 1560,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 1060,
+      "page": "identidade",
+      "title": "Identidade",
+      "w": 1480,
+      "x": 0,
+      "y": 0
+    },
+    "Midia.dc.html": {
+      "h": 920,
+      "page": "identidade",
+      "title": "Arquivos de mídia",
+      "w": 1480,
+      "x": 3120,
+      "y": 0
+    },
+    "Inicio2.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "page": "v02",
+      "title": "Início (com partidas)",
+      "expand": "fill"
+    },
+    "Inicio2Celular.dc.html": {
+      "x": 1520,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "page": "v02",
+      "title": "Início (com partidas)"
+    },
+    "AnaliseLeitura.dc.html": {
+      "x": 0,
+      "y": 1680,
+      "w": 1440,
+      "h": 1010,
+      "page": "v02",
+      "title": "Análise · Leitura",
+      "expand": "fill"
+    },
+    "AnaliseLeituraCelular.dc.html": {
+      "x": 1520,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "page": "v02",
+      "title": "Análise · Leitura"
+    },
+    "LoteEscolher.dc.html": {
+      "x": 0,
+      "y": 3050,
+      "w": 1440,
+      "h": 960,
+      "page": "v02",
+      "title": "Partidas · escolher o lote",
+      "expand": "fill"
+    },
+    "LoteProgresso.dc.html": {
+      "x": 1520,
+      "y": 3050,
+      "w": 1440,
+      "h": 960,
+      "page": "v02",
+      "title": "Partidas · analisando em lote",
+      "expand": "fill"
+    },
+    "LoteEscolherCelular.dc.html": {
+      "x": 3040,
+      "y": 3050,
+      "w": 390,
+      "h": 844,
+      "page": "v02",
+      "title": "Partidas · escolher o lote"
+    },
+    "LoteProgressoCelular.dc.html": {
+      "x": 3510,
+      "y": 3050,
+      "w": 390,
+      "h": 844,
+      "page": "v02",
+      "title": "Partidas · analisando em lote"
+    },
+    "Perfil.dc.html": {
+      "x": 0,
+      "y": 4370,
+      "w": 1440,
+      "h": 1480,
+      "page": "v02",
+      "title": "Perfil",
+      "expand": "fill"
+    },
+    "PerfilCelular.dc.html": {
+      "x": 1520,
+      "y": 4370,
+      "w": 390,
+      "h": 844,
+      "page": "v02",
+      "title": "Perfil"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-26T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "desktop",
+    "view": "canvas"
+  },
+  "notes": {
+    "d1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "desktop",
+      "text": "1 · Entrar e importar",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "d2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "desktop",
+      "text": "2 · Biblioteca e aberturas",
+      "w": 240,
+      "x": 0,
+      "y": 1360
+    },
+    "d3": {
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "desktop",
+      "text": "3 · Análise da partida",
+      "w": 240,
+      "x": 0,
+      "y": 2860
+    },
+    "m1": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "mobile",
+      "text": "1 · Entrar e importar",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "m2": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "mobile",
+      "text": "2 · Biblioteca e aberturas",
+      "w": 240,
+      "x": 0,
+      "y": 1264
+    },
+    "m3": {
+      "kind": "title1",
+      "maxW": 860,
+      "page": "mobile",
+      "text": "3 · Análise",
+      "w": 240,
+      "x": 0,
+      "y": 2528
+    },
+    "n1": {
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "v02",
+      "text": "0.2 · Início com próximo passo",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "n2": {
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "v02",
+      "text": "0.2 · Análise em modo Leitura",
+      "w": 240,
+      "x": 0,
+      "y": 1380
+    },
+    "n3": {
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "v02",
+      "text": "0.3 · Análise em lote: escolher e acompanhar",
+      "w": 240,
+      "x": 0,
+      "y": 2750
+    },
+    "n4": {
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "v02",
+      "text": "0.4 · Perfil",
+      "w": 240,
+      "x": 0,
+      "y": 4070
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Logos.dc.html",
+    "Midia.dc.html",
+    "Inicio.dc.html",
+    "InicioErro.dc.html",
+    "Importando.dc.html",
+    "Biblioteca.dc.html",
+    "BibliotecaVazia.dc.html",
+    "Aberturas.dc.html",
+    "Analise.dc.html",
+    "Analisando.dc.html",
+    "InicioCelular.dc.html",
+    "InicioErroCelular.dc.html",
+    "ImportandoCelular.dc.html",
+    "BibliotecaCelular.dc.html",
+    "BibliotecaVaziaCelular.dc.html",
+    "AberturasCelular.dc.html",
+    "Celular.dc.html",
+    "AnalisandoCelular.dc.html",
+    "Inicio2.dc.html",
+    "Inicio2Celular.dc.html",
+    "AnaliseLeitura.dc.html",
+    "AnaliseLeituraCelular.dc.html",
+    "LoteEscolher.dc.html",
+    "LoteProgresso.dc.html",
+    "LoteEscolherCelular.dc.html",
+    "LoteProgressoCelular.dc.html",
+    "Perfil.dc.html",
+    "PerfilCelular.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "desktop",
+      "name": "UX desktop"
+    },
+    {
+      "id": "mobile",
+      "name": "UX mobile"
+    },
+    {
+      "id": "identidade",
+      "name": "Identidade visual"
+    },
+    {
+      "id": "v02",
+      "name": "Novas telas · 0.2 a 0.4"
+    }
+  ],
+  "title": "lance a lance: identidade e telas"
+}
