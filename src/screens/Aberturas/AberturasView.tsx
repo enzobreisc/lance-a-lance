@@ -188,7 +188,7 @@ export function AberturasView({
 
   return (
     <div className={styles.tela}>
-      <Header active="aberturas" user={usuario} mobileEnd={null} />
+      <Header active="perfil" user={usuario} mobileEnd={null} />
       <main className={styles.main}>
         <div className={styles.topo}>
           <div className={styles.linhaTitulo}>
@@ -390,7 +390,7 @@ export function AberturasView({
           )}
         </div>
       </main>
-      <BottomNav active="aberturas" />
+      <BottomNav active="perfil" />
     </div>
   )
 }

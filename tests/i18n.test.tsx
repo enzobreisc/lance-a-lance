@@ -40,8 +40,8 @@ describe('useT', () => {
   })
 
   it('exposes the shared common namespace in both languages', () => {
-    expect(common.pt['nav.biblioteca']).toBe('Biblioteca')
-    expect(common.en['nav.biblioteca']).toBe('Library')
+    expect(common.pt['nav.partidas']).toBe('Partidas')
+    expect(common.en['nav.partidas']).toBe('Games')
     expect(Object.keys(common.en).sort()).toEqual(Object.keys(common.pt).sort())
   })
 })

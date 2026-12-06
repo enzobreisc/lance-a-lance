@@ -1,10 +1,7 @@
 import type { AnalisePartida, Partida, Perfil } from '../core/types'
+import { LOJA_ANALISES, LOJA_META, LOJA_PARTIDAS, VERSAO_BANCO, migrar } from './migracoes'
 
 const NOME_BANCO = 'lance-a-lance'
-const VERSAO_BANCO = 1
-const LOJA_PARTIDAS = 'partidas'
-const LOJA_ANALISES = 'analises'
-const LOJA_META = 'meta'
 const CHAVE_PERFIL = 'perfil'
 
 let conexao: Promise<IDBDatabase> | undefined
@@ -22,12 +19,9 @@ function abrirBanco(): Promise<IDBDatabase> {
   conexao ??= new Promise<IDBDatabase>((resolve, reject) => {
     const pedido = globalThis.indexedDB.open(NOME_BANCO, VERSAO_BANCO)
 
-    pedido.onupgradeneeded = () => {
-      const banco = pedido.result
-      const partidas = banco.createObjectStore(LOJA_PARTIDAS, { keyPath: 'id' })
-      partidas.createIndex('inicio', 'inicio')
-      banco.createObjectStore(LOJA_ANALISES, { keyPath: ['partidaId', 'motor'] })
-      banco.createObjectStore(LOJA_META)
+    pedido.onupgradeneeded = (evento) => {
+      const transacao = pedido.transaction
+      if (transacao) migrar(pedido.result, transacao, evento.oldVersion)
     }
 
     pedido.onsuccess = () => {

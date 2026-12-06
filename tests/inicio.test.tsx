@@ -1,18 +1,18 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { LocaleProvider } from '../src/i18n'
-import { Inicio } from '../src/screens/Inicio/Inicio'
+import { Importar } from '../src/screens/Inicio/Importar'
 import { fenDeLances } from '../src/screens/Inicio/fixtures'
 
 function render() {
   return renderToStaticMarkup(
     <LocaleProvider>
-      <Inicio />
+      <Importar />
     </LocaleProvider>,
   )
 }
 
-describe('Inicio', () => {
+describe('Importar', () => {
   it('renders the title, the source tabs and an empty Lichess user field without a profile', () => {
     const html = render()
     expect(html).toContain('Onde as suas partidas escapam')

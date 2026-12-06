@@ -8,6 +8,7 @@ import {
   lerImportacao,
   limparErroImportacao,
 } from '../../dados/importar'
+import { usuarioDoPerfil } from '../../dados/sessao'
 import { Board } from '../../ui/Board'
 import { Button } from '../../ui/Button'
 import { cx } from '../../ui/cx'
@@ -26,7 +27,7 @@ import {
   type Periodo,
 } from './dados'
 import { exemploInicio, fenDeLances } from './fixtures'
-import styles from './Inicio.module.css'
+import styles from './Importar.module.css'
 
 interface TextosConta {
   nome: InicioKey
@@ -73,8 +74,8 @@ function textoDoErro(erro: ErroTela, t: Tr): ReactNode {
   )
 }
 
-/** Tela de Início: formulário de importação e o exemplo da abertura. */
-export function Inicio() {
+/** Importação: formulário e exemplo da abertura. É o primeiro acesso e a rota #/importar. */
+export function Importar() {
   const t = useT(inicio)
   const biblioteca = useBiblioteca()
   const perfil = biblioteca.perfil
@@ -155,7 +156,7 @@ export function Inicio() {
 
   return (
     <div className={styles.tela}>
-      <Header />
+      <Header active={perfil ? 'partidas' : undefined} user={usuarioDoPerfil(perfil)} />
       <main className={styles.principal}>
         <div className={styles.coluna}>
           <div className={styles.cabecalho}>

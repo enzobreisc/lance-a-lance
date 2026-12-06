@@ -367,7 +367,7 @@ export function Importando() {
       return
     }
     if (!progresso.concluida || cancelado.current) return
-    substituir(progresso.erro === undefined ? '/biblioteca' : '/')
+    substituir(progresso.erro === undefined ? '/biblioteca' : '/importar')
   }, [progresso])
 
   if (!progresso || !visao) return null
@@ -381,7 +381,7 @@ export function Importando() {
   function cancelar() {
     cancelado.current = true
     cancelarImportacao()
-    navigate('/')
+    navigate('/importar')
   }
 
   return (

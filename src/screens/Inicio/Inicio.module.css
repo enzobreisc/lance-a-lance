@@ -1,0 +1,380 @@
+/* Início com biblioteca. Desktop: Inicio2.dc.html (1440). Celular: Inicio2Celular.dc.html (390). */
+
+.tela {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+.principal {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 56px 32px 72px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: flex-start;
+}
+
+.coluna {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saudacao {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 var(--rule);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rotulo {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.passoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.passoTitulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.passoNota {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.acaoPrincipal {
+  font-weight: 600;
+}
+
+.acaoLink {
+  color: var(--muted);
+}
+
+.caminho {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.subtitulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.trilha {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+}
+
+.etapa {
+  flex: 1;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.marcaLinha {
+  display: flex;
+  align-items: center;
+}
+
+.marca {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.marcaFeita {
+  background: var(--sq);
+  color: var(--sq-light);
+}
+
+.marcaAgora {
+  background: var(--green);
+  color: var(--sq-light);
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 3px var(--green);
+}
+
+.marcaPendente {
+  background: var(--raised);
+  color: var(--muted);
+}
+
+.icone {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.letra {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.fio {
+  flex: 1;
+  height: 2px;
+  margin-left: 12px;
+  background: var(--rule);
+}
+
+.fioFeito {
+  background: var(--sq);
+}
+
+.etapaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 20px;
+}
+
+.etapaNome {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.apagado {
+  color: var(--muted);
+}
+
+.etapaNota {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.lateral {
+  flex: 0 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.retomada {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.retomadaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.retomadaNome {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.retomadaNota {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.rodape {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.rodapeLink {
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .principal {
+    padding: 20px 16px 24px;
+    gap: 20px;
+  }
+
+  .coluna {
+    flex-basis: 100%;
+    gap: 20px;
+  }
+
+  .cabecalho {
+    gap: 6px;
+  }
+
+  .saudacao {
+    font-size: 13px;
+  }
+
+  .titulo {
+    font-size: 32px;
+    line-height: 1.05;
+  }
+
+  .cartao {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .passoTitulo {
+    font-size: 26px;
+  }
+
+  .passoNota {
+    font-size: 14px;
+  }
+
+  .acaoPrincipal {
+    flex: 1;
+  }
+
+  .acaoLink {
+    height: 44px;
+  }
+
+  .caminho {
+    gap: 14px;
+  }
+
+  .subtitulo {
+    font-size: 20px;
+  }
+
+  .trilha {
+    flex-direction: column;
+  }
+
+  .etapa {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .marcaLinha {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .marca {
+    width: 32px;
+    height: 32px;
+  }
+
+  .letra {
+    font-size: 13px;
+  }
+
+  .fio {
+    width: 2px;
+    height: auto;
+    min-height: 14px;
+    margin-left: 0;
+  }
+
+  .etapaTexto {
+    gap: 2px;
+    padding: 0 0 12px;
+  }
+
+  .etapaNome {
+    font-size: 14px;
+  }
+
+  .etapaNota {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .lateral {
+    flex-basis: 100%;
+  }
+}

@@ -2,9 +2,10 @@ import { useMemo, useSyncExternalStore } from 'react'
 
 export type Route =
   | { name: 'inicio' }
+  | { name: 'importar' }
   | { name: 'importando' }
   | { name: 'biblioteca' }
-  | { name: 'aberturas' }
+  | { name: 'perfil' }
   | { name: 'partida'; id: string }
   | { name: 'rotaDesconhecida' }
 
@@ -19,7 +20,7 @@ function decodeSegment(segment: string): string | null {
 }
 
 /**
- * Converte o hash da URL em rota. Aceita `#/`, `#/biblioteca` e `#/partida/:id`,
+ * Converte o hash da URL em rota. Aceita `#/`, `#/importar`, `#/biblioteca`, `#/perfil` e `#/partida/:id`,
  * com ou sem a barra final. Qualquer outra coisa é `rotaDesconhecida`.
  */
 export function parseRoute(hash: string): Route {
@@ -30,12 +31,16 @@ export function parseRoute(hash: string): Route {
 
   if (rest.length === 0) {
     switch (head) {
+      case 'importar':
+        return { name: 'importar' }
       case 'importando':
         return { name: 'importando' }
       case 'biblioteca':
         return { name: 'biblioteca' }
+      // `aberturas` é a rota antiga: as Aberturas viraram o Perfil na 0.2.
+      case 'perfil':
       case 'aberturas':
-        return { name: 'aberturas' }
+        return { name: 'perfil' }
       default:
         return NOT_FOUND
     }

@@ -23,9 +23,13 @@ import {
   type PartidaMontada,
 } from './game'
 import { infoPosicao, montarDados, textoFalta, visaoDeAnalise, visaoParcial } from './dados'
+import { type ModoAnalise } from './modo'
 import { useNavegacao, useProgressoAnalise } from './hooks'
 import { BarraAvaliacao } from './BarraAvaliacao'
 import { BarraMobile } from './BarraMobile'
+import { Leitura } from './Leitura'
+import { useModoAnalise } from './modo'
+import { Segmented } from '../../ui/Segmented'
 import { FitaLances } from './FitaLances'
 import { GraficoVantagem } from './GraficoVantagem'
 import { LanceAtual } from './LanceAtual'
@@ -50,7 +54,7 @@ export function Analise({ id }: AnaliseProps) {
   const usuario = useUsuarioCabecalho()
   return (
     <>
-      <Header active="analise" user={usuario} mobileBar={false} />
+      <Header active="partidas" user={usuario} mobileBar={false} />
       {id === 'exemplo' ? <AnaliseExemplo /> : <AnaliseDados key={id} id={id} />}
     </>
   )
@@ -118,6 +122,7 @@ function AnaliseDados({ id }: { id: string }) {
       parado={parado}
       onParar={parar}
       orientacaoInicial={partida.cor === 'pretas' ? 'black' : 'white'}
+      partidaId={id}
     />
   )
 }
@@ -129,6 +134,8 @@ interface AnaliseTelaProps {
   parado: boolean
   onParar: () => void
   orientacaoInicial: Orientacao
+  /** Partida real: a Leitura grava onde o usuário parou. */
+  partidaId?: string
 }
 
 /** Layout da tela, com os dados já prontos. Desktop e celular, lado a lado no DOM. */
@@ -138,8 +145,10 @@ function AnaliseTela({
   parado,
   onParar,
   orientacaoInicial,
+  partidaId,
 }: AnaliseTelaProps) {
   const t = useT(analise)
+  const [modo, setModo] = useModoAnalise()
   const { locale } = useLocale()
   const dados = partida.dados
   const emAnalise = analisadas < partida.total
@@ -214,10 +223,40 @@ function AnaliseTela({
     />
   )
 
+  // A Leitura só abre com a análise pronta: enquanto o motor roda, o Detalhe mostra o progresso.
+  const seletor = (
+    <Segmented<ModoAnalise>
+      label={t('modo.rotulo')}
+      value={modo}
+      onChange={setModo}
+      options={[
+        { value: 'leitura', label: t('modo.leitura') },
+        { value: 'detalhe', label: t('modo.detalhe') },
+      ]}
+    />
+  )
+  if (modo === 'leitura' && !emAnalise) {
+    return (
+      <div className={styles.tela}>
+        <Leitura
+          partida={partida}
+          partidaId={partidaId}
+          seletor={seletor}
+          orientacao={orientacao}
+          onDetalhe={() => setModo('detalhe')}
+          onVirar={virar}
+        />
+      </div>
+    )
+  }
+
   return (
     <div className={styles.tela}>
       <main className={styles.desk}>
-        <TituloPartida dados={dados} lancesTotal={partida.lancesTotal} />
+        <div className={styles.cabecaDetalhe}>
+          <TituloPartida dados={dados} lancesTotal={partida.lancesTotal} />
+          {!emAnalise && seletor}
+        </div>
         <div className={styles.linhaPrincipal}>
           <div className={styles.colunaTabuleiro}>
             <div className={styles.barraTabuleiro}>
@@ -272,6 +311,7 @@ function AnaliseTela({
 
       <main className={styles.mob}>
         <BarraMobile dados={dados} onVirar={virar} />
+        {!emAnalise && <div className={styles.seletorMobile}>{seletor}</div>}
         <BarraAvaliacao avaliacao={avaliacao} mate={mate} variante="mob" />
         {tabuleiro}
         {emAnalise ? (

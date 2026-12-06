@@ -1,0 +1,338 @@
+/* Análise em modo Leitura. Desktop: AnaliseLeitura.dc.html (1440). Celular: AnaliseLeituraCelular.dc.html (390). */
+
+.tela {
+  width: 100%;
+  max-width: 1424px;
+  margin: 0 auto;
+  padding: 28px 32px 56px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.mobBarra {
+  display: none;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.icone {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.corpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: flex-start;
+}
+
+.colunaTabuleiro {
+  flex: 0 1 604px;
+  min-width: 0;
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.tabuleiro {
+  flex: 1;
+  min-width: 0;
+}
+
+.mobAvaliacao {
+  display: none;
+}
+
+.colunaTexto {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 4px;
+}
+
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cabecaMomento {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contador {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.numero {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.pontos {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ponto {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--sq);
+  color: var(--sq-light);
+}
+
+.pontoAtual {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3px var(--green);
+}
+
+.lance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lanceTexto {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.classe {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.forte {
+  color: var(--forte);
+}
+
+.imp {
+  color: var(--ink);
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.grave {
+  color: var(--grave);
+}
+
+.frase {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24px;
+  line-height: 1.4;
+  text-wrap: pretty;
+  animation: surgir 220ms ease-out;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frase {
+    animation: none;
+  }
+}
+
+.nota {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.grafico {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.graficoTitulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.graficoRotulo {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.graficoNota {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.precisao {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.detalhe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+@media (max-width: 720px) {
+  .tela {
+    padding: 0 16px 20px;
+    gap: 16px;
+  }
+
+  .mobBarra {
+    display: block;
+  }
+
+  .titulos {
+    display: none;
+  }
+
+  .topo {
+    justify-content: flex-start;
+    padding-top: 4px;
+  }
+
+  .corpo {
+    gap: 16px;
+  }
+
+  .colunaTabuleiro {
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobAvaliacao {
+    display: block;
+  }
+
+  .colunaTabuleiro > :first-child {
+    display: none;
+  }
+
+  .colunaTexto {
+    flex-basis: 100%;
+    gap: 20px;
+  }
+
+  .cartao {
+    padding: 20px;
+  }
+
+  .lanceTexto {
+    font-size: 26px;
+  }
+
+  .frase {
+    font-size: 20px;
+  }
+
+  .acoes > * {
+    flex: 1;
+  }
+}

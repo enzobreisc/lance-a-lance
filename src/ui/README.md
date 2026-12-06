@@ -14,12 +14,11 @@ Cada componente reproduz um elemento que aparece em duas ou mais telas dos mocku
 ## Header (`Header.tsx`)
 
 - Props:
-  - `active?: 'biblioteca' | 'aberturas' | 'analise'`: item ativo da nav. Sem ele a nav não aparece.
+  - `active?: 'inicio' | 'partidas' | 'perfil'`: item ativo da nav. Sem ele a nav não aparece.
   - `user?: { nome: string; fonte: string }`: mostra "nome · fonte" e o botão Importar partidas.
-  - `analiseHref?: string`: destino do link Análise. Padrão: `#/partida/exemplo` (`PARTIDA_EXEMPLO_ID` em `src/fixtures/partida.ts`).
   - `mobileBar?: boolean`: padrão `true`. Com `false`, o cabeçalho inteiro some até 720px (a tela de Análise no celular tem barra própria).
   - `mobileEnd?: ReactNode`: lado direito da barra do celular. Sem prop mostra PT / EN; `null` esconde.
-- A nav linka para `#/biblioteca`, `#/aberturas` e `#/partida/exemplo`. O botão Importar partidas vai para `#/` (o formulário).
+- A nav linka para `#/`, `#/biblioteca` (Partidas) e `#/perfil`. O botão Importar partidas vai para `#/importar` (o formulário). Canvas da 0.2: `design/telas-0.2/`.
 - Não há variante de cabeçalho para Análise: o mesmo cabeçalho vale em todas as telas.
 - Desktop: `Aberturas.dc.html` linhas 83-217 (com usuário e nav). `Inicio.dc.html` linhas 83-151 (sem nav e sem usuário, igual a `Importando.dc.html` linhas 741-809).
 - Celular: `InicioCelular.dc.html` linhas 83-148 (logo + PT / EN).
@@ -73,9 +72,9 @@ Cada componente reproduz um elemento que aparece em duas ou mais telas dos mocku
 
 ## BottomNav (`BottomNav.tsx`)
 
-- Props: `active: 'biblioteca' | 'aberturas' | 'importar'`.
-- Navegação inferior do celular, com ícones e 60px de altura. Só aparece até 720px. "Importar" vai para `#/`.
-- Mockup: `BibliotecaCelular.dc.html` linhas 1115-1200 ("Principal": Biblioteca, Aberturas, Importar); `AberturasCelular.dc.html` linhas 774-885.
+- Props: `active: 'inicio' | 'partidas' | 'perfil'`.
+- Navegação inferior do celular, com ícones e 60px de altura. Só aparece até 720px.
+- Mockup: `BibliotecaCelular.dc.html` linhas 1115-1200 ("Principal": na 0.2 vira Início, Partidas, Perfil; ver `design/telas-0.2/Inicio2Celular.dc.html`); `AberturasCelular.dc.html` linhas 774-885.
 
 ## Board (`Board.tsx`)
 

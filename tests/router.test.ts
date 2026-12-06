@@ -9,9 +9,14 @@ describe('parseRoute', () => {
   })
 
   it('maps the screen routes', () => {
+    expect(parseRoute('#/importar')).toEqual({ name: 'importar' })
     expect(parseRoute('#/importando')).toEqual({ name: 'importando' })
     expect(parseRoute('#/biblioteca')).toEqual({ name: 'biblioteca' })
-    expect(parseRoute('#/aberturas')).toEqual({ name: 'aberturas' })
+    expect(parseRoute('#/perfil')).toEqual({ name: 'perfil' })
+  })
+
+  it('keeps the old #/aberturas link working as the Perfil', () => {
+    expect(parseRoute('#/aberturas')).toEqual({ name: 'perfil' })
   })
 
   it('tolerates a trailing slash', () => {

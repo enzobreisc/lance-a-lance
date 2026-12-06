@@ -3,12 +3,12 @@ import common, { type CommonKey } from '../i18n/common'
 import { cx } from './cx'
 import styles from './BottomNav.module.css'
 
-export type BottomNavKey = 'biblioteca' | 'aberturas' | 'importar'
+export type BottomNavKey = 'inicio' | 'partidas' | 'perfil'
 
 const ITEMS: { key: BottomNavKey; href: string; label: CommonKey }[] = [
-  { key: 'biblioteca', href: '#/biblioteca', label: 'nav.biblioteca' },
-  { key: 'aberturas', href: '#/aberturas', label: 'nav.aberturas' },
-  { key: 'importar', href: '#/', label: 'nav.importar' },
+  { key: 'inicio', href: '#/', label: 'nav.inicio' },
+  { key: 'partidas', href: '#/biblioteca', label: 'nav.partidas' },
+  { key: 'perfil', href: '#/perfil', label: 'nav.perfil' },
 ]
 
 function Icon({ name }: { name: BottomNavKey }) {
@@ -25,7 +25,14 @@ function Icon({ name }: { name: BottomNavKey }) {
     className: styles.icon,
   } as const
   switch (name) {
-    case 'biblioteca':
+    case 'inicio':
+      return (
+        <svg {...svgProps}>
+          <path d="M4 11l8-7 8 7" />
+          <path d="M6 10v10h12V10" />
+        </svg>
+      )
+    case 'partidas':
       return (
         <svg {...svgProps}>
           <line x1="8" y1="6" x2="20" y2="6" />
@@ -36,7 +43,7 @@ function Icon({ name }: { name: BottomNavKey }) {
           <line x1="4" y1="18" x2="4.01" y2="18" />
         </svg>
       )
-    case 'aberturas':
+    case 'perfil':
       return (
         <svg {...svgProps}>
           <line x1="4" y1="20" x2="4" y2="10" />
@@ -45,18 +52,10 @@ function Icon({ name }: { name: BottomNavKey }) {
           <line x1="22" y1="20" x2="2" y2="20" />
         </svg>
       )
-    case 'importar':
-      return (
-        <svg {...svgProps}>
-          <path d="M12 4v11" />
-          <polyline points="7 10 12 15 17 10" />
-          <path d="M4 20h16" />
-        </svg>
-      )
   }
 }
 
-/** Navegação inferior do celular (Biblioteca, Aberturas, Importar). Some no desktop. */
+/** Navegação inferior do celular (Início, Partidas, Perfil). Some no desktop. */
 export function BottomNav({ active }: { active: BottomNavKey }) {
   const t = useT(common)
   return (

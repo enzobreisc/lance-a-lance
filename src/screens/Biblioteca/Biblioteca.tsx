@@ -345,7 +345,7 @@ export function BibliotecaView({
   return (
     <>
       <Header
-        active="biblioteca"
+        active="partidas"
         user={usuario}
         mobileEnd={
           <button
@@ -549,7 +549,7 @@ export function BibliotecaView({
           )}
         </div>
       </main>
-      <BottomNav active="biblioteca" />
+      <BottomNav active="partidas" />
     </>
   )
 }
