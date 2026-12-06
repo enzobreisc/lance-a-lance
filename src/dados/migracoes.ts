@@ -9,6 +9,7 @@ export type Migracao = (banco: IDBDatabase, transacao: IDBTransaction) => void
 export const LOJA_PARTIDAS = 'partidas'
 export const LOJA_ANALISES = 'analises'
 export const LOJA_META = 'meta'
+export const LOJA_FILA = 'fila'
 
 export const MIGRACOES: readonly Migracao[] = [
   // v1 (0.1): partidas, análises e meta (perfil).
@@ -17,6 +18,10 @@ export const MIGRACOES: readonly Migracao[] = [
     partidas.createIndex('inicio', 'inicio')
     banco.createObjectStore(LOJA_ANALISES, { keyPath: ['partidaId', 'motor'] })
     banco.createObjectStore(LOJA_META)
+  },
+  // v2 (0.3): fila da análise em lote.
+  (banco) => {
+    banco.createObjectStore(LOJA_FILA, { keyPath: 'partidaId' })
   },
 ]
 

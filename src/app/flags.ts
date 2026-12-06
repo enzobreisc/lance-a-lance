@@ -4,8 +4,8 @@
  * `localStorage['lal-flags']` um JSON como `{"lote":true}`.
  */
 export const FLAGS_PADRAO = {
-  /** 0.3: análise em lote. */
-  lote: false,
+  /** 0.3: análise em lote (já lançada). */
+  lote: true,
   /** 0.4: Perfil completo (fases, padrões de erro, evolução). */
   perfil: false,
   /** 2.0: Treinar. */

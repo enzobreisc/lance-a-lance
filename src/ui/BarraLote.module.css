@@ -1,0 +1,69 @@
+.faixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.texto {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.linha {
+  margin: 0;
+  font-size: 15px;
+}
+
+.estado {
+  font-weight: 600;
+}
+
+.numero {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.faltam {
+  color: var(--muted);
+}
+
+.nota {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.trilho {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.preenchido {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transition: width 300ms ease-out;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preenchido {
+    transition: none;
+  }
+}

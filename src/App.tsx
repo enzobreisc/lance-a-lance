@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import { ativa } from './app/flags'
+import { lote } from './dados/lote'
 import { LocaleProvider } from './i18n'
 import { useRoute } from './app/router'
 import { Aberturas } from './screens/Aberturas/Aberturas'
@@ -27,6 +30,11 @@ function Telas() {
 }
 
 export function App() {
+  // Um lote que ficou pela metade (aba fechada) segue sozinho ao abrir o app.
+  useEffect(() => {
+    if (ativa('lote') && typeof indexedDB !== 'undefined')
+      void lote().retomar().catch(console.error)
+  }, [])
   return (
     <LocaleProvider>
       <div className="lal" data-theme="claro">

@@ -4,6 +4,9 @@ import { Header, type HeaderUser } from '../../ui/Header'
 import { PieceSwatch } from '../../ui/PieceSwatch'
 import { ResultMark } from '../../ui/ResultMark'
 import { useT } from '../../i18n'
+import loteTextos from '../../i18n/lote'
+import { useLote } from '../../dados/lote'
+import { LoteAcao } from '../../ui/LoteAcao'
 import biblioteca, { type BibliotecaKey } from '../../i18n/biblioteca'
 import { navigate } from '../../app/router'
 import { useExigirBiblioteca, useUsuarioCabecalho, temBiblioteca } from '../../dados/sessao'
@@ -142,7 +145,23 @@ function Badges({ analise, contar, t }: { analise: AnalisePartida; contar: boole
   )
 }
 
-function AnaliseTabela({ analise, t }: { analise: AnalisePartida; t: Tradutor }) {
+function AnaliseTabela({
+  analise,
+  lote,
+  t,
+}: {
+  analise: AnalisePartida
+  lote?: PartidaBiblioteca['lote']
+  t: Tradutor
+}) {
+  const tLote = useT(loteTextos)
+  if (lote) {
+    return (
+      <span className={styles.apagado}>
+        {lote === 'analisando' ? tLote('linha.analisando') : tLote('naFila')}
+      </span>
+    )
+  }
   if (analise.estado === 'nao')
     return <span className={styles.apagado}>{t('analise.nenhuma')}</span>
   if (analise.estado === 'sem-erros')
@@ -185,7 +204,7 @@ function LinhaTabela({ partida, t }: { partida: PartidaBiblioteca; t: Tradutor }
         <span className={styles.lances}>{partida.lances}</span>
       </td>
       <td className={styles.td}>
-        <AnaliseTabela analise={partida.analise} t={t} />
+        <AnaliseTabela analise={partida.analise} lote={partida.lote} t={t} />
       </td>
     </tr>
   )
@@ -337,6 +356,11 @@ export function BibliotecaView({
     },
   ]
   // Chips com um único valor escolhido vêm primeiro; os demais mantêm a ordem.
+  // Sem análise e fora da fila, da mais recente para a mais antiga (a lista já vem ordenada).
+  const semAnalise = partidas
+    .filter((partida) => partida.analise.estado === 'nao' && !partida.lote)
+    .map((partida) => partida.id)
+
   const chipsOrdenados = [
     ...chips.filter((chip) => chip.unico),
     ...chips.filter((chip) => !chip.unico),
@@ -421,6 +445,8 @@ export function BibliotecaView({
               />
             </label>
           </div>
+
+          <LoteAcao ids={semAnalise} />
 
           <div className={styles.soMob}>
             <div className={styles.chips}>
@@ -563,9 +589,14 @@ export function Biblioteca() {
   const [editado, setEditado] = useState<EstadoBiblioteca | undefined>(undefined)
   const [painelAberto, setPainelAberto] = useState(false)
   const [pagina, setPagina] = useState(0)
+  const lote = useLote()
   const partidas = useMemo(
-    () => partidasBiblioteca(biblioteca.partidas, biblioteca.analises),
-    [biblioteca.partidas, biblioteca.analises],
+    () =>
+      partidasBiblioteca(biblioteca.partidas, biblioteca.analises, {
+        analisando: lote.analisando,
+        naFila: lote.naFila,
+      }),
+    [biblioteca.partidas, biblioteca.analises, lote.analisando, lote.naFila],
   )
   const periodos = useMemo(() => periodosBiblioteca(agora), [agora])
   const estado = useMemo(

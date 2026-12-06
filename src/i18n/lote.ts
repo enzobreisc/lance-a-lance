@@ -1,0 +1,88 @@
+import type { Messages } from './index'
+
+/** Textos da análise em lote: botão, escolha de quantas, progresso e selo de análise rápida. */
+const pt = {
+  botao: 'Analisar partidas',
+  titulo: 'Analisar partidas',
+  intro: 'Só as que ainda não têm análise. Escolha quantas.',
+  'op.20': '20 mais recentes',
+  'op.20.nota': 'Para um primeiro olhar',
+  'op.50': '50 mais recentes',
+  'op.50.nota': 'Suficiente para o Perfil',
+  'op.todas': 'Todas sem análise ({n})',
+  'op.todas.nota': 'Deixe aberto enquanto faz outra coisa',
+  tempo: '~{min} min',
+  'tempo.menos': '~1 min',
+  aviso:
+    'É uma análise rápida (profundidade {prof}). Ao abrir uma partida, você pode refazê-la com a profundidade completa. Usa {usa} dos {total} núcleos do seu computador.',
+  avisoUm: 'Usa 1 núcleo do seu computador.',
+  cancelar: 'Cancelar',
+  iniciar: 'Analisar {n} partidas',
+  iniciarUma: 'Analisar 1 partida',
+  escolha: 'Quantas partidas analisar',
+  analisando: 'Analisando',
+  pausada: 'Em pausa',
+  'progresso.de': '{feitas} de {total} partidas',
+  'progresso.faltam': 'faltam cerca de {min} min',
+  'progresso.faltamPouco': 'falta menos de 1 min',
+  'progresso.nota': 'Pode fechar a aba: a análise retoma de onde parou.',
+  'progresso.erros': '{n} não puderam ser analisadas.',
+  pausar: 'Pausar',
+  continuar: 'Continuar',
+  cancelarLote: 'Cancelar',
+  progressoRotulo: 'Progresso da análise em lote',
+  pilula: 'Analisando {feitas}/{total}',
+  'pilula.pausada': 'Em pausa {feitas}/{total}',
+  naFila: 'Na fila',
+  'linha.analisando': 'Analisando',
+  rapida: 'análise rápida',
+  'rapida.nota': 'Feita em lote, com profundidade {prof}.',
+  refazer: 'Refazer com profundidade total',
+  refazendo: 'Refazendo…',
+}
+
+const en: Record<keyof typeof pt, string> = {
+  botao: 'Analyse games',
+  titulo: 'Analyse games',
+  intro: 'Only games without an analysis. Choose how many.',
+  'op.20': '20 most recent',
+  'op.20.nota': 'For a first look',
+  'op.50': '50 most recent',
+  'op.50.nota': 'Enough for the Profile',
+  'op.todas': 'All without analysis ({n})',
+  'op.todas.nota': 'Leave it open while you do something else',
+  tempo: '~{min} min',
+  'tempo.menos': '~1 min',
+  aviso:
+    'This is a quick analysis (depth {prof}). When you open a game you can redo it at full depth. It uses {usa} of your computer’s {total} cores.',
+  avisoUm: 'It uses 1 core of your computer.',
+  cancelar: 'Cancel',
+  iniciar: 'Analyse {n} games',
+  iniciarUma: 'Analyse 1 game',
+  escolha: 'How many games to analyse',
+  analisando: 'Analysing',
+  pausada: 'Paused',
+  'progresso.de': '{feitas} of {total} games',
+  'progresso.faltam': 'about {min} min left',
+  'progresso.faltamPouco': 'less than 1 min left',
+  'progresso.nota': 'You can close the tab: the analysis resumes where it stopped.',
+  'progresso.erros': '{n} could not be analysed.',
+  pausar: 'Pause',
+  continuar: 'Resume',
+  cancelarLote: 'Cancel',
+  progressoRotulo: 'Batch analysis progress',
+  pilula: 'Analysing {feitas}/{total}',
+  'pilula.pausada': 'Paused {feitas}/{total}',
+  naFila: 'Queued',
+  'linha.analisando': 'Analysing',
+  rapida: 'quick analysis',
+  'rapida.nota': 'Done in batch, at depth {prof}.',
+  refazer: 'Redo at full depth',
+  refazendo: 'Redoing…',
+}
+
+export type LoteKey = keyof typeof pt
+
+const lote = { pt, en } satisfies Messages<LoteKey>
+
+export default lote

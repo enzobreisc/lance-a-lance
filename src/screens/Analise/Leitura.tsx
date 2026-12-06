@@ -10,7 +10,6 @@ import { Classificacao } from './Classificacao'
 import { infoPosicao } from './dados'
 import {
   casasDoLance,
-  formatarAvaliacao,
   formatarAvaliacaoAria,
   mateEm,
   posicaoEm,
@@ -33,6 +32,8 @@ export interface LeituraProps {
   onDetalhe: () => void
   onVirar: () => void
   orientacao: Orientacao
+  /** Aviso de análise rápida, quando houver. */
+  selo?: React.ReactNode
 }
 
 /**
@@ -46,6 +47,7 @@ export function Leitura({
   onDetalhe,
   onVirar,
   orientacao,
+  selo,
 }: LeituraProps) {
   const t = useT(analise)
   const { locale } = useLocale()
@@ -122,8 +124,8 @@ export function Leitura({
     : ('leitura.frase.neutro' as const)
   const frase = t(chaveFrase, {
     lance: rotulo,
-    de: formatarAvaliacao(antes, mateAntes),
-    para: formatarAvaliacao(avaliacao, mate),
+    de: formatarAvaliacaoAria(antes, locale, mateAntes),
+    para: formatarAvaliacaoAria(avaliacao, locale, mate),
   })
   const comMelhor =
     melhorTexto !== undefined && (classe === 'imp' || classe === 'erro' || classe === 'grave')
@@ -181,6 +183,8 @@ export function Leitura({
         </div>
         {seletor}
       </div>
+
+      {selo}
 
       <div className={styles.corpo}>
         <div className={styles.colunaTabuleiro}>

@@ -148,3 +148,13 @@ export interface ProgressoImportacao {
   concluida: boolean
   erro?: 'usuario-inexistente' | 'rede' | 'limite' | 'desconhecido'
 }
+
+/** Item da fila de análise em lote (IndexedDB, loja `fila`). */
+export interface ItemFila {
+  partidaId: string
+  estado: 'pendente' | 'analisando' | 'feita' | 'erro'
+  tentativas: number
+  /** Posição na fila: o lote analisa das menores para as maiores (mais recentes primeiro). */
+  ordem: number
+  erro?: string
+}

@@ -91,3 +91,25 @@
     box-sizing: border-box;
   }
 }
+
+.selo {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.seloRotulo {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.seloAcao {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

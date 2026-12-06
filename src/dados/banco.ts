@@ -1,5 +1,12 @@
-import type { AnalisePartida, Partida, Perfil } from '../core/types'
-import { LOJA_ANALISES, LOJA_META, LOJA_PARTIDAS, VERSAO_BANCO, migrar } from './migracoes'
+import type { AnalisePartida, ItemFila, Partida, Perfil } from '../core/types'
+import {
+  LOJA_ANALISES,
+  LOJA_FILA,
+  LOJA_META,
+  LOJA_PARTIDAS,
+  VERSAO_BANCO,
+  migrar,
+} from './migracoes'
 
 const NOME_BANCO = 'lance-a-lance'
 const CHAVE_PERFIL = 'perfil'
@@ -120,5 +127,41 @@ export async function apagarBiblioteca(): Promise<void> {
     tx.objectStore(LOJA_PARTIDAS).clear()
     tx.objectStore(LOJA_ANALISES).clear()
     tx.objectStore(LOJA_META).delete(CHAVE_PERFIL)
+  })
+  await limparFila()
+}
+
+/** Coloca partidas na fila do lote como `pendente`. Quem já está na fila continua como está. */
+export async function enfileirar(ids: string[]): Promise<void> {
+  if (ids.length === 0) return
+  await escrever([LOJA_FILA], (tx) => {
+    const loja = tx.objectStore(LOJA_FILA)
+    ids.forEach((partidaId, ordem) => {
+      const existente = loja.get(partidaId)
+      existente.onsuccess = () => {
+        if (!existente.result) {
+          const novo: ItemFila = { partidaId, estado: 'pendente', tentativas: 0, ordem }
+          loja.put(novo)
+        }
+      }
+    })
+  })
+}
+
+/** A fila inteira, na ordem do lote. */
+export async function listarFila(): Promise<ItemFila[]> {
+  const itens = await ler<ItemFila[]>(LOJA_FILA, (loja) => loja.getAll())
+  return itens.sort((a, b) => a.ordem - b.ordem)
+}
+
+export async function salvarItemFila(item: ItemFila): Promise<void> {
+  await escrever([LOJA_FILA], (tx) => {
+    tx.objectStore(LOJA_FILA).put(item)
+  })
+}
+
+export async function limparFila(): Promise<void> {
+  await escrever([LOJA_FILA], (tx) => {
+    tx.objectStore(LOJA_FILA).clear()
   })
 }

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { useT } from '../i18n'
 import common, { type CommonKey } from '../i18n/common'
 import { navigate } from '../app/router'
+import { useLote } from '../dados/lote'
+import loteTextos from '../i18n/lote'
 import { Button } from './Button'
 import { cx } from './cx'
 import { LangToggle } from './LangToggle'
@@ -39,6 +41,8 @@ const NAV: { key: NavKey; href: string; label: CommonKey }[] = [
 /** Cabeçalho do desktop, com a barra compacta do celular. Use em todas as telas. */
 export function Header({ active, user, mobileEnd, mobileBar = true }: HeaderProps) {
   const t = useT(common)
+  const tLote = useT(loteTextos)
+  const lote = useLote()
 
   return (
     <header className={cx(styles.header, !mobileBar && styles.hideOnMobile)}>
@@ -64,6 +68,14 @@ export function Header({ active, user, mobileEnd, mobileBar = true }: HeaderProp
           </nav>
         )}
         <div className={styles.end}>
+          {lote.fase !== 'ociosa' && (
+            <a href="#/biblioteca" className={styles.pilula}>
+              {tLote(lote.fase === 'pausada' ? 'pilula.pausada' : 'pilula', {
+                feitas: lote.feitas + lote.erros,
+                total: lote.total,
+              })}
+            </a>
+          )}
           {user && (
             <>
               <span className={styles.user}>

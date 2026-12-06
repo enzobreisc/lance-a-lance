@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import { ativa } from '../../app/flags'
 import { navigate } from '../../app/router'
@@ -6,6 +6,9 @@ import type { Partida } from '../../core/types'
 import { lerContinuar } from '../../dados/continuar'
 import { useBiblioteca } from '../../dados/biblioteca'
 import { usuarioDoPerfil } from '../../dados/sessao'
+import { lote, estimarSegundos, useLote, workersDoLote } from '../../dados/lote'
+import { BarraLote } from '../../ui/BarraLote'
+import { LoteDialogo } from '../../ui/LoteDialogo'
 import { Board } from '../../ui/Board'
 import { BottomNav } from '../../ui/BottomNav'
 import { Button } from '../../ui/Button'
@@ -99,6 +102,20 @@ function Painel({ biblioteca }: { biblioteca: ReturnType<typeof useBiblioteca> }
   const abrir = (id: string) => navigate(`/partida/${encodeURIComponent(id)}`)
   const rever = passo?.tipo === 'rever'
 
+  // Lote (0.3): várias partidas sem análise viram "Analisar N partidas" em vez de uma só.
+  const estadoLote = useLote()
+  const [escolhendo, setEscolhendo] = useState(false)
+  const idsLote = partidas
+    .filter(
+      (p) =>
+        !analises.has(p.id) &&
+        !estadoLote.analisando.includes(p.id) &&
+        !estadoLote.naFila.includes(p.id),
+    )
+    .map((p) => p.id)
+  const emLote = ativa('lote') && passo?.tipo === 'analisar' && idsLote.length > 1
+  const nLote = Math.min(50, idsLote.length)
+
   const data = (partida: Partida) =>
     partida.inicio === undefined
       ? undefined
@@ -136,34 +153,54 @@ function Painel({ biblioteca }: { biblioteca: ReturnType<typeof useBiblioteca> }
             <h1 className={styles.titulo}>{t('titulo')}</h1>
           </div>
 
-          {passo && (
-            <section className={styles.cartao} aria-labelledby="passo-titulo">
-              <p className={styles.rotulo}>{t('passo.rotulo')}</p>
-              <div className={styles.passoTexto}>
-                <h2 id="passo-titulo" className={styles.passoTitulo}>
-                  {t(rever ? 'rever.titulo' : 'analisar.titulo')}
-                </h2>
-                <p className={styles.passoNota}>{t(rever ? 'rever.texto' : 'analisar.texto')}</p>
-              </div>
-              <div className={styles.acoes}>
-                <Button
-                  size={48}
-                  className={styles.acaoPrincipal}
-                  onClick={() => abrir(passo.partidaId)}
-                >
-                  {t(rever ? 'rever.acao' : 'analisar.acao')}
-                </Button>
-                <Button
-                  variant="link"
-                  size={36}
-                  className={styles.acaoLink}
-                  onClick={() => navigate('/biblioteca')}
-                >
-                  {t('escolher')}
-                </Button>
-              </div>
-            </section>
+          {estadoLote.fase !== 'ociosa' && ativa('lote') ? (
+            <BarraLote />
+          ) : (
+            passo && (
+              <section className={styles.cartao} aria-labelledby="passo-titulo">
+                <p className={styles.rotulo}>{t('passo.rotulo')}</p>
+                <div className={styles.passoTexto}>
+                  <h2 id="passo-titulo" className={styles.passoTitulo}>
+                    {emLote
+                      ? t('lote.titulo', { n: nLote })
+                      : t(rever ? 'rever.titulo' : 'analisar.titulo')}
+                  </h2>
+                  <p className={styles.passoNota}>
+                    {emLote
+                      ? t('lote.texto', {
+                          min: Math.max(
+                            1,
+                            Math.round(estimarSegundos(nLote, workersDoLote()) / 60),
+                          ),
+                        })
+                      : t(rever ? 'rever.texto' : 'analisar.texto')}
+                  </p>
+                </div>
+                <div className={styles.acoes}>
+                  <Button
+                    size={48}
+                    className={styles.acaoPrincipal}
+                    onClick={() =>
+                      emLote ? void lote().iniciar(idsLote.slice(0, nLote)) : abrir(passo.partidaId)
+                    }
+                  >
+                    {emLote
+                      ? t('lote.acao', { n: nLote })
+                      : t(rever ? 'rever.acao' : 'analisar.acao')}
+                  </Button>
+                  <Button
+                    variant="link"
+                    size={36}
+                    className={styles.acaoLink}
+                    onClick={() => (emLote ? setEscolhendo(true) : navigate('/biblioteca'))}
+                  >
+                    {emLote ? t('lote.escolher') : t('escolher')}
+                  </Button>
+                </div>
+              </section>
+            )
           )}
+          {escolhendo && <LoteDialogo ids={idsLote} onFechar={() => setEscolhendo(false)} />}
 
           <div className={styles.caminho}>
             <h2 className={styles.subtitulo}>{t('caminho.titulo')}</h2>

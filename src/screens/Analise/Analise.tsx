@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocale, useT } from '../../i18n'
+import loteTextos from '../../i18n/lote'
 import analise from '../../i18n/analise'
 import { useAnalise, PROFUNDIDADE_ANALISE } from '../../dados/analise'
 import { useUsuarioCabecalho } from '../../dados/sessao'
@@ -87,6 +88,7 @@ function AnaliseDados({ id }: { id: string }) {
     parado,
     parar,
     tentar,
+    refazer,
   } = useAnalise(id)
 
   const montada = useMemo((): PartidaMontada | undefined => {
@@ -123,6 +125,11 @@ function AnaliseDados({ id }: { id: string }) {
       onParar={parar}
       orientacaoInicial={partida.cor === 'pretas' ? 'black' : 'white'}
       partidaId={id}
+      rapida={
+        completa && completa.profundidade < PROFUNDIDADE_ANALISE
+          ? { profundidade: completa.profundidade, onRefazer: refazer }
+          : undefined
+      }
     />
   )
 }
@@ -136,6 +143,8 @@ interface AnaliseTelaProps {
   orientacaoInicial: Orientacao
   /** Partida real: a Leitura grava onde o usuário parou. */
   partidaId?: string
+  /** Análise feita em lote (profundidade menor): mostra o selo e o botão de refazer. */
+  rapida?: { profundidade: number; onRefazer: () => void }
 }
 
 /** Layout da tela, com os dados já prontos. Desktop e celular, lado a lado no DOM. */
@@ -146,8 +155,10 @@ function AnaliseTela({
   onParar,
   orientacaoInicial,
   partidaId,
+  rapida,
 }: AnaliseTelaProps) {
   const t = useT(analise)
+  const tLote = useT(loteTextos)
   const [modo, setModo] = useModoAnalise()
   const { locale } = useLocale()
   const dados = partida.dados
@@ -224,6 +235,15 @@ function AnaliseTela({
   )
 
   // A Leitura só abre com a análise pronta: enquanto o motor roda, o Detalhe mostra o progresso.
+  const selo = rapida ? (
+    <p className={styles.selo}>
+      <span className={styles.seloRotulo}>{tLote('rapida')}</span>{' '}
+      {tLote('rapida.nota', { prof: rapida.profundidade })}{' '}
+      <button type="button" className={styles.seloAcao} onClick={rapida.onRefazer}>
+        {tLote('refazer')}
+      </button>
+    </p>
+  ) : null
   const seletor = (
     <Segmented<ModoAnalise>
       label={t('modo.rotulo')}
@@ -245,6 +265,7 @@ function AnaliseTela({
           orientacao={orientacao}
           onDetalhe={() => setModo('detalhe')}
           onVirar={virar}
+          selo={selo}
         />
       </div>
     )
@@ -257,6 +278,7 @@ function AnaliseTela({
           <TituloPartida dados={dados} lancesTotal={partida.lancesTotal} />
           {!emAnalise && seletor}
         </div>
+        {selo}
         <div className={styles.linhaPrincipal}>
           <div className={styles.colunaTabuleiro}>
             <div className={styles.barraTabuleiro}>

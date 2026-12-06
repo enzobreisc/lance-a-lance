@@ -27,6 +27,8 @@ export interface MotorAnalise {
 }
 
 export interface OpcoesObterAnalise {
+  /** Ignora a análise salva e refaz com a profundidade completa (a nova substitui a antiga). */
+  refazer?: boolean
   motor: MotorAnalise
   signal?: AbortSignal
   aoProgredir?: (progresso: ProgressoAnalise) => void
@@ -45,7 +47,7 @@ export async function obterAnalise(
   if (!partida) return { estado: 'nao-encontrada' }
 
   const salva = await lerAnalise(id, MOTOR_NOME)
-  if (salva) return { estado: 'pronta', partida, analise: salva }
+  if (salva && !opcoes.refazer) return { estado: 'pronta', partida, analise: salva }
 
   if (opcoes.signal?.aborted) throw new DOMException('Análise cancelada', 'AbortError')
   // Aviso antes do motor responder: a tela mostra "0 de N" enquanto o Stockfish aquece.
@@ -103,11 +105,13 @@ export interface EstadoAnalise {
   parar: () => void
   /** Refaz a análise depois de um erro. */
   tentar: () => void
+  /** Refaz com a profundidade completa uma análise rápida (do lote). */
+  refazer: () => void
 }
 
-type EstadoInterno = Omit<EstadoAnalise, 'parar' | 'tentar'> & { id: string }
+type EstadoInterno = Omit<EstadoAnalise, 'parar' | 'tentar' | 'refazer'> & { id: string }
 
-const ESTADO_INICIAL: Omit<EstadoAnalise, 'parar' | 'tentar'> = {
+const ESTADO_INICIAL: Omit<EstadoAnalise, 'parar' | 'tentar' | 'refazer'> = {
   fase: 'carregando',
   lances: [],
   segundosPorLance: 0,
@@ -122,11 +126,12 @@ export function useAnalise(partidaId: string): EstadoAnalise {
   const [estado, setEstado] = useState<EstadoInterno | undefined>(undefined)
   const [tentativa, setTentativa] = useState(0)
   const pararRef = useRef<() => void>(() => undefined)
+  const refazerRef = useRef(false)
 
   useEffect(() => {
     const controle = new AbortController()
     let ativo = true
-    const publicar = (novo: Omit<EstadoAnalise, 'parar' | 'tentar'>) =>
+    const publicar = (novo: Omit<EstadoAnalise, 'parar' | 'tentar' | 'refazer'>) =>
       setEstado({ ...novo, id: partidaId })
 
     pararRef.current = () => {
@@ -137,7 +142,10 @@ export function useAnalise(partidaId: string): EstadoAnalise {
       controle.abort()
     }
 
+    const refazer = refazerRef.current
+    refazerRef.current = false
     obterAnalise(partidaId, {
+      refazer,
       motor: motorPartilhado,
       signal: controle.signal,
       aoProgredir: (progresso) => {
@@ -185,7 +193,12 @@ export function useAnalise(partidaId: string): EstadoAnalise {
     setEstado(undefined)
     setTentativa((n) => n + 1)
   }, [])
+  const refazer = useCallback(() => {
+    refazerRef.current = true
+    setEstado(undefined)
+    setTentativa((n) => n + 1)
+  }, [])
   const { id: _id, ...visivel } =
     estado?.id === partidaId ? estado : { ...ESTADO_INICIAL, id: partidaId }
-  return { ...visivel, parar, tentar }
+  return { ...visivel, parar, tentar, refazer }
 }

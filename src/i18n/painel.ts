@@ -9,6 +9,10 @@ const pt = {
   'analisar.texto':
     'Leva cerca de um minuto. A engine roda no seu navegador e a análise fica salva aqui.',
   'analisar.acao': 'Analisar a partida',
+  'lote.titulo': 'Analise as suas {n} partidas mais recentes',
+  'lote.texto': 'Leva cerca de {min} minutos. Pode fechar a aba: a análise retoma de onde parou.',
+  'lote.acao': 'Analisar {n} partidas',
+  'lote.escolher': 'Escolher quantas',
   'rever.titulo': 'Reveja uma partida',
   'rever.texto':
     'Todas as suas partidas já têm análise. Abra a mais recente e veja onde o jogo virou.',
@@ -44,6 +48,11 @@ const en: Record<keyof typeof pt, string> = {
   'analisar.texto':
     'It takes about a minute. The engine runs in your browser and the analysis is saved here.',
   'analisar.acao': 'Analyse the game',
+  'lote.titulo': 'Analyse your {n} most recent games',
+  'lote.texto':
+    'It takes about {min} minutes. You can close the tab: the analysis resumes where it stopped.',
+  'lote.acao': 'Analyse {n} games',
+  'lote.escolher': 'Choose how many',
   'rever.titulo': 'Review a game',
   'rever.texto':
     'All your games already have an analysis. Open the latest and see where it turned.',

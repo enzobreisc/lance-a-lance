@@ -3,7 +3,13 @@ import { FLAGS_PADRAO, lerAjustes } from '../src/app/flags'
 
 describe('flags', () => {
   it('keeps every unreleased feature off by default', () => {
-    expect(Object.values(FLAGS_PADRAO).every((v) => v === false)).toBe(true)
+    expect({ ...FLAGS_PADRAO, lote: false }).toEqual({
+      lote: false,
+      perfil: false,
+      treinar: false,
+      jogar: false,
+    })
+    expect(FLAGS_PADRAO.lote).toBe(true)
   })
 
   it('reads only boolean overrides for known flags', () => {

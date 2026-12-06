@@ -90,14 +90,25 @@ export function partidaBiblioteca(partida: Partida, analise?: AnaliseCompleta): 
 export function partidasBiblioteca(
   partidas: Partida[],
   analises: Map<string, AnaliseCompleta>,
+  fila: { analisando: readonly string[]; naFila: readonly string[] } = {
+    analisando: [],
+    naFila: [],
+  },
 ): PartidaBiblioteca[] {
+  const emCurso = new Set(fila.analisando)
+  const esperando = new Set(fila.naFila)
   const ordenadas = [...partidas].sort((a, b) => {
     if (a.inicio === b.inicio) return 0
     if (a.inicio === undefined) return 1
     if (b.inicio === undefined) return -1
     return b.inicio - a.inicio
   })
-  return ordenadas.map((partida) => partidaBiblioteca(partida, analises.get(partida.id)))
+  return ordenadas.map((partida) => {
+    const linha = partidaBiblioteca(partida, analises.get(partida.id))
+    if (emCurso.has(partida.id)) return { ...linha, lote: 'analisando' as const }
+    if (esperando.has(partida.id)) return { ...linha, lote: 'fila' as const }
+    return linha
+  })
 }
 
 /**

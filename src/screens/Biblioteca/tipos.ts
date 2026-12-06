@@ -38,6 +38,8 @@ export interface PartidaBiblioteca {
   tempo: string
   lances: number
   analise: AnalisePartida
+  /** Estado na fila do lote, quando a partida está nela. */
+  lote?: 'fila' | 'analisando'
 }
 
 export type PeriodoId = 'ultimos-12-meses' | 'ultimos-3-meses' | 'ultimos-30-dias' | 'tudo'
