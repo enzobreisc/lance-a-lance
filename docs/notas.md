@@ -13,3 +13,12 @@ Bugs difíceis e decisões, anotados na hora. Viram o estudo de caso.
   Paralelismo, se vier, será com vários workers.
 - **CORS**: as APIs públicas do Lichess e do Chess.com responderam com
   `Access-Control-Allow-Origin: *`, então não é preciso um proxy.
+
+## 2026-12-03: escopo do MVP revisado
+
+- O "gráfico de evolução" do critério de pronto virou o gráfico de vantagem. A evolução do rating
+  fica na versão 2.
+- Um cache simples no IndexedDB entrou no MVP. Sem ele, recarregar a página apagava as análises,
+  que são a parte demorada.
+- A interface sai em português e inglês desde o início.
+- Detalhes em [mvp.md](mvp.md).
